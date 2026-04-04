@@ -1,7 +1,17 @@
 {
   "name": "@git-lazy/tag",
   "version": "1.0.22",
-  "description": "",
+  "description": "Create git tags programmatically with support for annotated, signed, and force-overwrite options",
+  "keywords": [
+    "git",
+    "tag",
+    "git-tag",
+    "annotated-tag",
+    "signed-tag",
+    "version-control",
+    "release",
+    "git-operations"
+  ],
   "homepage": "https://github.com/bluelovers/ws-git-lazy/tree/master/packages/@git-lazy/tag#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-git-lazy/issues"
@@ -17,8 +27,9 @@
   "scripts": {
     "coverage": "npx nyc yarn run test",
     "lint": "npx eslint **/*.ts",
-    "test": "echo \"Error: no test specified\"",
+    "test": "node --run test:jest --",
     "test:jest": "jest --coverage",
+    "test:jest:coverage": "node --run test:jest -- --coverage",
     "test:jest:snapshot": "yarn run test:jest -- -u",
     "test:mocha": "npx mocha --require ts-node/register \"!(node_modules)/**/*.{test,spec}.{ts,tsx}\"",
     "test:snapshot": "yarn run test -- -u",
@@ -32,11 +43,12 @@
     "ncu": "npx yarn-tool ncu -u",
     "sort-package-json": "npx yarn-tool sort",
     "tsc:default": "tsc -p tsconfig.json",
-    "tsc:esm": "tsc -p tsconfig.esm.json"
+    "tsc:esm": "tsc -p tsconfig.esm.json",
+    "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
     "@git-lazy/spawn": "^1.0.41",
-    "tslib": "^2"
+    "tslib": "^2.8.1"
   },
   "publishConfig": {
     "access": "public"
