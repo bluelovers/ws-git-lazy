@@ -1,9 +1,16 @@
 {
   "name": "@git-lazy/git-dir-path",
   "version": "1.0.8",
-  "description": "",
+  "description": "Search upward from a directory to find the Git repository root, supporting sync and async modes with GIT_DIR environment variable awareness",
   "keywords": [
-    "create-by-yarn-tool"
+    "git",
+    "git-dir",
+    "find-up",
+    "repository-root",
+    "git-directory",
+    "path-finder",
+    "git-env",
+    "cwd"
   ],
   "homepage": "https://github.com/bluelovers/ws-git-lazy/tree/master/packages/@git-lazy/git-dir-path#readme",
   "bugs": {
@@ -61,10 +68,9 @@
   },
   "dependencies": {
     "@git-lazy/git-env-var": "^1.0.6",
-    "find-up-paths": "^1.0.16",
-    "tslib": "^2"
+    "find-up-paths": "^1.0.20",
+    "tslib": "^2.8.1"
   },
-  "packageManager": "yarn@1.22.19",
   "publishConfig": {
     "access": "public"
   }
