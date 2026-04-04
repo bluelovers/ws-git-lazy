@@ -1,17 +1,10 @@
 {
   "name": "@lazy-spawn/strip-ansi",
   "version": "1.0.6",
-  "description": "Strip ANSI escape sequences and color codes from strings and Buffers, preserving input type when possible",
+  "description": "",
   "keywords": [
-    "ansi",
-    "strip-ansi",
-    "color-codes",
-    "escape-sequences",
-    "terminal",
-    "buffer",
-    "console-output",
-    "cli",
-    "clean-output"
+    "create-by-yarn-tool",
+    "create-by-tsdx"
   ],
   "homepage": "https://github.com/bluelovers/ws-git-lazy/tree/master/packages/@lazy-spawn/strip-ansi#readme",
   "bugs": {
@@ -86,10 +79,8 @@
     "has-ansi": "<5 >=4.0.1",
     "strip-ansi": "<7 >=6.0.1"
   },
+  "packageManager": "yarn@^1.22.11",
   "publishConfig": {
     "access": "public"
-  },
-  "devDependencies": {
-    "@types/node": "^25.5.2"
   }
 }
