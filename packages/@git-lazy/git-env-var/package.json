@@ -1,9 +1,16 @@
 {
   "name": "@git-lazy/git-env-var",
   "version": "1.0.6",
-  "description": "",
+  "description": "Type-safe definitions and helper functions for all Git-supported environment variables, extending NodeJS.ProcessEnv with full TypeScript autocompletion",
   "keywords": [
-    "create-by-yarn-tool"
+    "git",
+    "environment-variables",
+    "env",
+    "typescript",
+    "type-definitions",
+    "git-config",
+    "process-env",
+    "git-internals"
   ],
   "homepage": "https://github.com/bluelovers/ws-git-lazy/tree/master/packages/@git-lazy/git-env-var#readme",
   "bugs": {
@@ -60,9 +67,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@types/node": "*"
+    "@types/node": "^25.5.2"
   },
-  "packageManager": "yarn@1.22.19",
   "publishConfig": {
     "access": "public"
   }
