@@ -1,10 +1,16 @@
 {
   "name": "@git-lazy/const",
   "version": "1.0.9",
-  "description": "",
+  "description": "Constants for git subprocess execution, including buffer size limits to prevent ENOBUFS errors",
   "keywords": [
-    "create-by-yarn-tool",
-    "create-by-tsdx"
+    "git",
+    "constants",
+    "buffer",
+    "maxbuffer",
+    "enobufs",
+    "subprocess",
+    "child-process",
+    "typescript"
   ],
   "homepage": "https://github.com/bluelovers/ws-git-lazy/tree/master/packages/@git-lazy/const#readme",
   "bugs": {
@@ -73,7 +79,6 @@
     "sort-package-json": "yarn-tool sort",
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
-  "packageManager": "yarn@^1.22.11",
   "publishConfig": {
     "access": "public"
   }
