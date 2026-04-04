@@ -1,7 +1,19 @@
 {
   "name": "@git-lazy/util-args",
   "version": "1.0.20",
-  "description": "",
+  "description": "Utility for converting JavaScript option objects to CLI argument arrays with automatic kebab-case key conversion",
+  "keywords": [
+    "cli",
+    "arguments",
+    "args",
+    "yargs",
+    "unparse",
+    "kebab-case",
+    "key-conversion",
+    "command-line",
+    "options-parser",
+    "util"
+  ],
   "homepage": "https://github.com/bluelovers/ws-git-lazy/tree/master/packages/@git-lazy/util-args#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-git-lazy/issues"
@@ -17,7 +29,7 @@
   "scripts": {
     "coverage": "npx nyc yarn run test",
     "lint": "npx eslint **/*.ts",
-    "test": "echo \"Error: no test specified\"",
+    "test": "node --run test:jest --",
     "test:jest": "jest --coverage",
     "test:jest:coverage": "yarn run test:jest -- --coverage",
     "test:jest:snapshot": "yarn run test:jest -- -u",
@@ -37,8 +49,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "lodash": "^4.17.21",
-    "tslib": "^2",
+    "lodash": "^4.18.1",
+    "tslib": "^2.8.1",
     "yargs-unparser": "^2.0.0"
   },
   "publishConfig": {
