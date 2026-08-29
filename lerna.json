@@ -49,6 +49,6 @@
       "stream": true
     }
   },
-  "npmClient": "pnpm",
+  "npmClient": "npm",
   "version": "independent"
 }
