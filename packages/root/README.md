@@ -1,12 +1,12 @@
 # README.md
 
-    <%= description %>
+    
 
 ## install
 
 ```bash
-yarn add <%= name %>
-yarn-tool add <%= name %>
-yt add <%= name %>
+yarn add @git-lazy/root
+yarn-tool add @git-lazy/root
+yt add @git-lazy/root
 ```
 

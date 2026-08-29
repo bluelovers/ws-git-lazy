@@ -26,33 +26,35 @@
   "scripts": {
     "coverage": "npx nyc npm run test",
     "lint": "npx eslint **/*.ts",
-    "test": "echo \"Error: no test specified\"",
+    "test": "node --run test:jest --",
     "test:jest": "jest --passWithNoTests",
-    "test:jest:snapshot": "yarn run test:jest -- -u",
-    "test:snapshot": "yarn run test -- -u",
+    "test:jest:coverage": "node --run test:jest -- --coverage",
+    "test:jest:snapshot": "pnpm run test:jest -- -u",
+    "test:snapshot": "pnpm run test -- -u",
     "test:tsd": "ynpx tsd",
     "npm:publish": "npm publish",
     "npm:publish:lerna": "npx lerna publish --yes --cd-version patch",
-    "preversion": "yarn run test",
+    "preversion": "pnpm run test",
     "prepublish:lockfile": "npx sync-lockfile .",
-    "prepublishOnly_": "yarn run ncu && yarn run sort-package-json && yarn run test",
+    "prepublishOnly_": "pnpm run ncu && pnpm run sort-package-json && pnpm run test",
     "postpublish_": "git commit -m \"chore(release): publish\" .",
     "ncu": "npx yarn-tool ncu -u",
-    "sort-package-json": "npx yarn-tool sort"
+    "sort-package-json": "npx yarn-tool sort",
+    "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
     "@git-lazy/const": "^1.0.9",
     "@git-lazy/spawn": "^1.0.41",
     "@lazy-spawn/stringify": "^1.0.7",
-    "array-hyper-unique": "^2.1.6",
+    "array-hyper-unique": "^2.1.8",
     "bluebird": "^3.7.2",
     "crlf-normalize": "^1.0.20",
-    "debug": "^4.3.4",
+    "debug": "^4.4.3",
     "decamelize": "<6.0.0 >=5.0.1",
     "git-decode": "^1.0.21",
     "lodash.assign": "^4.2.0",
-    "sort-object-keys2": "^3.0.7",
-    "tslib": "^2"
+    "sort-object-keys2": "^3.0.8",
+    "tslib": "^2.0.0"
   },
   "gitHead": "e6872f3abd350ed73ab7d95b5175cb20fbf5d07d"
 }

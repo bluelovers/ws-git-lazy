@@ -2,5 +2,10 @@
   "extends": "@bluelovers/tsconfig/tsdx/index.json",
   "compilerOptions": {
     "importHelpers": false,
+    "moduleResolution": "bundler",
+    "rootDir": "src",
+    "types": [
+      "node"
+    ]
   }
 }

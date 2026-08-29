@@ -28,24 +28,27 @@
     "test": "test"
   },
   "scripts": {
+    "coverage": "pnpm run test -- --coverage",
     "test": "jest",
     "test:jest": "jest --passWithNoTests",
-    "test:jest:snapshot": "yarn run test:jest -- -u",
-    "test:snapshot": "yarn run test -- -u",
+    "test:jest:coverage": "node --run test:jest -- --coverage",
+    "test:jest:snapshot": "pnpm run test:jest -- -u",
+    "test:snapshot": "pnpm run test -- -u",
     "test:tsd": "ynpx tsd",
-    "preversion": "yarn run test",
-    "prepublishOnly_": "yarn run prepublishOnly:check-bin && yarn run test",
+    "preversion": "pnpm run test",
+    "prepublishOnly_": "pnpm run prepublishOnly:check-bin && pnpm run test",
     "prepublishOnly:check-bin": "ynpx --quiet @yarn-tool/check-pkg-bin",
-    "prepublishOnly:update": "yarn run ncu && yarn run sort-package-json",
+    "prepublishOnly:update": "pnpm run ncu && pnpm run sort-package-json",
     "ncu": "ynpx --quiet yarn-tool -- ncu -u",
-    "sort-package-json": "npx yarn-tool sort"
+    "sort-package-json": "npx yarn-tool sort",
+    "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
     "@git-lazy/spawn": "^1.0.41",
-    "tslib": "^2"
+    "tslib": "^2.0.0"
   },
   "devDependencies": {
-    "shelljs": "^0.8.5"
+    "shelljs": "^0.10.0"
   },
   "gitHead": "e6872f3abd350ed73ab7d95b5175cb20fbf5d07d"
 }
