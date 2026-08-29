@@ -28,13 +28,14 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const tslib_1 = require("tslib");
 const yargs_1 = tslib_1.__importDefault(require("yargs"));
-const __1 = require("..");
+const types_1 = require("../lib/types");
 const core_1 = require("../lib/core");
 const logger_1 = require("debug-color2/logger");
 const debug_1 = tslib_1.__importStar(require("@git-lazy/debug"));
 const package_json_1 = require("../package.json");
 const split_1 = require("../lib/core/split");
 const yesno_1 = tslib_1.__importDefault(require("yesno"));
+const helpers_1 = require("yargs/helpers");
 /**
  * 建立 yargs CLI 實例並設定全域選項
  * Create yargs CLI instance and set global options
@@ -61,7 +62,7 @@ const yesno_1 = tslib_1.__importDefault(require("yesno"));
  * - help (-h): Show help
  * - disableExec: Show command only without execution
  */
-let cli = yargs_1.default
+let cli = (0, yargs_1.default)((0, helpers_1.hideBin)(process.argv))
     /** 子樹路徑（必填），別名為 -P / Subtree path (required), alias -P */
     .option('prefix', {
     alias: ['P'],
@@ -91,11 +92,11 @@ let cli = yargs_1.default
     normalize: true,
     default: process.cwd(),
 })
-    /** 版本號碼旗標，別名為 -v / Version flag, alias -v */
-    .option('version', {
-    alias: ['v'],
-    boolean: true,
-})
+    // /** 版本號碼旗標，別名為 -v / Version flag, alias -v */
+    // .option('version', {
+    // 	alias: ['v'],
+    // 	boolean: true,
+    // })
     /** 說明旗標，別名為 -h / Help flag, alias -h */
     .option('help', {
     alias: ['h'],
@@ -109,10 +110,10 @@ let cli = yargs_1.default
  * 為每個 subtree 命令（add/pull/push/split）註冊 CLI 子命令
  * Register CLI subcommands for each subtree command (add/pull/push/split)
  */
-cli = _setup_cmd(cli, __1.EnumSubtreeCmd.add);
-cli = _setup_cmd(cli, __1.EnumSubtreeCmd.pull);
-cli = _setup_cmd(cli, __1.EnumSubtreeCmd.push);
-cli = _setup_cmd(cli, __1.EnumSubtreeCmd.split);
+cli = _setup_cmd(cli, types_1.EnumSubtreeCmd.add);
+cli = _setup_cmd(cli, types_1.EnumSubtreeCmd.pull);
+cli = _setup_cmd(cli, types_1.EnumSubtreeCmd.push);
+cli = _setup_cmd(cli, types_1.EnumSubtreeCmd.split);
 /**
  * 設定預設命令（當未指定子命令時執行）
  * 處理 --help 和 --version 旗標，或顯示說明訊息
@@ -122,31 +123,31 @@ cli = _setup_cmd(cli, __1.EnumSubtreeCmd.split);
  */
 cli
     .strict(false)
-    .help()
-    .showHelpOnFail(true)
-    .version('v')
-    .demandCommand()
-    .command('$0', '', (yargs) => {
-    // @ts-ignore
+    // .help()
+    // .showHelpOnFail(true)
+    // .version('v')
+    // .demandCommand()
+    .command('$0', '', ((yargs) => yargs), async function (argv) {
     /**
      * 若使用者請求說明，顯示完整幫助訊息
      * If user requests help, show full help message
      */
-    if (yargs.argv.help || yargs.argv.h) {
-        return yargs.showHelp('info');
+    if (argv.help || argv['h']) {
+        this.showHelp('info');
+        return;
     }
-    // @ts-ignore
     /**
      * 若使用者請求版本，顯示版本號碼
      * If user requests version, show version number
      */
-    else if (yargs.argv.version || yargs.argv.v) {
-        return debug_1.default.log(`${package_json_1.version}`);
+    else if (argv['version'] || argv['v']) {
+        debug_1.default.log(`${package_json_1.version}`);
+        return;
     }
-    debug_1.debug.log(yargs.argv);
-    yargs.showHelp();
+    debug_1.debug.log(argv);
+    this.showHelp();
 })
-    .parse();
+    .parseSync();
 /**
  * 為指定的 subtree 命令設定 yargs 子命令
  * Setup yargs subcommand for the specified subtree command
@@ -176,12 +177,11 @@ function _setup_cmd(yargs, cmd) {
      * add command additionally supports clone and init as aliases
      * because git subtree add is semantically equivalent to initializing or cloning a subtree
      */
-    if (cmd === __1.EnumSubtreeCmd.add) {
+    if (cmd === types_1.EnumSubtreeCmd.add) {
         aliases = [cmd, 'clone', 'init'];
     }
-    aliases.map(cmd => `${cmd} [remote] [branch]`);
     yargs
-        .command(aliases, ``, (yargs) => {
+        .command(aliases, ``, ((yargs) => {
         /**
          * split 命令需要額外的選項：
          * - rejoin: 繼續累積分割記錄
@@ -191,7 +191,7 @@ function _setup_cmd(yargs, cmd) {
          * - rejoin: Continue accumulating split records
          * - ignoreJoins: Ignore previous split records
          */
-        if (cmd === __1.EnumSubtreeCmd.split) {
+        if (cmd === types_1.EnumSubtreeCmd.split) {
             yargs = yargs
                 .option('rejoin', {
                 boolean: true,
@@ -200,22 +200,25 @@ function _setup_cmd(yargs, cmd) {
                 boolean: true,
             });
         }
-        let argv = yargs.parseSync();
+        return yargs;
+    }), async function (argv) {
         /**
          * 若請求說明，顯示該子命令的幫助訊息
          * If help requested, show help message for this subcommand
          */
         if (argv.help || argv['h']) {
-            return yargs.showHelp();
+            this.showHelp();
+            return;
         }
         /**
          * 若請求版本，顯示版本號碼
          * If version requested, show version number
          */
-        else if (argv.version || argv['v']) {
-            return debug_1.default.log(`${package_json_1.version}`);
+        else if (argv['version'] || argv['v']) {
+            debug_1.default.log(`${package_json_1.version}`);
+            return;
         }
-        return _builder(cmd, yargs);
+        return _builder(cmd, argv, this);
     });
     return yargs;
 }
@@ -240,9 +243,8 @@ function _setup_cmd(yargs, cmd) {
  * @param cmd - subtree 命令類型 / Subtree command type
  * @param yargs - yargs 實例 / yargs instance
  */
-async function _builder(cmd, yargs) {
+async function _builder(cmd, argv, yargs) {
     var _a;
-    const argv = yargs.parseSync();
     /**
      * 解構 CLI 參數，分離已知參數和額外參數
      * Destructure CLI arguments, separating known arguments and extra arguments
@@ -257,7 +259,7 @@ async function _builder(cmd, yargs) {
      * 非 split 命令：remote 可從 name 或位置參數推導
      * Non-split commands: remote can be derived from name or positional argument
      */
-    if (cmd !== __1.EnumSubtreeCmd.split) {
+    if (cmd !== types_1.EnumSubtreeCmd.split) {
         // @ts-ignore
         remote = (_a = remote !== null && remote !== void 0 ? remote : name) !== null && _a !== void 0 ? _a : _.shift();
     }
@@ -296,7 +298,7 @@ async function _builder(cmd, yargs) {
      * 根據命令類型選擇對應的處理函式和命令生成器
      * Select corresponding handler and command builder based on command type
      */
-    if (cmd === __1.EnumSubtreeCmd.split) {
+    if (cmd === types_1.EnumSubtreeCmd.split) {
         opts = (0, split_1.handleOptionsSplit)(options);
         command = `git ${(0, split_1.unparseCmdSplit)(cmd, opts).join(' ')}`;
     }
@@ -325,7 +327,7 @@ async function _builder(cmd, yargs) {
          * - If branch not specified, ask user if they want to continue
          * - If branch is 'master', confirm again to avoid accidental operation
          */
-        if (cmd === __1.EnumSubtreeCmd.split) {
+        if (cmd === types_1.EnumSubtreeCmd.split) {
             if (!opts.branch) {
                 const ok = await (0, yesno_1.default)({
                     question: 'Are you sure you want to continue with no branch?',

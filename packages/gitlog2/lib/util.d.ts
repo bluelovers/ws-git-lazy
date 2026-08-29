@@ -1,7 +1,6 @@
 /**
  * Created by user on 2019/1/6/006.
  */
-/// <reference types="node" />
 import debug0 from 'debug';
 import { EnumPrettyFormatFlags, ICommands, IFieldsArray, IOptions, IOptionsGitFlogs, IParseCommit, IReturnCommits } from './type';
 import { SpawnSyncReturns } from 'cross-spawn-extra';

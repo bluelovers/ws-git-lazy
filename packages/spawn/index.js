@@ -3,7 +3,7 @@
  * Created by user on 2020/5/27.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.async = exports.sync = exports.SymbolRawArgv = exports.crossSpawnOutput = void 0;
+exports.SymbolRawArgv = exports.crossSpawnOutput = void 0;
 exports.crossSpawnGitSync = crossSpawnGitSync;
 exports.sync = crossSpawnGitSync;
 exports.crossSpawnGitAsync = crossSpawnGitAsync;

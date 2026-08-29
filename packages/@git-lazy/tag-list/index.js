@@ -1,16 +1,6 @@
 "use strict";
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.EnumSort = void 0;
 exports.buildCmd = buildCmd;
 exports.gitTagList = gitTagList;
 exports.gitTagListSync = gitTagListSync;
@@ -22,9 +12,27 @@ exports._handleResult = _handleResult;
  * 用於從 Git 倉庫中獲取標籤列表，支援排序、過濾和同步/非同步操作
  * Used to retrieve tag lists from Git repositories, supporting sorting, filtering, and sync/async operations
  */
-var spawn_1 = require("@git-lazy/spawn");
-var util_1 = require("@git-lazy/spawn/lib/util");
-var data_1 = require("@git-lazy/spawn/lib/data");
+const spawn_1 = require("@git-lazy/spawn");
+const util_1 = require("@git-lazy/spawn/lib/util");
+const data_1 = require("@git-lazy/spawn/lib/data");
+/**
+ * Git 標籤排序方式列舉
+ * Git tag sort mode enumeration
+ *
+ * 定義標籤的排序依據，對應 Git 的 --sort 參數
+ * Defines the sort basis for tags, corresponding to Git's --sort parameter
+ */
+var EnumSort;
+(function (EnumSort) {
+    /** 提交者日期 / Committer date */
+    EnumSort["commiterdate"] = "committerdate";
+    /** 標籤者日期（用於 annotated tags）/ Tagger date (for annotated tags) */
+    EnumSort["taggerdate"] = "taggerdate";
+    /** 建立者日期（根據標籤類型自動選擇 committerdate 或 taggerdate）/ Creator date (auto-selects committerdate or taggerdate based on tag type) */
+    EnumSort["creatordate"] = "creatordate";
+    /** 引用名稱（按字母順序）/ Reference name (alphabetical order) */
+    EnumSort["refname"] = "refname";
+})(EnumSort || (exports.EnumSort = EnumSort = {}));
 /**
  * 建立 Git 標籤查詢命令參數
  * Build Git tag query command arguments
@@ -52,7 +60,7 @@ var data_1 = require("@git-lazy/spawn/lib/data");
  */
 function buildCmd(options) {
     options !== null && options !== void 0 ? options : (options = {});
-    var args = [
+    const args = [
         'tag',
         /**
          * 不加上格式的話會變成依照 TAG 名稱來排序
@@ -62,9 +70,9 @@ function buildCmd(options) {
          * Format: tagger_date\t\tcreator_date\t\ttag_name
          */
         '--format',
-        ";%(".concat("taggerdate" /* EnumSort.taggerdate */, ":iso-strict)%09%09%(").concat("creatordate" /* EnumSort.creatordate */, ":iso-strict)%09%09%(").concat("refname" /* EnumSort.refname */, ":strip=2)"),
+        `;%(${"taggerdate" /* EnumSort.taggerdate */}:iso-strict)%09%09%(${"creatordate" /* EnumSort.creatordate */}:iso-strict)%09%09%(${"refname" /* EnumSort.refname */}:strip=2)`,
     ];
-    var target = options.target;
+    let target = options.target;
     /**
      * 若未指定 target，預設使用 HEAD~20
      * If target is not specified, default to HEAD~20
@@ -141,10 +149,13 @@ function buildCmd(options) {
  */
 function gitTagList(options, spawnOptions) {
     var _a, _b;
-    var cwd = (_b = (_a = options === null || options === void 0 ? void 0 : options.cwd) !== null && _a !== void 0 ? _a : spawnOptions === null || spawnOptions === void 0 ? void 0 : spawnOptions.cwd) !== null && _b !== void 0 ? _b : process.cwd();
-    var args = buildCmd(options);
-    return (0, spawn_1.crossSpawnGitAsync)("git", args, __assign(__assign({}, spawnOptions), { cwd: cwd }))
-        .then(function (cp) {
+    let cwd = (_b = (_a = options === null || options === void 0 ? void 0 : options.cwd) !== null && _a !== void 0 ? _a : spawnOptions === null || spawnOptions === void 0 ? void 0 : spawnOptions.cwd) !== null && _b !== void 0 ? _b : process.cwd();
+    const args = buildCmd(options);
+    return (0, spawn_1.crossSpawnGitAsync)("git", args, {
+        ...spawnOptions,
+        cwd,
+    })
+        .then(cp => {
         return (0, data_1.handleSpawnOutputArray)(cp.stdout.toString());
     })
         .then(_handleResult);
@@ -174,9 +185,12 @@ function gitTagList(options, spawnOptions) {
  */
 function gitTagListSync(options, spawnOptions) {
     var _a, _b;
-    var cwd = (_b = (_a = options === null || options === void 0 ? void 0 : options.cwd) !== null && _a !== void 0 ? _a : spawnOptions === null || spawnOptions === void 0 ? void 0 : spawnOptions.cwd) !== null && _b !== void 0 ? _b : process.cwd();
-    var args = buildCmd(options);
-    var cp = (0, spawn_1.crossSpawnGitSync)("git", args, __assign(__assign({}, spawnOptions), { cwd: cwd }));
+    let cwd = (_b = (_a = options === null || options === void 0 ? void 0 : options.cwd) !== null && _a !== void 0 ? _a : spawnOptions === null || spawnOptions === void 0 ? void 0 : spawnOptions.cwd) !== null && _b !== void 0 ? _b : process.cwd();
+    const args = buildCmd(options);
+    const cp = (0, spawn_1.crossSpawnGitSync)("git", args, {
+        ...spawnOptions,
+        cwd,
+    });
     return _handleResult((0, data_1.handleSpawnOutputArray)(cp.stdout.toString()));
 }
 /**
@@ -206,7 +220,7 @@ function gitTagListSync(options, spawnOptions) {
  * ```
  */
 function _handleResult(list) {
-    return list.map(function (v) {
+    return list.map(v => {
         /**
          * 移除開頭的分號（格式標記），然後以雙製表符分割
          * Remove leading semicolon (format marker), then split by double tab
@@ -214,7 +228,7 @@ function _handleResult(list) {
          * 資料格式：;tagger日期\t\tcreator日期\t\t標籤名稱
          * Data format: ;tagger_date\t\tcreator_date\t\ttag_name
          */
-        var data = v
+        let data = v
             .replace(/^;/, '')
             .split('\t\t');
         /**
@@ -224,7 +238,7 @@ function _handleResult(list) {
          * annotated tag 會有 taggerdate，lightweight tag 則只有 creatordate
          * Annotated tags have taggerdate, lightweight tags only have creatordate
          */
-        var date = new Date(data[0] || data[1]);
+        let date = new Date(data[0] || data[1]);
         return [data[2], date];
     })
         /**
@@ -236,6 +250,7 @@ function _handleResult(list) {
          */
         .reverse()
         // @ts-ignore
-        .sort(function (a, b) { return (b[1] - a[1]); });
+        .sort((a, b) => (b[1] - a[1]));
 }
 exports.default = gitTagList;
+//# sourceMappingURL=index.js.map
