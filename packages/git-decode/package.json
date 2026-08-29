@@ -1,6 +1,6 @@
 {
   "name": "git-decode",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "decode/encode git style utf8",
   "keywords": [
     "decode",

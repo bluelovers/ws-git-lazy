@@ -1,6 +1,6 @@
 {
   "name": "@lazy-spawn/stringify",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "",
   "keywords": [
     "create-by-yarn-tool",
@@ -76,7 +76,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@lazy-spawn/strip-ansi": "^2.0.1",
+    "@lazy-spawn/strip-ansi": "^2.0.2",
     "ts-type": "^3.0.13"
   },
   "publishConfig": {
