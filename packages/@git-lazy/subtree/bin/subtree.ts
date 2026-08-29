@@ -27,7 +27,7 @@
  */
 
 import yargs, { Argv } from 'yargs';
-import { EnumSubtreeCmd, IOptionsCommon, IOptions, IOptionsRuntime, IOptionsSplit } from '..';
+import { EnumSubtreeCmd, IOptionsCommon, IOptions, IOptionsRuntime, IOptionsSplit } from '../lib/types';
 import { handleOptions, _cmd, unparseCmd } from '../lib/core';
 import { consoleLogger as logger } from 'debug-color2/logger';
 import console, { debug } from '@git-lazy/debug';
@@ -35,6 +35,7 @@ import unparse from 'yargs-unparser';
 import { version } from '../package.json';
 import { _cmdSplit, handleOptionsSplit, unparseCmdSplit } from '../lib/core/split';
 import yesno from 'yesno';
+import { hideBin } from 'yargs/helpers';
 
 /**
  * 建立 yargs CLI 實例並設定全域選項
@@ -62,7 +63,7 @@ import yesno from 'yesno';
  * - help (-h): Show help
  * - disableExec: Show command only without execution
  */
-let cli = yargs
+let cli = yargs(hideBin(process.argv))
 	/** 子樹路徑（必填），別名為 -P / Subtree path (required), alias -P */
 	.option('prefix', {
 		alias: ['P'],
@@ -92,11 +93,11 @@ let cli = yargs
 		normalize: true,
 		default: process.cwd(),
 	})
-	/** 版本號碼旗標，別名為 -v / Version flag, alias -v */
-	.option('version', {
-		alias: ['v'],
-		boolean: true,
-	})
+	// /** 版本號碼旗標，別名為 -v / Version flag, alias -v */
+	// .option('version', {
+	// 	alias: ['v'],
+	// 	boolean: true,
+	// })
 	/** 說明旗標，別名為 -h / Help flag, alias -h */
 	.option('help', {
 		alias: ['h'],
@@ -126,37 +127,36 @@ cli = _setup_cmd(cli, EnumSubtreeCmd.split);
  */
 cli
 	.strict(false)
-	.help()
-	.showHelpOnFail(true)
-	.version('v')
-	.demandCommand()
-	.command('$0', '', (yargs) =>
+	// .help()
+	// .showHelpOnFail(true)
+	// .version('v')
+	// .demandCommand()
+	.command('$0', '', ((yargs) => yargs) as any, async function (this: typeof cli, argv: any)
 	{
-
-		// @ts-ignore
 		/**
 		 * 若使用者請求說明，顯示完整幫助訊息
 		 * If user requests help, show full help message
 		 */
-		if (yargs.argv.help || yargs.argv.h)
+		if (argv.help || argv['h'])
 		{
-			return yargs.showHelp('info')
+			this.showHelp('info')
+			return;
 		}
-		// @ts-ignore
 		/**
 		 * 若使用者請求版本，顯示版本號碼
 		 * If user requests version, show version number
 		 */
-		else if (yargs.argv.version || yargs.argv.v)
+		else if (argv['version'] || argv['v'])
 		{
-			return console.log(`${version}`)
+			console.log(`${version}`)
+			return;
 		}
 
-		debug.log(yargs.argv);
+		debug.log(argv);
 
-		yargs.showHelp()
+		this.showHelp()
 	})
-	.parse()
+	.parseSync()
 ;
 
 /**
@@ -179,7 +179,7 @@ cli
  * @param cmd - subtree 命令類型 / Subtree command type
  * @returns 更新後的 yargs 實例 / Updated yargs instance
  */
-function _setup_cmd<Y extends typeof cli>(yargs: Y, cmd: EnumSubtreeCmd): Y
+function _setup_cmd<Y extends Argv>(yargs: Y, cmd: EnumSubtreeCmd): Y
 {
 	let aliases: string[] = [cmd];
 
@@ -195,12 +195,9 @@ function _setup_cmd<Y extends typeof cli>(yargs: Y, cmd: EnumSubtreeCmd): Y
 		aliases = [cmd, 'clone', 'init'];
 	}
 
-	aliases.map(cmd => `${cmd} [remote] [branch]`)
-
 	yargs
-		.command(aliases, ``, (yargs) =>
+		.command(aliases, ``, ((yargs) =>
 		{
-
 			/**
 			 * split 命令需要額外的選項：
 			 * - rejoin: 繼續累積分割記錄
@@ -222,26 +219,29 @@ function _setup_cmd<Y extends typeof cli>(yargs: Y, cmd: EnumSubtreeCmd): Y
 				;
 			}
 
-			let argv = yargs.parseSync();
-
+			return yargs
+		}) as any, async function (this: typeof cli, argv: any)
+		{
 			/**
 			 * 若請求說明，顯示該子命令的幫助訊息
 			 * If help requested, show help message for this subcommand
 			 */
 			if (argv.help || argv['h'])
 			{
-				return yargs.showHelp()
+				this.showHelp()
+				return;
 			}
 			/**
 			 * 若請求版本，顯示版本號碼
 			 * If version requested, show version number
 			 */
-			else if (argv.version || argv['v'])
+			else if (argv['version'] || argv['v'])
 			{
-				return console.log(`${version}`)
+				console.log(`${version}`)
+				return;
 			}
 
-			return _builder(cmd, yargs)
+			return _builder(cmd, argv, this)
 		})
 	;
 
@@ -269,10 +269,8 @@ function _setup_cmd<Y extends typeof cli>(yargs: Y, cmd: EnumSubtreeCmd): Y
  * @param cmd - subtree 命令類型 / Subtree command type
  * @param yargs - yargs 實例 / yargs instance
  */
-async function _builder(cmd: EnumSubtreeCmd, yargs: typeof cli)
+async function _builder(cmd: EnumSubtreeCmd, argv: any, yargs: Argv)
 {
-	const argv = yargs.parseSync();
-
 	/**
 	 * 解構 CLI 參數，分離已知參數和額外參數
 	 * Destructure CLI arguments, separating known arguments and extra arguments
