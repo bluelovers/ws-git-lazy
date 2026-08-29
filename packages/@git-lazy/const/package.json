@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/const",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Constants for git subprocess execution, including buffer size limits to prevent ENOBUFS errors",
   "keywords": [
     "git",

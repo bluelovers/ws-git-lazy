@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/branch",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": false,
   "description": "@git-lazy/branch",
   "keywords": [],
@@ -39,10 +39,10 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/util": "^2.0.0",
-    "@lazy-spawn/stringify": "^2.0.0",
-    "git-root2": "^2.0.0",
-    "gitlog2": "^6.0.0",
+    "@git-lazy/util": "^2.0.1",
+    "@lazy-spawn/stringify": "^2.0.1",
+    "git-root2": "^2.0.1",
+    "gitlog2": "^6.0.1",
     "tslib": "^2.0.0"
   },
   "publishConfig": {

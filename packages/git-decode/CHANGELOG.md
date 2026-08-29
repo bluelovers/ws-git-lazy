@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.1](https://github.com/bluelovers/ws-git-lazy/compare/git-decode@1.0.21...git-decode@2.0.1) (2026-08-29)
+
+
+### BREAKING CHANGES
+
+* **workspace:** migrate to pnpm and standardize package configurations
+
+
+
+### 📦　Code Refactoring
+
+* **workspace:** migrate to pnpm and standardize package configurations ([29ba32c](https://github.com/bluelovers/ws-git-lazy/commit/29ba32c7e61f69b66a353bd56239e37bbdbc1906))
+
+
+### 🚨　Tests
+
+* **snapshots:** 更新測試快照格式與註解連結 ([d89ef6b](https://github.com/bluelovers/ws-git-lazy/commit/d89ef6b15500d62aebf7e2d3c13cfdb888741227))
+* **workspace:** 建立中央化測試路徑管理機制 ([d53f659](https://github.com/bluelovers/ws-git-lazy/commit/d53f65900bf34f0f9d96abb3ff5389b9ea201313))
+
+
+### 🛠　Build System
+
+* **git-decode:** 將 preversion 指令由 yarn 改為 pnpm ([e3cbcfc](https://github.com/bluelovers/ws-git-lazy/commit/e3cbcfc76101894c40ec226ab5f33b67afd8009b))
+
+
+### 🔖　Miscellaneous
+
+* . ([b68bed0](https://github.com/bluelovers/ws-git-lazy/commit/b68bed06217e353699f133e89e03513c9caadf76))
+* . ([c4b75f3](https://github.com/bluelovers/ws-git-lazy/commit/c4b75f365cedb40a695269282caec4fffa2cdee7))
+
+
+
 # [2.0.0](https://github.com/bluelovers/ws-git-lazy/compare/git-decode@1.0.21...git-decode@2.0.0) (2026-08-29)
 
 

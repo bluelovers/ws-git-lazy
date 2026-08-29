@@ -1,6 +1,6 @@
 {
   "name": "git-rev-range",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "git-rev-range",
   "keywords": [
     "commit",
@@ -45,7 +45,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "gitlog2": "^6.0.0",
+    "gitlog2": "^6.0.1",
     "tslib": "^2.0.0"
   },
   "gitHead": "e6872f3abd350ed73ab7d95b5175cb20fbf5d07d"

@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/util",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": false,
   "description": "@git-lazy core lib and a better cross spawn for git",
   "keywords": [],
@@ -36,8 +36,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/debug": "^2.0.0",
-    "@git-lazy/spawn": "^2.0.0",
+    "@git-lazy/debug": "^2.0.1",
+    "@git-lazy/spawn": "^2.0.1",
     "micromatch": "^4.0.8",
     "tslib": "^2.0.0"
   },

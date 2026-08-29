@@ -3,6 +3,37 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.1](https://github.com/bluelovers/ws-git-lazy/compare/git-rev-range@1.1.36...git-rev-range@2.0.1) (2026-08-29)
+
+
+### BREAKING CHANGES
+
+* **workspace:** migrate to pnpm and standardize package configurations
+
+
+
+### 📦　Code Refactoring
+
+* **workspace:** migrate to pnpm and standardize package configurations ([29ba32c](https://github.com/bluelovers/ws-git-lazy/commit/29ba32c7e61f69b66a353bd56239e37bbdbc1906))
+
+
+### 🚨　Tests
+
+* **workspace:** 建立中央化測試路徑管理機制 ([d53f659](https://github.com/bluelovers/ws-git-lazy/commit/d53f65900bf34f0f9d96abb3ff5389b9ea201313))
+
+
+### ♻️　Chores
+
+* **git-rev-range:** update code comments, metadata and README ([a4faad6](https://github.com/bluelovers/ws-git-lazy/commit/a4faad6faa553d622acaf3446b784e4f22886e4e))
+* **git-root2:** update code comments, metadata and README ([f648d88](https://github.com/bluelovers/ws-git-lazy/commit/f648d88b095f36500c2d55040569e5d4bc5c305a))
+
+
+### 🔖　Miscellaneous
+
+* . ([b68bed0](https://github.com/bluelovers/ws-git-lazy/commit/b68bed06217e353699f133e89e03513c9caadf76))
+
+
+
 # [2.0.0](https://github.com/bluelovers/ws-git-lazy/compare/git-rev-range@1.1.36...git-rev-range@2.0.0) (2026-08-29)
 
 
