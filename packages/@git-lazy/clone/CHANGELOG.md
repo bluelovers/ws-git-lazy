@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/clone@1.0.22...@git-lazy/clone@2.0.0) (2026-08-29)
+
+
+### BREAKING CHANGES
+
+* **workspace:** migrate to pnpm and standardize package configurations
+
+
+
+### 📦　Code Refactoring
+
+* **workspace:** migrate to pnpm and standardize package configurations ([29ba32c](https://github.com/bluelovers/ws-git-lazy/commit/29ba32c7e61f69b66a353bd56239e37bbdbc1906))
+
+
+### 🚨　Tests
+
+* **workspace:** 建立中央化測試路徑管理機制 ([d53f659](https://github.com/bluelovers/ws-git-lazy/commit/d53f65900bf34f0f9d96abb3ff5389b9ea201313))
+
+
+### 🛠　Build System
+
+* **types:** 優化型別定義文件與增強 JSDoc 說明 ([8a16606](https://github.com/bluelovers/ws-git-lazy/commit/8a166067b160ca100c56a19b3995eab0d605d94a))
+
+
+### ♻️　Chores
+
+* **@git-lazy/clone:** update code comments, metadata and README ([1297a97](https://github.com/bluelovers/ws-git-lazy/commit/1297a97b86d16caf923236358687054231a5d646))
+
+
+
 ## [1.0.22](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/clone@1.0.21...@git-lazy/clone@1.0.22) (2024-03-09)
 
 

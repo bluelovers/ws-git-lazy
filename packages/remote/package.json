@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/remote",
-  "version": "1.0.43",
+  "version": "2.0.0",
   "private": false,
   "description": "@git-lazy/remote",
   "keywords": [],
@@ -40,8 +40,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/util": "^1.0.43",
-    "@lazy-spawn/stringify": "^1.0.7",
+    "@git-lazy/util": "^2.0.0",
+    "@lazy-spawn/stringify": "^2.0.0",
     "tslib": "^2.0.0"
   },
   "publishConfig": {

@@ -3,6 +3,37 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/change-root-dir@1.0.42...@git-lazy/change-root-dir@2.0.0) (2026-08-29)
+
+
+### BREAKING CHANGES
+
+* **workspace:** migrate to pnpm and standardize package configurations
+
+
+
+### 📦　Code Refactoring
+
+* **workspace:** migrate to pnpm and standardize package configurations ([29ba32c](https://github.com/bluelovers/ws-git-lazy/commit/29ba32c7e61f69b66a353bd56239e37bbdbc1906))
+
+
+### 🚨　Tests
+
+* **workspace:** 建立中央化測試路徑管理機制 ([d53f659](https://github.com/bluelovers/ws-git-lazy/commit/d53f65900bf34f0f9d96abb3ff5389b9ea201313))
+
+
+### 🛠　Build System
+
+* **types:** 優化型別定義文件與增強 JSDoc 說明 ([8a16606](https://github.com/bluelovers/ws-git-lazy/commit/8a166067b160ca100c56a19b3995eab0d605d94a))
+
+
+### ♻️　Chores
+
+* **@git-lazy/tag:** update code comments, metadata and README ([7708b2a](https://github.com/bluelovers/ws-git-lazy/commit/7708b2a6ac6bb2644983c65450d2cc33aa8ef76d))
+* **change-root-dir:** update code comments, metadata and README ([2364f39](https://github.com/bluelovers/ws-git-lazy/commit/2364f39dc200996feaecc1a9c7b3a9ea3379e55c))
+
+
+
 ## [1.0.42](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/change-root-dir@1.0.41...@git-lazy/change-root-dir@1.0.42) (2024-03-09)
 
 **Note:** Version bump only for package @git-lazy/change-root-dir

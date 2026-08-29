@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/remote@1.0.43...@git-lazy/remote@2.0.0) (2026-08-29)
+
+
+### BREAKING CHANGES
+
+* **workspace:** migrate to pnpm and standardize package configurations
+
+
+
+### 📦　Code Refactoring
+
+* **workspace:** migrate to pnpm and standardize package configurations ([29ba32c](https://github.com/bluelovers/ws-git-lazy/commit/29ba32c7e61f69b66a353bd56239e37bbdbc1906))
+
+
+### 🚨　Tests
+
+* **workspace:** 建立中央化測試路徑管理機制 ([d53f659](https://github.com/bluelovers/ws-git-lazy/commit/d53f65900bf34f0f9d96abb3ff5389b9ea201313))
+
+
+### ♻️　Chores
+
+* **remote:** update code comments, metadata and README ([e86e841](https://github.com/bluelovers/ws-git-lazy/commit/e86e841eb578201034fe607a03be4fc99d295ea8))
+* **root:** update code comments, metadata and README ([f639bef](https://github.com/bluelovers/ws-git-lazy/commit/f639befcfa91ceb5228e2fbc955a34eeaf84363c))
+
+
+
 ## [1.0.43](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/remote@1.0.42...@git-lazy/remote@1.0.43) (2024-03-09)
 
 **Note:** Version bump only for package @git-lazy/remote

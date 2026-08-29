@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/tag-list@1.0.12...@git-lazy/tag-list@2.0.0) (2026-08-29)
+
+
+### BREAKING CHANGES
+
+* **workspace:** migrate to pnpm and standardize package configurations
+
+
+
+### 📦　Code Refactoring
+
+* **workspace:** migrate to pnpm and standardize package configurations ([29ba32c](https://github.com/bluelovers/ws-git-lazy/commit/29ba32c7e61f69b66a353bd56239e37bbdbc1906))
+
+
+### 🚨　Tests
+
+* **workspace:** 建立中央化測試路徑管理機制 ([d53f659](https://github.com/bluelovers/ws-git-lazy/commit/d53f65900bf34f0f9d96abb3ff5389b9ea201313))
+
+
+### 🛠　Build System
+
+* **types:** 優化型別定義文件與增強 JSDoc 說明 ([8a16606](https://github.com/bluelovers/ws-git-lazy/commit/8a166067b160ca100c56a19b3995eab0d605d94a))
+
+
+### ♻️　Chores
+
+* **@git-lazy/tag-list:** update code comments, metadata and README ([eec6449](https://github.com/bluelovers/ws-git-lazy/commit/eec64493792f6d45f51f991453676848318fbdde))
+
+
+
 ## [1.0.12](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/tag-list@1.0.11...@git-lazy/tag-list@1.0.12) (2024-03-09)
 
 **Note:** Version bump only for package @git-lazy/tag-list

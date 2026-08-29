@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/subtree@1.0.35...@git-lazy/subtree@2.0.0) (2026-08-29)
+
+
+### BREAKING CHANGES
+
+* **workspace:** migrate to pnpm and standardize package configurations
+
+
+
+### 📦　Code Refactoring
+
+* **subtree:** 優化 CLI 實例化與參數解析邏輯 ([d67ba92](https://github.com/bluelovers/ws-git-lazy/commit/d67ba924df9ed35b41de36a78dd32b8c1d86898a))
+* **workspace:** migrate to pnpm and standardize package configurations ([29ba32c](https://github.com/bluelovers/ws-git-lazy/commit/29ba32c7e61f69b66a353bd56239e37bbdbc1906))
+
+
+### 🚨　Tests
+
+* **snapshots:** 更新測試快照格式與註解連結 ([d89ef6b](https://github.com/bluelovers/ws-git-lazy/commit/d89ef6b15500d62aebf7e2d3c13cfdb888741227))
+* **workspace:** 建立中央化測試路徑管理機制 ([d53f659](https://github.com/bluelovers/ws-git-lazy/commit/d53f65900bf34f0f9d96abb3ff5389b9ea201313))
+
+
+### 🛠　Build System
+
+* **types:** 優化型別定義文件與增強 JSDoc 說明 ([8a16606](https://github.com/bluelovers/ws-git-lazy/commit/8a166067b160ca100c56a19b3995eab0d605d94a))
+
+
+### ♻️　Chores
+
+* **@git-lazy/subtree:** update code comments, metadata and README ([b93c76e](https://github.com/bluelovers/ws-git-lazy/commit/b93c76e433144b0dc5cbbf1d60e760b35da866c8))
+
+
+
 ## [1.0.35](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/subtree@1.0.34...@git-lazy/subtree@1.0.35) (2024-03-09)
 
 **Note:** Version bump only for package @git-lazy/subtree
