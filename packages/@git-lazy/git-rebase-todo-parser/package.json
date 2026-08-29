@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/git-rebase-todo-parser",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "parse git-rebase-todo file",
   "keywords": [
     "create-by-yarn-tool",

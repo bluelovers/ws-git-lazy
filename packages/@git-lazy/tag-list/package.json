@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/tag-list",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Retrieve and query git tag lists with sorting, filtering, and merged-branch support",
   "keywords": [
     "git",
@@ -59,7 +59,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/spawn": "^2.0.2",
+    "@git-lazy/spawn": "^2.0.3",
     "ts-type": "^3.0.13",
     "tslib": "^2.8.1"
   },

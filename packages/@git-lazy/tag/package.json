@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/tag",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Create git tags programmatically with support for annotated, signed, and force-overwrite options",
   "keywords": [
     "git",
@@ -47,7 +47,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/spawn": "^2.0.2",
+    "@git-lazy/spawn": "^2.0.3",
     "tslib": "^2.8.1"
   },
   "publishConfig": {

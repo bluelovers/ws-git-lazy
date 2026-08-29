@@ -1,6 +1,6 @@
 {
   "name": "git-dummy-commit2",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Create a dummy commit for testing",
   "keywords": [
     "cli-app",
@@ -44,7 +44,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/spawn": "^2.0.2",
+    "@git-lazy/spawn": "^2.0.3",
     "tslib": "^2.0.0"
   },
   "devDependencies": {

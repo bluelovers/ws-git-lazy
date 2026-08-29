@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.0.3](https://github.com/bluelovers/ws-git-lazy/compare/gitlog2@6.0.2...gitlog2@6.0.3) (2026-08-29)
+
+
+
+### 🔖　Miscellaneous
+
+* . ([85fec52](https://github.com/bluelovers/ws-git-lazy/commit/85fec521ac726836cd5e231e01db133ac6c676df))
+
+
+
 ## [6.0.2](https://github.com/bluelovers/ws-git-lazy/compare/gitlog2@6.0.1...gitlog2@6.0.2) (2026-08-29)
 
 
