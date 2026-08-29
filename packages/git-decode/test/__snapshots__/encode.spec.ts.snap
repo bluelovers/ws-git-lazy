@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`decode "66魔77神転生2.CT" = "66\\351\\255\\22477\\347\\245\\236\\350\\273\\242\\347\\224\\2372.CT" 1`] = `""66魔77神転生2.CT""`;
 

@@ -1,70 +1,70 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`prefix ../node-novel-info 1`] = `
-Object {
+{
   "prefix": "../node-novel-info",
   "prefixType": 1,
 }
 `;
 
 exports[`prefix ..\\node-novel-info 1`] = `
-Object {
+{
   "prefix": "../node-novel-info",
   "prefixType": 1,
 }
 `;
 
 exports[`prefix ./node-novel-info 1`] = `
-Object {
+{
   "prefix": "./node-novel-info",
   "prefixType": 1,
 }
 `;
 
 exports[`prefix .\\node-novel-info 1`] = `
-Object {
+{
   "prefix": "./node-novel-info",
   "prefixType": 1,
 }
 `;
 
 exports[`prefix //node-novel-info 1`] = `
-Object {
+{
   "prefix": "node-novel-info",
   "prefixType": 0,
 }
 `;
 
 exports[`prefix /node-novel-info 1`] = `
-Object {
+{
   "prefix": "node-novel-info",
   "prefixType": 0,
 }
 `;
 
 exports[`prefix \\\\node-novel-info 1`] = `
-Object {
+{
   "prefix": "node-novel-info",
   "prefixType": 0,
 }
 `;
 
 exports[`prefix \\node-novel-info 1`] = `
-Object {
+{
   "prefix": "node-novel-info",
   "prefixType": 0,
 }
 `;
 
 exports[`prefix packages/node-novel-info 1`] = `
-Object {
+{
   "prefix": "packages/node-novel-info",
   "prefixType": 0,
 }
 `;
 
 exports[`prefix packages\\node-novel-info 1`] = `
-Object {
+{
   "prefix": "packages/node-novel-info",
   "prefixType": 0,
 }
