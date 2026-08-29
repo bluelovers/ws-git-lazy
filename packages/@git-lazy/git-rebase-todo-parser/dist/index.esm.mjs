@@ -1,27 +1,32 @@
 import { LineByLine as e } from "@lazy-node/readlines";
 
-const r = /^(\w+)\s(\w+)\s(.*)$/;
+let r = /*#__PURE__*/ function(e) {
+  return e[e.COMMENT = 0] = "COMMENT", e[e.COMMAND = 1] = "COMMAND", e;
+}({}), a = /*#__PURE__*/ function(e) {
+  return e.pick = "pick", e.reword = "reword", e.edit = "edit", e.squash = "squash", 
+  e.fixup = "fixup", e.exec = "exec", e;
+}({});
+
+function toRebaseCommand(e) {
+  return a[e];
+}
+
+const n = /^(\w+)\s(\w+)\s(.*)$/;
 
 function isRebaseCommentLineString(e) {
   return /^(?:\s*)(?:#.*)?$/.test(e);
 }
 
 function isRebaseCommentLine(e) {
-  return 0 === e.type;
+  return e.type === r.COMMENT;
 }
 
 function isRebaseCommandLine(e) {
-  return 1 === e.type;
+  return e.type === r.COMMAND;
 }
 
 function filterRebaseListByType(e, r) {
-  return e.filter((e => e.type === r));
-}
-
-var a, o;
-
-function toRebaseCommand(e) {
-  return o[e];
+  return e.filter(e => e.type === r);
 }
 
 function validRebaseCommand(e) {
@@ -34,21 +39,21 @@ function assertRebaseCommand(e) {
 }
 
 function parseRebaseCommandLine(e) {
-  const a = r.exec(e), [, o, n, s] = a;
-  return assertRebaseCommand(o), {
+  const r = n.exec(e), [, a, o, s] = r;
+  return assertRebaseCommand(a), {
     raw: e,
-    cmd: o,
-    hash: n,
+    cmd: a,
+    hash: o,
     message: s
   };
 }
 
 function parseRebaseLine(e) {
   return isRebaseCommentLineString(e) ? {
-    type: 0,
+    type: r.COMMENT,
     raw: e
   } : {
-    type: 1,
+    type: r.COMMAND,
     ...parseRebaseCommandLine(e)
   };
 }
@@ -70,12 +75,5 @@ function parseRebaseTodo(e) {
   return [ ...(Array.isArray(e) ? generatorParseRebaseTodoFromArray : generatorParseRebaseTodoFromBuffer)(e) ];
 }
 
-!function(e) {
-  e[e.COMMENT = 0] = "COMMENT", e[e.COMMAND = 1] = "COMMAND";
-}(a || (a = {})), function(e) {
-  e.pick = "pick", e.reword = "reword", e.edit = "edit", e.squash = "squash", e.fixup = "fixup", 
-  e.exec = "exec";
-}(o || (o = {}));
-
-export { o as EnumRebaseCommands, a as EnumRebaseLineType, assertRebaseCommand, parseRebaseTodo as default, filterRebaseListByType, generatorParseRebaseTodoFromArray, generatorParseRebaseTodoFromBuffer, generatorParseRebaseTodoFromIterable, isRebaseCommandLine, isRebaseCommentLine, isRebaseCommentLineString, parseRebaseCommandLine, parseRebaseLine, parseRebaseTodo, r as re, toRebaseCommand, validRebaseCommand };
+export { a as EnumRebaseCommands, r as EnumRebaseLineType, assertRebaseCommand, parseRebaseTodo as default, filterRebaseListByType, generatorParseRebaseTodoFromArray, generatorParseRebaseTodoFromBuffer, generatorParseRebaseTodoFromIterable, isRebaseCommandLine, isRebaseCommentLine, isRebaseCommentLineString, parseRebaseCommandLine, parseRebaseLine, parseRebaseTodo, n as re, toRebaseCommand, validRebaseCommand };
 //# sourceMappingURL=index.esm.mjs.map

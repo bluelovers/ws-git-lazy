@@ -10,11 +10,11 @@ function crossSpawnOutput(e, n = {
   clearEol: !0
 }) {
   let u = "";
-  return u = !Buffer.isBuffer(e) && Array.isArray(e) ? e.filter((function(r) {
+  return u = !Buffer.isBuffer(e) && Array.isArray(e) ? e.filter(function(r) {
     return !(!r || !r.length);
-  })).map((function(r) {
+  }).map(function(r) {
     return r.toString();
-  })).join("\n") : (e || "").toString(), n.stripAnsi && (u = t.stripAnsiValue(u)), 
+  }).join("\n") : (e || "").toString(), n.stripAnsi && (u = t.stripAnsiValue(u)), 
   u = r.crlf(u), (n.clearEol || null == n.clearEol) && (u = u.replace(/\n+$/g, "")), 
   u;
 }

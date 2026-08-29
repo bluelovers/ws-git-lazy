@@ -4,38 +4,38 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 var readlines = require('@lazy-node/readlines');
 
-const re = /^(\w+)\s(\w+)\s(.*)$/;
-function isRebaseCommentLineString(line) {
-  return /^(?:\s*)(?:#.*)?$/.test(line);
-}
-function isRebaseCommentLine(line) {
-  return line.type === 0 /* EnumRebaseLineType.COMMENT */;
-}
-function isRebaseCommandLine(line) {
-  return line.type === 1 /* EnumRebaseLineType.COMMAND */;
-}
-function filterRebaseListByType(lines, type) {
-  // @ts-ignore
-  return lines.filter(line => line.type === type);
-}
-
-exports.EnumRebaseLineType = void 0;
-(function (EnumRebaseLineType) {
+let EnumRebaseLineType = /*#__PURE__*/function (EnumRebaseLineType) {
   EnumRebaseLineType[EnumRebaseLineType["COMMENT"] = 0] = "COMMENT";
   EnumRebaseLineType[EnumRebaseLineType["COMMAND"] = 1] = "COMMAND";
-})(exports.EnumRebaseLineType || (exports.EnumRebaseLineType = {}));
-exports.EnumRebaseCommands = void 0;
-(function (EnumRebaseCommands) {
+  return EnumRebaseLineType;
+}({});
+let EnumRebaseCommands = /*#__PURE__*/function (EnumRebaseCommands) {
   EnumRebaseCommands["pick"] = "pick";
   EnumRebaseCommands["reword"] = "reword";
   EnumRebaseCommands["edit"] = "edit";
   EnumRebaseCommands["squash"] = "squash";
   EnumRebaseCommands["fixup"] = "fixup";
   EnumRebaseCommands["exec"] = "exec";
-})(exports.EnumRebaseCommands || (exports.EnumRebaseCommands = {}));
+  return EnumRebaseCommands;
+}({});
 function toRebaseCommand(cmd) {
   // @ts-ignore
-  return exports.EnumRebaseCommands[cmd];
+  return EnumRebaseCommands[cmd];
+}
+
+const re = /^(\w+)\s(\w+)\s(.*)$/;
+function isRebaseCommentLineString(line) {
+  return /^(?:\s*)(?:#.*)?$/.test(line);
+}
+function isRebaseCommentLine(line) {
+  return line.type === EnumRebaseLineType.COMMENT;
+}
+function isRebaseCommandLine(line) {
+  return line.type === EnumRebaseLineType.COMMAND;
+}
+function filterRebaseListByType(lines, type) {
+  // @ts-ignore
+  return lines.filter(line => line.type === type);
 }
 
 function validRebaseCommand(cmd) {
@@ -62,12 +62,12 @@ function parseRebaseCommandLine(raw) {
 function parseRebaseLine(raw) {
   if (isRebaseCommentLineString(raw)) {
     return {
-      type: 0 /* EnumRebaseLineType.COMMENT */,
+      type: EnumRebaseLineType.COMMENT,
       raw
     };
   }
   return {
-    type: 1 /* EnumRebaseLineType.COMMAND */,
+    type: EnumRebaseLineType.COMMAND,
     ...parseRebaseCommandLine(raw)
   };
 }
@@ -90,6 +90,8 @@ function parseRebaseTodo(context) {
   return [...(Array.isArray(context) ? generatorParseRebaseTodoFromArray : generatorParseRebaseTodoFromBuffer)(context)];
 }
 
+exports.EnumRebaseCommands = EnumRebaseCommands;
+exports.EnumRebaseLineType = EnumRebaseLineType;
 exports.assertRebaseCommand = assertRebaseCommand;
 exports.default = parseRebaseTodo;
 exports.filterRebaseListByType = filterRebaseListByType;

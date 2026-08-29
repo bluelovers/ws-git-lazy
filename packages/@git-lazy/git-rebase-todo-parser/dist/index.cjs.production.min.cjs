@@ -6,16 +6,21 @@ Object.defineProperty(exports, "__esModule", {
 
 var e = require("@lazy-node/readlines");
 
-const r = /^(\w+)\s(\w+)\s(.*)$/;
+let r = /*#__PURE__*/ function(e) {
+  return e[e.COMMENT = 0] = "COMMENT", e[e.COMMAND = 1] = "COMMAND", e;
+}({}), a = /*#__PURE__*/ function(e) {
+  return e.pick = "pick", e.reword = "reword", e.edit = "edit", e.squash = "squash", 
+  e.fixup = "fixup", e.exec = "exec", e;
+}({});
+
+function toRebaseCommand(e) {
+  return a[e];
+}
+
+const o = /^(\w+)\s(\w+)\s(.*)$/;
 
 function isRebaseCommentLineString(e) {
   return /^(?:\s*)(?:#.*)?$/.test(e);
-}
-
-var a, o;
-
-function toRebaseCommand(e) {
-  return exports.EnumRebaseCommands[e];
 }
 
 function validRebaseCommand(e) {
@@ -28,10 +33,10 @@ function assertRebaseCommand(e) {
 }
 
 function parseRebaseCommandLine(e) {
-  const a = r.exec(e), [, o, s, n] = a;
-  return assertRebaseCommand(o), {
+  const r = o.exec(e), [, a, s, n] = r;
+  return assertRebaseCommand(a), {
     raw: e,
-    cmd: o,
+    cmd: a,
     hash: s,
     message: n
   };
@@ -39,10 +44,10 @@ function parseRebaseCommandLine(e) {
 
 function parseRebaseLine(e) {
   return isRebaseCommentLineString(e) ? {
-    type: 0,
+    type: r.COMMENT,
     raw: e
   } : {
-    type: 1,
+    type: r.COMMAND,
     ...parseRebaseCommandLine(e)
   };
 }
@@ -64,20 +69,17 @@ function parseRebaseTodo(e) {
   return [ ...(Array.isArray(e) ? generatorParseRebaseTodoFromArray : generatorParseRebaseTodoFromBuffer)(e) ];
 }
 
-exports.EnumRebaseLineType = void 0, (a = exports.EnumRebaseLineType || (exports.EnumRebaseLineType = {}))[a.COMMENT = 0] = "COMMENT", 
-a[a.COMMAND = 1] = "COMMAND", exports.EnumRebaseCommands = void 0, (o = exports.EnumRebaseCommands || (exports.EnumRebaseCommands = {})).pick = "pick", 
-o.reword = "reword", o.edit = "edit", o.squash = "squash", o.fixup = "fixup", o.exec = "exec", 
-exports.assertRebaseCommand = assertRebaseCommand, exports.default = parseRebaseTodo, 
-exports.filterRebaseListByType = function filterRebaseListByType(e, r) {
-  return e.filter((e => e.type === r));
+exports.EnumRebaseCommands = a, exports.EnumRebaseLineType = r, exports.assertRebaseCommand = assertRebaseCommand, 
+exports.default = parseRebaseTodo, exports.filterRebaseListByType = function filterRebaseListByType(e, r) {
+  return e.filter(e => e.type === r);
 }, exports.generatorParseRebaseTodoFromArray = generatorParseRebaseTodoFromArray, 
 exports.generatorParseRebaseTodoFromBuffer = generatorParseRebaseTodoFromBuffer, 
 exports.generatorParseRebaseTodoFromIterable = generatorParseRebaseTodoFromIterable, 
 exports.isRebaseCommandLine = function isRebaseCommandLine(e) {
-  return 1 === e.type;
+  return e.type === r.COMMAND;
 }, exports.isRebaseCommentLine = function isRebaseCommentLine(e) {
-  return 0 === e.type;
+  return e.type === r.COMMENT;
 }, exports.isRebaseCommentLineString = isRebaseCommentLineString, exports.parseRebaseCommandLine = parseRebaseCommandLine, 
 exports.parseRebaseLine = parseRebaseLine, exports.parseRebaseTodo = parseRebaseTodo, 
-exports.re = r, exports.toRebaseCommand = toRebaseCommand, exports.validRebaseCommand = validRebaseCommand;
+exports.re = o, exports.toRebaseCommand = toRebaseCommand, exports.validRebaseCommand = validRebaseCommand;
 //# sourceMappingURL=index.cjs.production.min.cjs.map
