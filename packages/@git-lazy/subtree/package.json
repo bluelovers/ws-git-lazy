@@ -32,8 +32,8 @@
     "test": "test"
   },
   "scripts": {
-    "coverage": "npx nyc pnpm run test",
-    "lint": "npx eslint **/*.ts",
+    "coverage": "ynpx nyc pnpm run test",
+    "lint": "ynpx eslint **/*.ts",
     "test": "node --run test:jest --",
     "test:jest": "jest",
     "test:jest:snapshot": "dotenv --override -- jest -u",

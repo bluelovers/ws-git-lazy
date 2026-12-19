@@ -25,14 +25,14 @@
     "test:snapshot": "pnpm run test -- -u",
     "test:tsd": "ynpx tsd",
     "npm:publish": "npm publish",
-    "npm:publish:lerna": "npx lerna publish --yes --cd-version patch",
+    "npm:publish:lerna": "ynpx lerna publish --yes --cd-version patch",
     "preversion": "pnpm run test",
-    "prepublish:lockfile": "npx sync-lockfile .",
+    "prepublish:lockfile": "echo ynpx sync-lockfile .",
     "prepublishOnly_": "pnpm run ncu && pnpm run sort-package-json && pnpm run test",
     "postpublish": "echo \"publish new version\"",
     "postpublish_": "git commit -m \"chore(release): publish\" .",
-    "ncu": "npx yarn-tool ncu -u",
-    "sort-package-json": "npx yarn-tool sort",
+    "ncu": "yarn-tool ncu -u",
+    "sort-package-json": "yarn-tool sort",
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {

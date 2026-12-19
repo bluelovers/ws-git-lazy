@@ -40,7 +40,7 @@
     "prepublishOnly:check-bin": "ynpx --quiet @yarn-tool/check-pkg-bin",
     "prepublishOnly:update": "pnpm run ncu && pnpm run sort-package-json",
     "ncu": "ynpx --quiet yarn-tool -- ncu -u",
-    "sort-package-json": "npx yarn-tool sort",
+    "sort-package-json": "yarn-tool sort",
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {

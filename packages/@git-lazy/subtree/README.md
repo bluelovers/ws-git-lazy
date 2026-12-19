@@ -49,10 +49,10 @@ await subtreeSplit({
 
 ```bash
 # 使用 CLI 工具 / Use CLI tool
-npx subtree add --prefix packages/my-lib --remote origin --branch main
-npx subtree push --prefix packages/my-lib --remote origin --branch main
-npx subtree pull --prefix packages/my-lib --remote origin --branch main
-npx subtree split --prefix packages/my-lib --branch extracted
+pnpm dlx @git-lazy/subtree add --prefix packages/my-lib --remote origin --branch main
+pnpm dlx @git-lazy/subtree push --prefix packages/my-lib --remote origin --branch main
+pnpm dlx @git-lazy/subtree pull --prefix packages/my-lib --remote origin --branch main
+pnpm dlx @git-lazy/subtree split --prefix packages/my-lib --branch extracted
 ```
 
 ## API
