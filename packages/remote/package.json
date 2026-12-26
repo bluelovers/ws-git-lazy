@@ -49,7 +49,7 @@
   "dependencies": {
     "@git-lazy/util": "^3.0.0",
     "@lazy-spawn/stringify": "^3.0.0",
-    "tslib": "^2.0.0"
+    "tslib": "^2.9.1"
   },
   "publishConfig": {
     "access": "public"

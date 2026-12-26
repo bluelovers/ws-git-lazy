@@ -48,8 +48,8 @@
     "@git-lazy/root": "^3.0.0",
     "@git-lazy/util": "^3.0.0",
     "@lazy-spawn/stringify": "^3.0.0",
-    "ts-type": "^3.0.13",
-    "tslib": "^2.0.0"
+    "ts-type": "^3.0.29",
+    "tslib": "^2.9.1"
   },
   "publishConfig": {
     "access": "public"

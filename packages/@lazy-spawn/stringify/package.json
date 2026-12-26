@@ -83,9 +83,9 @@
   },
   "dependencies": {
     "@lazy-spawn/strip-ansi": "^3.0.0",
-    "crlf-normalize": "^1.0.20",
+    "crlf-normalize": "^1.0.26",
     "cross-spawn-extra": "^3.0.3",
-    "ts-type": "^3.0.13"
+    "ts-type": "^3.0.29"
   },
   "publishConfig": {
     "access": "public"

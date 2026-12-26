@@ -46,7 +46,7 @@
     "@git-lazy/debug": "^3.0.0",
     "@git-lazy/spawn": "^3.0.0",
     "micromatch": "^4.0.8",
-    "tslib": "^2.0.0"
+    "tslib": "^2.9.1"
   },
   "publishConfig": {
     "access": "public"

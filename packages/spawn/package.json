@@ -49,16 +49,16 @@
   },
   "dependencies": {
     "@git-lazy/debug": "^3.0.0",
-    "@lazy-glob/sort-tree": "^1.0.13",
+    "@lazy-glob/sort-tree": "^1.0.16",
     "@lazy-spawn/stringify": "^3.0.0",
     "@lazy-spawn/strip-ansi": "^3.0.0",
-    "array-hyper-unique": "^2.1.8",
+    "array-hyper-unique": "^2.1.10",
     "bluebird": "^3.7.2",
-    "crlf-normalize": "^1.0.20",
+    "crlf-normalize": "^1.0.26",
     "cross-spawn-extra": "^3.0.3",
-    "debug-color2": "^1.3.2",
+    "debug-color2": "^3.0.2",
     "promise-tap-then-catch": "^1.0.6",
-    "tslib": "^2.0.0"
+    "tslib": "^2.9.1"
   },
   "publishConfig": {
     "access": "public"

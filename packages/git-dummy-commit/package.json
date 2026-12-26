@@ -52,7 +52,7 @@
   },
   "dependencies": {
     "@git-lazy/spawn": "^3.0.0",
-    "tslib": "^2.0.0"
+    "tslib": "^2.9.1"
   },
   "devDependencies": {
     "shelljs": "^0.10.0"

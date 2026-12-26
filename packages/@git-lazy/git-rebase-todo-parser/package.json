@@ -82,8 +82,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@lazy-node/readlines": "^3.0.5",
-    "ts-type": "^3.0.13"
+    "@lazy-node/readlines": "^3.0.7",
+    "ts-type": "^3.0.29"
   },
   "publishConfig": {
     "access": "public"

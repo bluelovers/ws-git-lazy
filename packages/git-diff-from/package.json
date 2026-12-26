@@ -56,12 +56,12 @@
   },
   "dependencies": {
     "@git-lazy/spawn": "^3.0.0",
-    "crlf-normalize": "^1.0.20",
+    "crlf-normalize": "^1.0.26",
     "git-decode": "^3.0.0",
     "git-rev-range": "^3.0.0",
     "git-root2": "^3.0.0",
-    "tslib": "^2.0.0",
-    "upath2": "^3.1.25"
+    "tslib": "^2.9.1",
+    "upath2": "^3.1.29"
   },
   "gitHead": "731b8efd029f8199da035b9b21d57262b470656b"
 }
