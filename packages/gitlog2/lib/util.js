@@ -38,6 +38,7 @@ function handleOptions(options) {
     var _b;
     /** repo 路徑：優先取 options.repo，未設定時回退至 options.cwd */
     const REPO = (options.repo && options.repo != null) ? options.repo : options.cwd;
+    /** repo 未提供或路徑不存在時立即失敗，避免後續在無效路徑下執行 git */
     if (!REPO)
         throw new Error(`Repo required!, but got "${REPO}"`);
     if (!(0, fs_1.existsSync)(REPO))
@@ -75,21 +76,26 @@ function handleOptions(options) {
  * @throws TypeError 檔案清單為空，或非單一檔案時啟用 follow
  */
 function buildCommands(options) {
+    /** 基礎指令為 git log，後續依選項逐段追加參數 */
     let bin = 'git';
     let commands = [
         'log',
     ];
+    /** 複製偵測 (findCopiesHarder) 與全分支範圍 (all) 旗標 */
     commands = addFlagsBool(commands, options, [
         'findCopiesHarder',
         'all',
     ]);
+    /** number 大於 0 時以 -n 限制回傳的 commit 筆數 */
     if (options.number > 0) {
         commands.push('-n', options.number);
     }
+    /** 合併相關篩選旗標：排除合併提交 (noMerges) 與僅追蹤第一父線 (firstParent) */
     commands = addFlagsBool(commands, options, [
         'noMerges',
         'firstParent',
     ]);
+    /** displayFilesChangedDuringMerge 開啟時加入 -m，以列出合併提交期間變更的檔案 */
     if (options.displayFilesChangedDuringMerge) {
         commands.push('-m');
     }
@@ -112,7 +118,9 @@ function buildCommands(options) {
      * 未提供檔案卻啟用 follow 時直接拒絕
      */
     if (options.file || options.files && options.files.length) {
+        /** 合併單檔與多檔選項，過濾未設定的空值 */
         let ls = [options.file].concat(options.files || []).filter(v => v != null);
+        /** 過濾後仍無任何路徑時拒絕執行 */
         if (!ls.length) {
             throw new TypeError(`file list is empty`);
         }
@@ -129,7 +137,7 @@ function buildCommands(options) {
 }
 function addPrettyFormat(commands, options, flagName = "pretty" /* EnumPrettyFormatFlags.PRETTY */) {
     /**
-     * 組建自訂輸出格式：依序將各欄位的格式代入，
+     * 組建自訂輸出格式：以 BEGIN / END 標記包夾，各欄位以分隔符 (Delimiter) 串接，
      * 遇未註冊欄位會擲出 RangeError
      */
     let command = options.fields.reduce((command, field) => {
@@ -240,10 +248,13 @@ function parseCommits(commits, options) {
     let { fields, nameStatus } = options;
     return commits.map(function (_commit, _index) {
         //console.log(_commit);
+        /** END 標記切出欄位區段與 nameStatus 區段，欄位區段再以分隔符拆成原始字串 */
         let parts = _commit.split("@end@" /* EnumPrettyFormatMark.END */);
         let commit = parts[0].split(type_1.delimiter);
         let nameStatusFiles = [];
+        /** 存在 nameStatus 區段時解析檔案狀態 */
         if (parts[1]) {
+            /** 去除前導空白後依換行 (LF) 切出各檔案狀態列 */
             let parseNameStatus = parts[1].trimLeft().split(crlf_normalize_1.LF);
             /** 移除結尾可能存在的空字串，避免產生空的檔案狀態列 */
             if (parseNameStatus[parseNameStatus.length - 1] === '') {
@@ -259,6 +270,7 @@ function parseCommits(commits, options) {
                  * 中間欄位是改名或複製前的舊路徑
                  */
                 .reduce(function (a, b) {
+                /** 取首欄狀態與末欄路徑組成一筆，路徑先還原轉義 */
                 let tempArr = [b[0], b[b.length - 1]];
                 tempArr[1] = decode(tempArr[1]);
                 // @ts-ignore
@@ -277,11 +289,13 @@ function parseCommits(commits, options) {
                 }
                 return a.concat(tempArr);
             }, []);
+            /** 檔案狀態欄位接在一般欄位之後，一併交由後續欄位解析 */
             commit = commit.concat(parseNameStatus);
         }
         (0, exports.debug)('commit', commit);
         /** 分隔符位於欄位之前，首元素必為空字串；移除後欄位才能與 fields 對齊 */
         commit.shift();
+        /** 保留原始索引 _index，供呼叫端對照輸出前的位置 */
         let parsed = {
             _index,
         };
@@ -291,6 +305,7 @@ function parseCommits(commits, options) {
                 parsed[d] = [];
             });
         }
+        /** 依序解析各欄位：索引落在 fields 內為一般欄位，超出部分為 nameStatus 追加欄位 */
         commit.forEach(function (commitField, index) {
             if (fields[index]) {
                 parsed = parseCommitFields(parsed, commitField, index, fields);
@@ -345,6 +360,7 @@ function parseCommitsStdout(options, stdout) {
  * 建立錯誤物件並將附加資料掛上 error.data，供呼叫端取得執行脈絡
  */
 function createError(message, data, err) {
+    /** 未指定建構子 (Constructor) 時退回內建 Error */
     // @ts-ignore
     err = err || Error;
     /** message 已是 Error 時直接沿用，否則以 err 建構子建立新錯誤 */

@@ -35,6 +35,7 @@ export function handleOptions(options: IOptions)
 	/** repo 路徑：優先取 options.repo，未設定時回退至 options.cwd */
 	const REPO = (options.repo && options.repo != null) ? options.repo : options.cwd;
 
+	/** repo 未提供或路徑不存在時立即失敗，避免後續在無效路徑下執行 git */
 	if (!REPO) throw new Error(`Repo required!, but got "${REPO}"`);
 	if (!existsSync(REPO)) throw new Error(`Repo location does not exist: "${REPO}"`);
 
@@ -83,26 +84,31 @@ export function buildCommands(options: IOptions): {
 	commands: ICommands,
 }
 {
+	/** 基礎指令為 git log，後續依選項逐段追加參數 */
 	let bin = 'git';
 	let commands: ICommands = [
 		'log',
 	];
 
+	/** 複製偵測 (findCopiesHarder) 與全分支範圍 (all) 旗標 */
 	commands = addFlagsBool(commands, options, [
 		'findCopiesHarder',
 		'all',
 	]);
 
+	/** number 大於 0 時以 -n 限制回傳的 commit 筆數 */
 	if (options.number > 0)
 	{
 		commands.push('-n', options.number);
 	}
 
+	/** 合併相關篩選旗標：排除合併提交 (noMerges) 與僅追蹤第一父線 (firstParent) */
 	commands = addFlagsBool(commands, options, [
 		'noMerges',
 		'firstParent',
 	]);
 
+	/** displayFilesChangedDuringMerge 開啟時加入 -m，以列出合併提交期間變更的檔案 */
 	if (options.displayFilesChangedDuringMerge)
 	{
 		commands.push('-m');
@@ -133,8 +139,10 @@ export function buildCommands(options: IOptions): {
 	 */
 	if (options.file || options.files && options.files.length)
 	{
+		/** 合併單檔與多檔選項，過濾未設定的空值 */
 		let ls = [options.file].concat(options.files || []).filter(v => v != null);
 
+		/** 過濾後仍無任何路徑時拒絕執行 */
 		if (!ls.length)
 		{
 			throw new TypeError(`file list is empty`);
@@ -159,7 +167,7 @@ export function buildCommands(options: IOptions): {
 export function addPrettyFormat(commands: ICommands, options: IOptions, flagName = EnumPrettyFormatFlags.PRETTY)
 {
 	/**
-	 * 組建自訂輸出格式：依序將各欄位的格式代入，
+	 * 組建自訂輸出格式：以 BEGIN / END 標記包夾，各欄位以分隔符 (Delimiter) 串接，
 	 * 遇未註冊欄位會擲出 RangeError
 	 */
 	let command: string = (options.fields as string[]).reduce((command: string[], field) =>
@@ -305,14 +313,17 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 	{
 		//console.log(_commit);
 
+		/** END 標記切出欄位區段與 nameStatus 區段，欄位區段再以分隔符拆成原始字串 */
 		let parts = _commit.split(EnumPrettyFormatMark.END);
 
 		let commit = parts[0].split(delimiter);
 
 		let nameStatusFiles: IParseCommit["fileStatus"] = [];
 
+		/** 存在 nameStatus 區段時解析檔案狀態 */
 		if (parts[1])
 		{
+			/** 去除前導空白後依換行 (LF) 切出各檔案狀態列 */
 			let parseNameStatus = parts[1].trimLeft().split(LF);
 
 			/** 移除結尾可能存在的空字串，避免產生空的檔案狀態列 */
@@ -333,6 +344,7 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 				 */
 				.reduce(function (a, b)
 				{
+					/** 取首欄狀態與末欄路徑組成一筆，路徑先還原轉義 */
 					let tempArr: [EnumFileStatus, string] = [b[0] as EnumFileStatus, b[b.length - 1]];
 
 					tempArr[1] = decode(tempArr[1]);
@@ -359,6 +371,7 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 				}, [])
 			;
 
+			/** 檔案狀態欄位接在一般欄位之後，一併交由後續欄位解析 */
 			commit = commit.concat(parseNameStatus)
 		}
 
@@ -367,6 +380,7 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 		/** 分隔符位於欄位之前，首元素必為空字串；移除後欄位才能與 fields 對齊 */
 		commit.shift();
 
+		/** 保留原始索引 _index，供呼叫端對照輸出前的位置 */
 		let parsed: IParseCommit = {
 			_index,
 		};
@@ -380,6 +394,7 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 			})
 		}
 
+		/** 依序解析各欄位：索引落在 fields 內為一般欄位，超出部分為 nameStatus 追加欄位 */
 		commit.forEach(function (commitField, index)
 		{
 			if (fields[index])
@@ -472,6 +487,7 @@ export function createError<D extends any, E extends Error>(message?, data?: D, 
 	data: D,
 }
 {
+	/** 未指定建構子 (Constructor) 時退回內建 Error */
 	// @ts-ignore
 	err = err || Error;
 
