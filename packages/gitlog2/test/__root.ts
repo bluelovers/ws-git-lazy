@@ -1,19 +1,58 @@
 /**
- * 測試路徑定義
+ * 測試路徑架構 / Test Path Structure
  *
- * 集中管理 gitlog2 測試相關的路徑常數，
- * 避免使用相對路徑造成的維護困難
+ * test/
+ * ├── fixtures/              ← 測試資料夾（唯讀）
+ * └── temp/                 ← 臨時檔案（可寫，永遠建立子資料夾）
+ *     ├── fake-lib/
+ *     └── temp-pkg/
  */
-import { join } from "path";
+/// <reference types="node" />
+/**
+ * 如果不需要 upath2 可改用 path
+ */
+// import path from 'path';
+import path from 'path';
+// @ts-ignore
+import { __ROOT_CORE } from './__root-core.cjs';
 
-/** 套件根目錄 */
-export const __ROOT = join(__dirname, '..');
+/**
+ * 專案根目錄
+ */
+export const __ROOT = path.normalize(__ROOT_CORE);
 
-/** 作業系統判斷：是否為 Windows */
 export const isWin = process.platform === "win32";
 
-/** 測試根目錄 */
-export const __TEST_ROOT = join(__ROOT, 'test');
+/**
+ * 測試資料夾
+ * 基於 {@link __ROOT}
+ *
+ * @default test
+ */
+export const __TEST_ROOT = path.join(__ROOT, 'test');
 
-/** 測試資料目錄 (Fixtures，唯讀) */
-export const __TEST_FIXTURES = join(__TEST_ROOT, 'fixtures');
+/**
+ * 測試資料夾（唯讀）
+ * 基於 {@link __TEST_ROOT}
+ *
+ * @default test/fixtures
+ */
+export const __TEST_FIXTURES = path.join(__TEST_ROOT, 'fixtures');
+
+/**
+ * 臨時檔案（可寫，永遠建立子資料夾）
+ * 基於 {@link __TEST_ROOT}
+ *
+ * test/
+ * ├── fixtures/              ← 測試資料夾（唯讀）
+ * └── temp/                 ← 臨時檔案（可寫，永遠建立子資料夾）
+ *     ├── fake-lib/
+ *     └── temp-pkg/
+ *
+ * @default test/temp
+ */
+export const __TEST_TEMP = path.join(__TEST_ROOT, 'temp');
+
+export const __TEST_CACHE = path.join(__TEST_ROOT, 'cache');
+
+export const __TEST_BENCHMARK = path.join(__TEST_ROOT, 'benchmark');

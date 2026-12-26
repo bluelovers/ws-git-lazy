@@ -1,17 +1,15 @@
 /// <reference types="node" />
-import { exec, execSync } from 'node:child_process';
+import { async as spawnAsync, sync as spawnSync } from 'cross-spawn-extra';
 import { after, beforeEach, describe, it, type TestContext } from 'node:test';
-import { promisify } from 'node:util';
 import { gitlog } from '../index';
+import { __TEST_ROOT } from './__root';
 
-const execAsync = promisify(exec);
-
-const testRepoLocation = __dirname + '/test-repo-clone';
+const testRepoLocation = __TEST_ROOT + '/test-repo-clone';
 let gitVer = '1.0.0';
 
 function execInTestDir(command: string)
 {
-	return execAsync(command, { cwd: __dirname });
+	return spawnAsync(command, { cwd: __TEST_ROOT });
 }
 
 function assertHasFields(t: TestContext, target: object, fields: string[])
@@ -39,8 +37,8 @@ describe('gitlog', function()
 
 	beforeEach(async function()
 	{
-		await execInTestDir(__dirname + '/delete-repo.sh');
-		await execInTestDir(__dirname + '/create-repo.sh');
+		await execInTestDir(__TEST_ROOT + '/delete-repo.sh');
+		await execInTestDir(__TEST_ROOT + '/create-repo.sh');
 	})
 
 	it('throws an error when repo is not provided', (t: TestContext) =>
@@ -311,7 +309,7 @@ describe('gitlog', function()
 
 	after(async function()
 	{
-		await execInTestDir(__dirname + '/delete-repo.sh').catch(() => void 0);
+		await execInTestDir(__TEST_ROOT + '/delete-repo.sh').catch(() => void 0);
 	})
 
 })
