@@ -1,0 +1,2885 @@
+exports[`check commits > defaults to 10 commits 1`] = `
+{
+  "options": {},
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns 1 commit from specified revision range 1`] = `
+{
+  "options": {
+    "branch": "master..new-branch",
+    "number": 100
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Added new file on new branch",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "new-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns 21 commits from specified branch 1`] = `
+{
+  "options": {
+    "branch": "new-branch",
+    "number": 100
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Added new file on new branch",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "new-file"
+      ]
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "11 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "11-file"
+      ]
+    },
+    {
+      "_index": 10,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "10 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "10-file"
+      ]
+    },
+    {
+      "_index": 11,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "9 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "9-file"
+      ]
+    },
+    {
+      "_index": 12,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "8 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "8-file"
+      ]
+    },
+    {
+      "_index": 13,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "7 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "7-file"
+      ]
+    },
+    {
+      "_index": 14,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "6 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "6-file"
+      ]
+    },
+    {
+      "_index": 15,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "5 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "5-file"
+      ]
+    },
+    {
+      "_index": 16,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "4 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "4-file"
+      ]
+    },
+    {
+      "_index": 17,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "3 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "3-file"
+      ]
+    },
+    {
+      "_index": 18,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "2 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "2-file"
+      ]
+    },
+    {
+      "_index": 19,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "1-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns 22 commits from repository with all=false 1`] = `
+{
+  "options": {
+    "all": false,
+    "number": 100
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    },
+    {
+      "_index": 10,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "11 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "11-file"
+      ]
+    },
+    {
+      "_index": 11,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "10 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "10-file"
+      ]
+    },
+    {
+      "_index": 12,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "9 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "9-file"
+      ]
+    },
+    {
+      "_index": 13,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "8 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "8-file"
+      ]
+    },
+    {
+      "_index": 14,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "7 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "7-file"
+      ]
+    },
+    {
+      "_index": 15,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "6 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "6-file"
+      ]
+    },
+    {
+      "_index": 16,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "5 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "5-file"
+      ]
+    },
+    {
+      "_index": 17,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "4 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "4-file"
+      ]
+    },
+    {
+      "_index": 18,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "3 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "3-file"
+      ]
+    },
+    {
+      "_index": 19,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "2 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "2-file"
+      ]
+    },
+    {
+      "_index": 20,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "1-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns 23 commits from repository with all=true 1`] = `
+{
+  "options": {
+    "all": true,
+    "number": 100
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Added new file on new branch",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "new-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 10,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    },
+    {
+      "_index": 11,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "11 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "11-file"
+      ]
+    },
+    {
+      "_index": 12,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "10 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "10-file"
+      ]
+    },
+    {
+      "_index": 13,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "9 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "9-file"
+      ]
+    },
+    {
+      "_index": 14,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "8 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "8-file"
+      ]
+    },
+    {
+      "_index": 15,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "7 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "7-file"
+      ]
+    },
+    {
+      "_index": 16,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "6 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "6-file"
+      ]
+    },
+    {
+      "_index": 17,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "5 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "5-file"
+      ]
+    },
+    {
+      "_index": 18,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "4 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "4-file"
+      ]
+    },
+    {
+      "_index": 19,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "3 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "3-file"
+      ]
+    },
+    {
+      "_index": 20,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "2 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "2-file"
+      ]
+    },
+    {
+      "_index": 21,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "1-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns A status for files that are added 1`] = `
+{
+  "options": {},
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns C100 status for files that are copied 1`] = `
+{
+  "options": {
+    "findCopiesHarder": true
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "C100"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns D status for files that are deleted 1`] = `
+{
+  "options": {},
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns M status for files that are modified 1`] = `
+{
+  "options": {},
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns a default set of fields 1`] = `
+{
+  "options": {
+    "nameStatus": false
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'"
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged"
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied"
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed"
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed"
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit"
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit"
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit"
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit"
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit"
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns author name correctly 1`] = `
+{
+  "options": {},
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns fields with \"after\" limit 1`] = `
+{
+  "options": {
+    "after": "1 minutes ago"
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns fields with \"before\" limit 1`] = `
+{
+  "options": {
+    "before": "2001-12-01"
+  },
+  "result": []
+}
+`;
+
+exports[`check commits > returns fields with \"since\" limit 1`] = `
+{
+  "options": {
+    "since": "1 minutes ago"
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns fields with \"until\" limit 1`] = `
+{
+  "options": {
+    "until": "2001-12-01"
+  },
+  "result": []
+}
+`;
+
+exports[`check commits > returns nameStatus fields 1`] = `
+{
+  "options": {},
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns synchronously if no callback is provided 1`] = `
+{
+  "options": {},
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns tags correctly 1`] = `
+{
+  "options": {
+    "fields": [
+      "hash",
+      "abbrevHash",
+      "treeHash",
+      "authorName",
+      "authorEmail",
+      "tags"
+    ],
+    "nameStatus": false
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": [
+        "v1.2.3"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    }
+  ]
+}
+`;
+
+exports[`check commits > returns the fields requested 1`] = `
+{
+  "options": {
+    "fields": [
+      "hash",
+      "abbrevHash",
+      "treeHash",
+      "authorName",
+      "authorEmail",
+      "tags"
+    ],
+    "nameStatus": false
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": [
+        "v1.2.3"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "treeHash": "<treeHash>",
+      "authorName": "<authorName>",
+      "authorEmail": "<authorEmail>",
+      "tags": []
+    }
+  ]
+}
+`;
+
+exports[`check commits > should allow both body and rawBody 1`] = `
+{
+  "options": {
+    "number": 1,
+    "fields": [
+      "body",
+      "rawBody"
+    ]
+  },
+  "result": [
+    {
+      "_index": 0,
+      "body": "",
+      "rawBody": "Merge branch 'new-merge-branch'\\n",
+      "status": [],
+      "files": []
+    }
+  ]
+}
+`;
+
+exports[`gitlog > returns 10 commits from other dir 1`] = `
+{
+  "options": {},
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`gitlog > returns 10 commits from other dir, execOptions specified 1`] = `
+{
+  "options": {
+    "execOptions": {
+      "encoding": "utf8",
+      "cwd": "<cwd>",
+      "stripAnsi": true,
+      "maxBuffer": 104857600
+    }
+  },
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    }
+  ]
+}
+`;
+
+exports[`gitlog > returns commits only by author 1`] = `
+{
+  "options": {
+    "author": "Dom Harrington",
+    "fields": [
+      "authorName"
+    ]
+  },
+  "result": []
+}
+`;
+
+exports[`gitlog > returns commits only by committer 1`] = `
+{
+  "options": {
+    "committer": "Dom Harrington",
+    "fields": [
+      "committerName"
+    ]
+  },
+  "result": []
+}
+`;

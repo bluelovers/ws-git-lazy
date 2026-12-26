@@ -302,7 +302,8 @@ export enum EnumFileStatus
 	UPDATED_BUT_UNMERGED = 'U',
 }
 
-export type IFieldsArray = ITSArrayListMaybeReadonly<keyof typeof fields>
+export type IFieldsKey = keyof typeof fields;
+export type IFieldsArray = ITSArrayListMaybeReadonly<IFieldsKey>
 
 /**
  * for moment
