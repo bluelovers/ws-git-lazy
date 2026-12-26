@@ -1,6 +1,3 @@
-/**
- * Created by user on 2018/5/14/014.
- */
 import { IOptions as IGitlogOptions, IReturnCommits } from 'gitlog2';
 export declare const REVISION_DEFAULT = "HEAD";
 export interface IOptions {

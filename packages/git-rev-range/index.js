@@ -1,7 +1,4 @@
 "use strict";
-/**
- * Created by user on 2018/5/14/014.
- */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.REVISION_DEFAULT = void 0;
 exports.isRevision = isRevision;
@@ -33,7 +30,7 @@ function revisionRangeData(from, to = 'HEAD', options = {}) {
 }
 function revisionBefore(rev, n = 1) {
     if (typeof rev === 'number' || /^\d{1,7}$/.test(rev)) {
-        //
+        /** 純數字型 rev 維持原值，不追加 ~n 後綴 */
     }
     else if (/~\d+$/.test(rev)) {
         rev = rev.replace(/(~)(\d+)$/, function (...m) {

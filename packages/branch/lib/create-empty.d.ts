@@ -1,7 +1,4 @@
 /**
- * Created by user on 2019/3/10.
- */
-/**
  * 建立空白分支
  */
 export declare function createEmptyBranch(new_name: string, options?: createEmptyBranch.IOptions): string;

@@ -1,7 +1,4 @@
 "use strict";
-/**
- * Created by user on 2019/3/10.
- */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getCWD = exports.notEmptyString = exports.debugConsole = exports.debug = exports.disableDebug = exports.enableDebug = exports.console = void 0;
 const log_1 = require("./log");

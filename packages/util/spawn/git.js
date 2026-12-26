@@ -1,7 +1,4 @@
 "use strict";
-/**
- * Created by user on 2019/3/10.
- */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.crossSpawnAsync = exports.crossSpawnSync = void 0;
 const tslib_1 = require("tslib");

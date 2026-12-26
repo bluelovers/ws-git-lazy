@@ -1,7 +1,4 @@
 "use strict";
-/**
- * Created by user on 2019/6/13.
- */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.isGitRoot = exports.gitRoot = void 0;
 exports.hasGit = hasGit;
