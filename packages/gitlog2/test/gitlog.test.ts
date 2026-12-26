@@ -5,15 +5,16 @@ import { gitlog, IOptions } from '../index';
 import { __TEST_ROOT } from './__root';
 import { tmpdir } from 'node:os';
 import { _gitVersion } from './test-helper/git';
+import * as fs from 'fs-extra';
 
 const testRepoLocation = __TEST_ROOT + '/test-repo-clone';
 const deleteRepoScript = __TEST_ROOT + '/delete-repo.sh';
 const createRepoScript = __TEST_ROOT + '/create-repo.sh';
 const otherDir = tmpdir();
 
-const requestedFields = [ 'hash', 'abbrevHash', 'treeHash', 'authorName', 'authorEmail', 'tags' ] as const;
-const defaultFields = [ 'abbrevHash', 'hash', 'subject', 'authorName' ] as const;
-const nameStatusFields = [ ...defaultFields, 'status', 'files' ] as const;
+const requestedFields = ['hash', 'abbrevHash', 'treeHash', 'authorName', 'authorEmail', 'tags'] as const;
+const defaultFields = ['abbrevHash', 'hash', 'subject', 'authorName'] as const;
+const nameStatusFields = [...defaultFields, 'status', 'files'] as const;
 
 const gitVer = _gitVersion();
 
@@ -44,10 +45,10 @@ function assertHasFields(t: TestContext, target: object, fields: readonly string
 	}
 }
 
-describe('gitlog', function()
+describe('gitlog', function ()
 {
 
-	beforeEach(async function()
+	beforeEach(async function ()
 	{
 		await execInTestDir(deleteRepoScript);
 		await execInTestDir(createRepoScript);
@@ -57,7 +58,7 @@ describe('gitlog', function()
 	{
 		t.assert.throws(() =>
 		{
-			gitlog({}, () => {});
+			gitlog({}, () => { });
 		}, { message: /Repo required!/ });
 	})
 
@@ -65,7 +66,7 @@ describe('gitlog', function()
 	{
 		t.assert.throws(() =>
 		{
-			gitlog({ repo: 'wrong directory' }, () => {});
+			gitlog({ repo: 'wrong directory' }, () => { });
 		}, { message: /Repo location does not exist/ });
 	})
 
@@ -74,7 +75,7 @@ describe('gitlog', function()
 		const field = 'fake-field'
 		t.assert.throws(() =>
 		{
-			gitlog({ repo: testRepoLocation, fields: [field] }, () => {});
+			gitlog({ repo: testRepoLocation, fields: [field] }, () => { });
 		}, { message: new RegExp('Unknown field: ' + field) });
 	})
 
@@ -184,8 +185,8 @@ describe('gitlog', function()
 
 	it('returns commits only by author', (t: TestContext) =>
 	{
-		const defaults = [ 'authorName' ]
-			,  command = buildNewCommitCommand('--author', 'A U Thor <author@example.com>')
+		const defaults = ['authorName'] as const
+			, command = buildNewCommitCommand('--author', 'A U Thor <author@example.com>')
 
 			, author = 'Dom Harrington'
 
@@ -194,7 +195,7 @@ describe('gitlog', function()
 		{
 			execSync(command);
 		}
-		catch {}
+		catch { }
 
 		const commits = runGitlog({ author: author, fields: defaults });
 
@@ -206,7 +207,7 @@ describe('gitlog', function()
 
 	it('returns commits only by committer', (t: TestContext) =>
 	{
-		const defaults = [ 'committerName' ]
+		const defaults = ['committerName'] as const
 			, command = buildNewCommitCommand('--committer', 'A U Thor <author@example.com>')
 
 			, committer = 'Dom Harrington'
@@ -216,7 +217,7 @@ describe('gitlog', function()
 		{
 			execSync(command);
 		}
-		catch {}
+		catch { }
 
 		const commits = runGitlog({ committer: committer, fields: defaults });
 
@@ -289,7 +290,7 @@ describe('gitlog', function()
 		assertHasFields(t, commits[0], fields);
 	})
 
-	after(async function()
+	after(async function ()
 	{
 		await execInTestDir(deleteRepoScript).catch(() => void 0);
 	})
