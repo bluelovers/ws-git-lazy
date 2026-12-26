@@ -1,5 +1,6 @@
 import { SpawnSyncOptions } from "child_process";
 import { SpawnSyncReturns } from 'cross-spawn-extra';
+import { ITSArrayListMaybeReadonly } from 'ts-type';
 
 export const defaultFields: IFieldsArray = ['abbrevHash', 'hash', 'subject', 'authorName'];
 export const defaultOptions: IOptions = {
@@ -301,7 +302,7 @@ export enum EnumFileStatus
 	UPDATED_BUT_UNMERGED = 'U',
 }
 
-export type IFieldsArray = Array<keyof typeof fields>
+export type IFieldsArray = ITSArrayListMaybeReadonly<keyof typeof fields>
 
 /**
  * for moment

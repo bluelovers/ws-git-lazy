@@ -56,15 +56,17 @@
     "array-hyper-unique": "^2.1.8",
     "bluebird": "^3.7.2",
     "crlf-normalize": "^1.0.20",
+    "cross-spawn-extra": "^3.0.3",
     "debug": "^4.4.3",
     "decamelize": "<6.0.0 >=5.0.1",
     "git-decode": "^2.0.3",
     "lodash.assign": "^4.2.0",
     "sort-object-keys2": "^3.0.8",
+    "ts-type": "^3.0.13",
     "tslib": "^2.0.0"
   },
   "devDependencies": {
-    "cross-spawn-extra": "^3.0.3"
+    "fs-extra": "^11.4.0"
   },
   "gitHead": "731b8efd029f8199da035b9b21d57262b470656b"
 }

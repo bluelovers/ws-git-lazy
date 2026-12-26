@@ -1,23 +1,23 @@
 /// <reference types="node" />
 import { async as spawnAsync, sync as spawnSync } from 'cross-spawn-extra';
 import { after, beforeEach, describe, it, type TestContext } from 'node:test';
-import { gitlog } from '../index';
+import { gitlog, IOptions } from '../index';
 import { __TEST_ROOT } from './__root';
+import { tmpdir } from 'node:os';
+import { _gitVersion } from './test-helper/git';
 
 const testRepoLocation = __TEST_ROOT + '/test-repo-clone';
 const deleteRepoScript = __TEST_ROOT + '/delete-repo.sh';
 const createRepoScript = __TEST_ROOT + '/create-repo.sh';
-const otherDir = '/tmp';
+const otherDir = tmpdir();
 
-const requestedFields = [ 'hash', 'abbrevHash', 'treeHash', 'authorName', 'authorEmail', 'tags' ];
-const defaultFields = [ 'abbrevHash', 'hash', 'subject', 'authorName' ];
-const nameStatusFields = [ ...defaultFields, 'status', 'files' ];
+const requestedFields = [ 'hash', 'abbrevHash', 'treeHash', 'authorName', 'authorEmail', 'tags' ] as const;
+const defaultFields = [ 'abbrevHash', 'hash', 'subject', 'authorName' ] as const;
+const nameStatusFields = [ ...defaultFields, 'status', 'files' ] as const;
 
-let gitVer = '1.0.0';
+const gitVer = _gitVersion();
 
-type ITestRepoOptions = Omit<Parameters<typeof gitlog>[0], 'repo'>;
-
-function runGitlog(options: ITestRepoOptions = {})
+function runGitlog(options: IOptions = {})
 {
 	return gitlog({ repo: testRepoLocation, ...options });
 }
@@ -43,18 +43,6 @@ function assertHasFields(t: TestContext, target: object, fields: readonly string
 		t.assert.ok(field in target, `missing field: ${field}`);
 	}
 }
-
-exec('git --version', function(error, stdout)
-{
-	if (!error)
-	{
-		// Slice version number from returned string
-		gitVer = stdout.split('git version')[1].trim().slice(0, 5)
-
-		// Only care about major/minor/build, any more and semver will error
-		gitVer = gitVer.split('.').slice(0, 3).join('.')
-	}
-})
 
 describe('gitlog', function()
 {

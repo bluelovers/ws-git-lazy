@@ -137,7 +137,7 @@ export function addPrettyFormat(commands: ICommands, options: IOptions, flagName
 	 * Start of custom format
 	 * Iterating through the fields and adding them to the custom format
 	 */
-	let command = options.fields.reduce(function (command, field)
+	let command: string = (options.fields as string[]).reduce((command: string[], field) =>
 		{
 			if (!fields[field] && notOptFields.indexOf(field) === -1) throw new RangeError('Unknown field: ' + field);
 
