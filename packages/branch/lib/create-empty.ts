@@ -8,6 +8,7 @@ import { getCWD } from '@git-lazy/util/util/index';
 import { gitlog } from 'gitlog2';
 import { crossSpawnOutput } from '@lazy-spawn/stringify';
 
+/** 未指定 msg 時的預設 commit 訊息 */
 const defaultMessage = 'create empty branch by git-lazy';
 
 /**
@@ -15,10 +16,12 @@ const defaultMessage = 'create empty branch by git-lazy';
  */
 export function createEmptyBranch(new_name: string, options?: createEmptyBranch.IOptions)
 {
+	/** 參數無效（分支名稱為空或 cwd 無法解析）時不建立分支，回傳 undefined */
 	if ((options = _createEmptyBranch(new_name, options)))
 	{
 		let { cwd, msg, author } = options;
 
+		/** 僅允許在 git 根目錄操作，確保 orphan 分支建立於正確倉庫 */
 		if (!isGitRoot(cwd))
 		{
 			throw new Error(`fatal: target path not a git root "${cwd}"`)
@@ -31,16 +34,19 @@ export function createEmptyBranch(new_name: string, options?: createEmptyBranch.
 
 		let current_name = currentBranchName(cwd);
 
+		/** 取不到目前分支名稱時無法安全切換，立即失敗 */
 		if (!notEmptyString(current_name))
 		{
 			throw new Error(`fatal: can't get current branch name`);
 		}
 
+		/** 目標分支已存在時拒絕建立，避免覆寫既有分支 */
 		if (localBranchExists(new_name, cwd))
 		{
 			throw new Error(`fatal: target branch "${new_name}" already exists`);
 		}
 
+		/** 以 orphan 方式建立無父提交 (Orphan) 的新分支 */
 		let cp = checkGitOutput(crossSpawnSync('git', [
 			'checkout',
 			'--orphan',
@@ -49,11 +55,13 @@ export function createEmptyBranch(new_name: string, options?: createEmptyBranch.
 
 		let current_new = currentBranchName(cwd);
 
+		/** 切換後仍解析出同名分支，代表目標分支已存在且帶有提交 */
 		if (current_new === new_name)
 		{
 			throw new Error(`fatal: branch "${new_name}" already exists, delete it or change a new name`);
 		}
 
+		/** orphan 分支尚無提交時 HEAD 無法解析；若取得其他名稱代表切換狀態異常 */
 		if (current_new != null)
 		{
 			throw new Error(`fatal: something wrong, expect new branch is undefined, but got "${current_new}"`);
@@ -63,6 +71,7 @@ export function createEmptyBranch(new_name: string, options?: createEmptyBranch.
 
 		let mode_argv: unknown[];
 
+		/** 依 mode 決定索引 (Index) 與工作區 (Working Tree) 的清理方式 */
 		switch (options.mode)
 		{
 			case createEmptyBranch.EnumMode.ORPHAN_RM_FORCE:
@@ -89,15 +98,18 @@ export function createEmptyBranch(new_name: string, options?: createEmptyBranch.
 
 		debug.enabled && debug(options.mode, mode_argv);
 
+		/** 依選定模式清理索引 (Index) 與工作區 (Working Tree)，使 orphan 分支不含任何檔案狀態 */
 		cp = checkGitOutput(crossSpawnSync('git', mode_argv, opts), true);
 
 		debug.enabled && debug(crossSpawnOutput(cp.output));
 
+		/** 未提供 msg 時回退至預設 commit 訊息 */
 		if (!msg || !notEmptyString(msg = String(msg)))
 		{
 			msg = defaultMessage
 		}
 
+		/** 建立空白 commit（--allow-empty），author 有值時指定作者 */
 		cp = checkGitOutput(crossSpawnSync('git', filterCrossSpawnArgv([
 			'commit',
 			notEmptyString(author) ? `--author=${author}` : null,
@@ -110,6 +122,7 @@ export function createEmptyBranch(new_name: string, options?: createEmptyBranch.
 
 		let current_new2 = currentBranchName(cwd);
 
+		/** 建立完成後確認目前分支已切至目標分支 */
 		if (current_new2 !== new_name)
 		{
 			throw new Error(`fatal: current branch "${current_new2}" should same as "${new_name}"`);
@@ -121,6 +134,7 @@ export function createEmptyBranch(new_name: string, options?: createEmptyBranch.
 
 		debug.enabled && debug(_logs);
 
+		/** 空白分支應僅有剛建立的 1 筆提交 */
 		if (_logs.length !== 1)
 		{
 			throw new Error(`fatal: expect log length = 1, but got ${_logs.length}`);
@@ -128,11 +142,13 @@ export function createEmptyBranch(new_name: string, options?: createEmptyBranch.
 
 		let _log = _logs[0];
 
+		/** 提交訊息應與建立時的 msg 一致 */
 		if (_log.subject !== msg)
 		{
 			throw new Error(`fatal: commit log not subject not equal, current is:\n${_log.subject}`);
 		}
 
+		/** 空白分支的提交不應包含任何變更檔案 */
 		if (_log.files.length)
 		{
 			throw new Error(`fatal: expect log files length = 0, but got ${_log.files.length}`);
@@ -183,12 +199,17 @@ export declare namespace createEmptyBranch
 
 export default createEmptyBranch
 
+/**
+ * 驗證分支名稱與 cwd，回傳補齊後的選項；
+ * 分支名稱為空或 cwd 無法解析時回傳 undefined，呼叫端據以略過建立流程
+ */
 function _createEmptyBranch(new_name: string, options: createEmptyBranch.IOptions)
 {
 	if (notEmptyString(new_name))
 	{
 		options = options || {};
 
+		/** cwd 經實體路徑 (Realpath) 正規化後寫回選項，供後續 git 指令使用 */
 		let cwd = getCWD(options.cwd, getCWD.EnumRealPath.FS);
 
 		if (notEmptyString(cwd))
