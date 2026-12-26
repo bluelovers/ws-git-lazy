@@ -1,7 +1,4 @@
 "use strict";
-/**
- * Created by user on 2020/6/4.
- */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.isQuote = isQuote;
 exports.removeQuote = removeQuote;

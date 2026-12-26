@@ -1,7 +1,4 @@
 "use strict";
-/**
- * Created by user on 2020/5/27.
- */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SymbolRawArgv = exports.crossSpawnOutput = void 0;
 exports.crossSpawnGitSync = crossSpawnGitSync;
@@ -25,6 +22,9 @@ exports.SymbolRawArgv = SymbolRawArgv;
 function crossSpawnGitSync(command, args, options) {
     let print;
     if (options) {
+        /**
+         * inherit 模式下子行程輸出不會被擷取，改為預設擷取並於事後印出，以保留 cp.output 供檢視
+         */
         if (options.stdio == 'inherit') {
             print = true;
             delete options.stdio;
@@ -83,6 +83,9 @@ function checkGitOutput(cp, throwError, printStderr) {
             }
         }
     }
+    /**
+     * git 非零結束碼未必伴隨 stderr fatal 訊息，補建 Error 以確保呼叫端能偵測失敗
+     */
     // @ts-ignore
     if (!cp.error && cp.exitCode) {
         // @ts-ignore

@@ -14,7 +14,7 @@ function gitlog(options, cb) {
     options = (0, util_1.handleOptions)(options);
     let { bin, commands } = (0, util_1.buildCommands)(options);
     if (!cb) {
-        // run Sync
+        /** 未提供 callback：同步執行並直接回傳解析結果 */
         return (0, util_1.parseCommitsStdout)(options, (0, spawn_1.crossSpawnGitSync)(bin, commands, options.execOptions).stdout);
     }
     return (0, spawn_1.crossSpawnGitAsync)(bin, commands, options.execOptions)
@@ -22,6 +22,10 @@ function gitlog(options, cb) {
         let { stdout, stderr, error } = child;
         let commits = (0, util_1.parseCommitsStdout)(options, stdout);
         let err = stderr && stderr.toString() || error || null;
+        /**
+         * 存在 stderr 或執行錯誤時 reject 原始錯誤；
+         * callback 會收到掛有執行脈絡（bin / commands / child / commits）的錯誤物件與已解析結果
+         */
         if (err) {
             let e = (0, util_1.createError)(err, {
                 bin,
@@ -35,6 +39,7 @@ function gitlog(options, cb) {
             });
         }
         else {
+            /** 無錯誤時以解析結果 resolve，callback 於此先行收到通知 */
             return bluebird_1.default.resolve(commits)
                 .tap(function () {
                 return cb(null, commits);
@@ -44,15 +49,14 @@ function gitlog(options, cb) {
 }
 (function (gitlog) {
     /**
-     * this method can make sure u are use sync mode
+     * 強制以同步 (Sync) 模式執行，直接回傳解析結果
      */
     function sync(options) {
         return gitlog(options);
     }
     gitlog.sync = sync;
     /**
-     * allow `await` when use `callback` mode,
-     * but remember u can't change `return value` when use `callback`
+     * callback 模式亦可 `await`；注意 callback 模式下回傳值不可更動
      */
     function asyncCallback(options, cb) {
         if (typeof cb !== 'function') {
@@ -63,7 +67,7 @@ function gitlog(options, cb) {
     }
     gitlog.asyncCallback = asyncCallback;
     /**
-     * async Promise mode
+     * 非同步 Promise 模式：以 Promise 回傳解析結果
      */
     function async(options) {
         return gitlog(options, dummy);
@@ -86,7 +90,7 @@ function gitlog(options, cb) {
     }
     gitlog.async = async;
     /**
-     * for trigger async Promise mode
+     * 空 callback：僅用於讓 gitlog 走入 Promise 分支
      */
     function dummy() { }
     gitlog.EnumGitDateFormat = type_1.EnumGitDateFormat;

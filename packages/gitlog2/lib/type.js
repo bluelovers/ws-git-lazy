@@ -1,7 +1,4 @@
 "use strict";
-/**
- * Created by user on 2019/1/6/006.
- */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EnumPrettyFormatMark = exports.EnumPrettyFormatFlags = exports.notOptFields = exports.delimiter = exports.KEY_ORDER = exports.EnumGitDateFormat = exports.EnumFileStatus = exports.fields = exports.defaultOptions = exports.defaultFields = void 0;
 exports.defaultFields = ['abbrevHash', 'hash', 'subject', 'authorName'];
@@ -46,33 +43,12 @@ exports.fields = {
  */
 var EnumFileStatus;
 (function (EnumFileStatus) {
-    /**
-     * unmodified
-     */
     EnumFileStatus["UNMODIFIED"] = " ";
-    /**
-     * modified
-     */
     EnumFileStatus["MODIFIED"] = "M";
-    /**
-     * added
-     */
     EnumFileStatus["ADDED"] = "A";
-    /**
-     * deleted
-     */
     EnumFileStatus["DELETED"] = "D";
-    /**
-     * renamed
-     */
     EnumFileStatus["RENAMED"] = "R";
-    /**
-     * copied
-     */
     EnumFileStatus["COPIED"] = "C";
-    /**
-     * updated but unmerged
-     */
     EnumFileStatus["UPDATED_BUT_UNMERGED"] = "U";
 })(EnumFileStatus || (exports.EnumFileStatus = EnumFileStatus = {}));
 /**
@@ -90,7 +66,7 @@ var EnumGitDateFormat;
      * git style RFC 2822
      */
     EnumGitDateFormat["RFC_2822"] = "ddd MMM DD HH:mm:ss YYYY ZZ";
-    // old version
+    /** old version */
     EnumGitDateFormat["AUTHOR_DATE"] = "YYYY-MM-DD HH:mm:ss Z";
     EnumGitDateFormat["COMMITTER_DATE"] = "ddd MMM DD HH:mm:ss YYYY ZZ";
 })(EnumGitDateFormat || (exports.EnumGitDateFormat = EnumGitDateFormat = {}));

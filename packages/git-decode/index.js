@@ -1,13 +1,14 @@
 "use strict";
-/**
- * Created by user on 2018/5/15/015.
- */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.encode = encode;
 exports.decode = decode;
 exports.decode2 = decode2;
 const uni_string_1 = require("uni-string");
 const util_1 = require("./lib/util");
+/**
+ * 以八進位跳脫 (Octal Escape) 轉義非 ASCII 字元的 UTF-8 位元組（如 `\350`），
+ * ASCII 可印字元維持原樣
+ */
 function encode(s) {
     return uni_string_1.UString.split(s, '')
         .map(function (v) {
@@ -23,12 +24,20 @@ function encode(s) {
     })
         .join('');
 }
+/**
+ * 還原 encode 產生的八進位跳脫 (Octal Escape) 序列，
+ * 將 `\nnn` 解析回原始位元組並組回字串
+ */
 function decode(s) {
     let matches = [];
     let t = '';
     let i2 = 0, b = [];
     let arr;
     let r = /(?:\\(\d{3}))/g;
+    /**
+     * 連續跳脫序列先累積於位元組緩衝 (Byte Buffer)，
+     * 遇到非跳脫的原文區段才將緩衝轉為字串刷出，避免逐段切碎多位元組字元
+     */
     while (arr = r.exec(s)) {
         //let extras = arr.splice(-2);
         /*

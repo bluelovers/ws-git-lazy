@@ -1,7 +1,4 @@
 "use strict";
-/**
- * Created by user on 2020/5/27.
- */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.debugConsole = exports.debug = exports.console = void 0;
 exports.createConsole = createConsole;

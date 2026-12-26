@@ -34,7 +34,7 @@ function isGitRoot(target) {
 function sync(cwd) {
     return gitRoot(cwd);
 }
-// lazy fake async
+/** lazy fake async */
 async function async(cwd) {
     return gitRoot(cwd);
 }

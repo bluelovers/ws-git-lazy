@@ -8,5 +8,6 @@ export declare namespace gitRoot {
 }
 export declare function isGitRoot(target: string): boolean;
 export declare function sync(cwd?: string): string;
+/** lazy fake async */
 export declare function async(cwd?: string): Promise<string>;
 export default gitRoot;
