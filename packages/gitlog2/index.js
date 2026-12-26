@@ -1,7 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.async = exports.asyncCallback = exports.sync = exports.defaultOptions = exports.defaultFields = exports.EnumGitDateFormat = void 0;
+exports.defaultOptions = exports.defaultFields = exports.EnumGitDateFormat = void 0;
 exports.gitlog = gitlog;
+exports.sync = sync;
+exports.gitlogSync = sync;
+exports.asyncCallback = asyncCallback;
+exports.gitlogAsyncCallback = asyncCallback;
+exports.async = async;
+exports.gitlogAsync = async;
 const tslib_1 = require("tslib");
 const type_1 = require("./lib/type");
 Object.defineProperty(exports, "defaultOptions", { enumerable: true, get: function () { return type_1.defaultOptions; } });
@@ -47,58 +53,47 @@ function gitlog(options, cb) {
         }
     });
 }
-(function (gitlog) {
-    /**
+/**
      * 強制以同步 (Sync) 模式執行，直接回傳解析結果
      */
-    function sync(options) {
-        return gitlog(options);
+function sync(options) {
+    return gitlog(options);
+}
+/**
+ * callback 模式亦可 `await`；注意 callback 模式下回傳值不可更動
+ */
+function asyncCallback(options, cb) {
+    if (typeof cb !== 'function') {
+        throw new TypeError(`expected cb as function`);
     }
-    gitlog.sync = sync;
-    /**
-     * callback 模式亦可 `await`；注意 callback 模式下回傳值不可更動
-     */
-    function asyncCallback(options, cb) {
-        if (typeof cb !== 'function') {
-            throw new TypeError(`expected cb as function`);
-        }
-        // @ts-ignore
-        return gitlog(options, cb);
-    }
-    gitlog.asyncCallback = asyncCallback;
-    /**
-     * 非同步 Promise 模式：以 Promise 回傳解析結果
-     */
-    function async(options) {
-        return gitlog(options, dummy);
-        /*
-        return new Bluebird<IReturnCommits>(function (resolve, reject)
+    // @ts-ignore
+    return gitlog(options, cb);
+}
+/**
+ * 空 callback：僅用於讓 gitlog 走入 Promise 分支
+ */
+function dummy() { }
+/**
+ * 非同步 Promise 模式：以 Promise 回傳解析結果
+ */
+function async(options) {
+    return gitlog(options, dummy);
+    /*
+    return new Bluebird<IReturnCommits>(function (resolve, reject)
+    {
+        gitlog(options, function (error, commits)
         {
-            gitlog(options, function (error, commits)
+            if (error)
             {
-                if (error)
-                {
-                    reject(error)
-                }
-                else
-                {
-                    resolve(commits)
-                }
-            })
-        });
-        */
-    }
-    gitlog.async = async;
-    /**
-     * 空 callback：僅用於讓 gitlog 走入 Promise 分支
-     */
-    function dummy() { }
-    gitlog.EnumGitDateFormat = type_1.EnumGitDateFormat;
-})(gitlog || (exports.gitlog = gitlog = {}));
-exports.sync = gitlog.sync;
-exports.asyncCallback = gitlog.asyncCallback;
-exports.async = gitlog.async;
-gitlog.gitlog = gitlog;
-gitlog.default = gitlog;
+                reject(error)
+            }
+            else
+            {
+                resolve(commits)
+            }
+        })
+    });
+    */
+}
 exports.default = gitlog;
 //# sourceMappingURL=index.js.map
