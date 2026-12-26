@@ -91,9 +91,9 @@ const createRepoScript = join(__TEST_ROOT, 'create-repo.sh');
 
 const otherDir = tmpdir();
 
-const requestedFields = ['hash', 'abbrevHash', 'treeHash', 'authorName', 'authorEmail', 'tags'] as const;
-const defaultFields = ['abbrevHash', 'hash', 'subject', 'authorName'] as const;
-const nameStatusFields = [...defaultFields, 'status', 'files'] as const;
+const requestedFields = ['hash', 'abbrevHash', 'treeHash', 'authorName', 'authorEmail', 'tags'] satisfies IFieldsArray;
+const defaultFields = ['abbrevHash', 'hash', 'subject', 'authorName'] satisfies IFieldsArray;
+const nameStatusFields = [...defaultFields, 'status', 'files'] satisfies IFieldsArray;
 
 const gitVer = _gitVersion();
 
@@ -217,8 +217,8 @@ describe('gitlog', function ()
 
 	it('returns commits only by author', (t: TestContext) =>
 	{
-		const defaults = ['authorName'] as const
-			, author = 'Dom Harrington'
+		const defaults = ['authorName'] satisfies IFieldsArray;
+		const author = 'Dom Harrington';
 
 		commitInTestRepo(t, '--author', 'A U Thor <author@example.com>');
 
@@ -232,8 +232,8 @@ describe('gitlog', function ()
 
 	it('returns commits only by committer', (t: TestContext) =>
 	{
-		const defaults = ['committerName'] as const
-			, committer = 'Dom Harrington'
+		const defaults = ['committerName'] satisfies IFieldsArray;
+		const committer = 'Dom Harrington';
 
 		commitInTestRepo(t, '--committer', 'A U Thor <author@example.com>');
 
@@ -404,7 +404,7 @@ describe('check commits', (s: SuiteContext) =>
 
 	it('should allow both body and rawBody', (t: TestContext) =>
 	{
-		const fields = ['body', 'rawBody'] as const;
+		const fields = ['body', 'rawBody'] satisfies IFieldsArray;
 		const commits = runGitlogInTestRepo(t, { number: 1, fields });
 		assertHasFields(t, commits[0], fields);
 	})
