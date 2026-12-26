@@ -1,16 +1,22 @@
 /// <reference types="node" />
-import { async as spawnAsync, sync as spawnSync, SpawnSyncOptions } from 'cross-spawn-extra';
-import { after, beforeEach, describe, it, type TestContext } from 'node:test';
+import { crossSpawnGitAsync, crossSpawnGitSync, SpawnSyncOptions } from '@git-lazy/spawn';
+import { after, before, beforeEach, describe, it, type TestContext } from 'node:test';
 import { gitlog, IOptions } from '../index';
 import { __TEST_ROOT } from './__root';
 import { tmpdir } from 'node:os';
 import { _gitVersion } from './test-helper/git';
 import * as fs from 'fs-extra';
 import { join } from 'upath2';
+import { gitRoot } from 'git-root2/core';
+import { pathIsSame } from 'path-is-same';
 
 const testRepoLocation = join(__TEST_ROOT, 'test-repo-clone');
+
 const deleteRepoScript = join(__TEST_ROOT, 'delete-repo.sh');
+const deleteRepoScriptAll = join(__TEST_ROOT, 'delete-repo-all.sh');
+
 const createRepoScript = join(__TEST_ROOT, 'create-repo.sh');
+
 const otherDir = tmpdir();
 
 const requestedFields = ['hash', 'abbrevHash', 'treeHash', 'authorName', 'authorEmail', 'tags'] as const;
@@ -24,19 +30,31 @@ function runGitlogInTestRepo(options: IOptions = {})
 	return gitlog({ repo: testRepoLocation, ...options });
 }
 
-function execInTestDir(command: string)
+function execScriptInTestDir(command: string)
 {
-	return spawnAsync(command, { cwd: __TEST_ROOT });
+	return crossSpawnGitAsync('D:/msys64/git-bash.exe', [
+		command,
+	], {
+		cwd: __TEST_ROOT,
+		stdio: 'inherit',
+	});
 }
 
 function commitInTestRepo(flag: '--author' | '--committer', identity: string)
 {
+	const repoRoot = gitRoot(testRepoLocation);
+
+	if (!pathIsSame(repoRoot, testRepoLocation))
+	{
+		throw new Error('Repository root does not match test repo location');
+	}
+
 	const options: SpawnSyncOptions = {
-		cwd: testRepoLocation,
+		cwd: repoRoot,
 	};
-	fs.ensureFileSync(testRepoLocation + '/new-file');
-	spawnSync('git', ['add', 'new-file'], options);
-	spawnSync('git', ['commit', '-m', 'New commit', `${flag}=${identity}`], options);
+	fs.ensureFileSync(repoRoot + '/new-file');
+	crossSpawnGitSync('git', ['add', 'new-file'], options);
+	crossSpawnGitSync('git', ['commit', '-m', 'New commit', `${flag}=${identity}`], options);
 }
 
 function assertHasFields(t: TestContext, target: object, fields: readonly string[])
@@ -49,11 +67,14 @@ function assertHasFields(t: TestContext, target: object, fields: readonly string
 
 describe('gitlog', function ()
 {
+	before(async () => {
+		await execScriptInTestDir(deleteRepoScriptAll);
+		await execScriptInTestDir(createRepoScript);
+	})
 
 	beforeEach(async function ()
 	{
-		await execInTestDir(deleteRepoScript);
-		await execInTestDir(createRepoScript);
+		await execScriptInTestDir(deleteRepoScript);
 	})
 
 	it('throws an error when repo is not provided', (t: TestContext) =>
@@ -278,7 +299,7 @@ describe('gitlog', function ()
 
 	after(async function ()
 	{
-		await execInTestDir(deleteRepoScript).catch(() => void 0);
+		// await execInTestDir(deleteRepoScript).catch(() => void 0);
 	})
 
 })

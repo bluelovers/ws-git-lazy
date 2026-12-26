@@ -5,7 +5,7 @@ mkdir $REPO
 cd $REPO
 git init --bare
 cd ..
-git clone -l $REPO test-repo-clone
+git clone $REPO test-repo-clone
 cd test-repo-clone
 git config --local user.email "you@example.com"
 git config --local user.name "Your Name"
@@ -58,6 +58,11 @@ git commit -m "Commit to be merged" --allow-empty
 git checkout master
 git merge --no-edit --no-ff new-merge-branch
 git branch -d new-merge-branch
+
+# Push all changes back to the bare repo
+git push origin master
+git push origin new-branch
+git push origin --tags
 
 # git symbolic-ref HEAD refs/heads/test-branch
 # rm .git/index
