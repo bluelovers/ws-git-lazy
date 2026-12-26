@@ -23,25 +23,41 @@ import { crossSpawnOutput } from '@lazy-spawn/stringify';
 
 export const debug = debug0('gitlog');
 
+/**
+ * 驗證 repo 路徑存在，並補齊選項與 execOptions 的預設值
+ *
+ * @param options - 使用者傳入的選項
+ * @returns 經合併預設值後的選項
+ * @throws Error repo 未提供或路徑不存在
+ */
 export function handleOptions(options: IOptions)
 {
-	/** lazy name */
+	/** repo 路徑：優先取 options.repo，未設定時回退至 options.cwd */
 	const REPO = (options.repo && options.repo != null) ? options.repo : options.cwd;
 
 	if (!REPO) throw new Error(`Repo required!, but got "${REPO}"`);
 	if (!existsSync(REPO)) throw new Error(`Repo location does not exist: "${REPO}"`);
 
+	/** execOptions 預設值：cwd 指向 REPO，並啟用 stripAnsi 以去除 ANSI 轉義字元 */
 	let defaultExecOptions: SpawnSyncOptions = {
 		cwd: REPO,
 		stripAnsi: true,
 	};
 
-	/** Set defaults */
+	/**
+	 * 套用預設值：以 defaultOptions 與 defaultExecOptions 補齊未設定項目，
+	 * 使用者傳入的選項優先保留
+	 */
 	options = extend({}, defaultOptions, { execOptions: defaultExecOptions }, options);
 	options.execOptions = extend(options.execOptions, defaultExecOptions);
 
+	/** 未指定 maxBuffer 時補上 GitExecMaxBuffer 上限，避免大型倉庫的輸出被截斷 */
 	options.execOptions.maxBuffer ??= GitExecMaxBuffer;
 
+	/**
+	 * returnAllFields 開啟時改以全部欄位解析，
+	 * 並在已啟用 nameStatus 且未明確設定時，自動開啟 nameStatusFiles 以列出變更檔案
+	 */
 	if (options.returnAllFields)
 	{
 		options.fields = [].concat(Object.keys(fields));
@@ -55,13 +71,18 @@ export function handleOptions(options: IOptions)
 	return options;
 }
 
+/**
+ * 組裝 git log 指令：依序加入數量限制、布林旗標、自訂欄位格式、branch 與檔案路徑
+ *
+ * @param options - 已由 handleOptions 補齊預設值的選項
+ * @returns git 執行檔與指令參數陣列
+ * @throws TypeError 檔案清單為空，或非單一檔案時啟用 follow
+ */
 export function buildCommands(options: IOptions): {
 	bin: string,
 	commands: ICommands,
 }
 {
-	/** Start constructing command */
-
 	let bin = 'git';
 	let commands: ICommands = [
 		'log',
@@ -91,13 +112,13 @@ export function buildCommands(options: IOptions): {
 
 	commands = addPrettyFormat(commands, options, EnumPrettyFormatFlags.PRETTY);
 
-	/** Append branch (revision range) if specified */
+	/** 指定 branch 時追加至指令尾端，作為 git log 的版本範圍 (Revision Range) */
 	if (options.branch)
 	{
 		commands.push(options.branch);
 	}
 
-	/** File and file status */
+	/** 檔案狀態與歷史簡化相關旗標 */
 	commands = addFlagsBool(commands, options, [
 		'nameStatus',
 		'merges',
@@ -106,6 +127,10 @@ export function buildCommands(options: IOptions): {
 		'simplifyMerges',
 	]);
 
+	/**
+	 * 指定檔案時以 -- 分隔路徑參數；follow 僅支援單一檔案，
+	 * 未提供檔案卻啟用 follow 時直接拒絕
+	 */
 	if (options.file || options.files && options.files.length)
 	{
 		let ls = [options.file].concat(options.files || []).filter(v => v != null);
@@ -134,8 +159,8 @@ export function buildCommands(options: IOptions): {
 export function addPrettyFormat(commands: ICommands, options: IOptions, flagName = EnumPrettyFormatFlags.PRETTY)
 {
 	/**
-	 * Start of custom format
-	 * Iterating through the fields and adding them to the custom format
+	 * 組建自訂輸出格式：依序將各欄位的格式代入，
+	 * 遇未註冊欄位會擲出 RangeError
 	 */
 	let command: string = (options.fields as string[]).reduce((command: string[], field) =>
 		{
@@ -153,8 +178,15 @@ export function addPrettyFormat(commands: ICommands, options: IOptions, flagName
 	return commands
 }
 
+/**
+ * 還原 git 輸出路徑中的引號與轉義字元，非轉義路徑原樣回傳
+ */
 export function decode(file: string): string
 {
+	/**
+	 * git 輸出的路徑若帶雙引號或八進位轉義 (Octal Escape)，
+	 * 先去除外層引號再還原為原始路徑字串
+	 */
 	if (file.indexOf('"') == 0 || file.match(/(?:\\(\d{3}))/))
 	{
 		file = file.replace(/^"|"$/g, '');
@@ -165,16 +197,25 @@ export function decode(file: string): string
 	return file;
 }
 
+/**
+ * 駝峰命名 (CamelCase) 轉為以 - 分隔的 kebab-case
+ */
 export function decamelize(key: string): string
 {
 	return _decamelize(key, { separator: '-' })
 }
 
+/**
+ * 選項名轉為 --kebab-case 形式的指令旗標
+ */
 export function toFlag(key: string)
 {
 	return '--' + decamelize(key);
 }
 
+/**
+ * 將已啟用的布林選項轉為對應旗標 (Boolean Flag) 並加入指令
+ */
 export function addFlagsBool(commands: ICommands, options: IOptions, flagNames: (keyof IOptionsGitFlogs)[])
 {
 	for (let k of flagNames)
@@ -189,7 +230,7 @@ export function addFlagsBool(commands: ICommands, options: IOptions, flagNames: 
 }
 
 /**
- * Add optional parameter to command
+ * 將帶值的可選參數 (Value Option) 以 --key=value 形式加入指令
  */
 export function addOptional(commands: ICommands, options: IOptions)
 {
@@ -212,6 +253,9 @@ export function addOptional(commands: ICommands, options: IOptions)
 	return commands
 }
 
+/**
+ * 依欄位索引解析單一欄位值：tags 拆為陣列、時間轉為整數，其餘維持字串
+ */
 export function parseCommitFields(parsed: IParseCommit, commitField: string, index: number, fields: IFieldsArray)
 {
 	let key = fields[index];
@@ -219,6 +263,7 @@ export function parseCommitFields(parsed: IParseCommit, commitField: string, ind
 	switch (key)
 	{
 		case 'tags':
+			/** tag 欄位格式為 "tag: a, b"：僅取首次出現後的內容，再以逗號拆出各標籤 */
 			let tags = [];
 			let start = commitField.indexOf('tag: ');
 			if (start >= 0)
@@ -237,6 +282,7 @@ export function parseCommitFields(parsed: IParseCommit, commitField: string, ind
 			break;
 		case 'authorDateUnixTimestamp':
 		case 'committerDateUnixTimestamp':
+			/** 時間欄位轉為 Unix 時間戳 (Unix Timestamp) 整數 */
 			parsed[key] = parseInt(commitField);
 			break;
 		default:
@@ -248,6 +294,9 @@ export function parseCommitFields(parsed: IParseCommit, commitField: string, ind
 	return parsed;
 }
 
+/**
+ * 將 git log 輸出的原始區塊解析為結構化 commit 物件列表
+ */
 export function parseCommits(commits: string[], options: IOptions): IReturnCommits
 {
 	let { fields, nameStatus } = options;
@@ -266,21 +315,21 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 		{
 			let parseNameStatus = parts[1].trimLeft().split(LF);
 
-			/** Removes last empty char if exists */
+			/** 移除結尾可能存在的空字串，避免產生空的檔案狀態列 */
 			if (parseNameStatus[parseNameStatus.length - 1] === '')
 			{
 				parseNameStatus.pop()
 			}
 
 			parseNameStatus = parseNameStatus
-				/** Split each line into it's own delimitered array */
+				/** 每行以分隔符切成欄位陣列 */
 				.map(function (d, i)
 				{
 					return d.split(delimiter);
 				})
 				/**
-				 * 0 will always be status, last will be the filename as it is in the commit,
-				 * anything inbetween could be the old name if renamed or copied
+				 * 每列首欄為狀態碼 (Status)、末欄為 commit 內的檔案路徑；
+				 * 中間欄位是改名或複製前的舊路徑
 				 */
 				.reduce(function (a, b)
 				{
@@ -291,12 +340,12 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 					// @ts-ignore
 					nameStatusFiles.push(tempArr);
 
-					/** If any files in between loop through them */
+					/** 中間欄位存在時逐一處理對應舊路徑 */
 					for (let i = 1, len = b.length - 1; i < len; i++)
 					{
 						/**
-						 * If status R then add the old filename as a deleted file + status
-						 * Other potentials are C for copied but this wouldn't require the original deleting
+						 * 狀態為 R (Renamed) 時，舊路徑額外記錄成一筆刪除 (Deleted)；
+						 * C (Copied) 不需要刪除原檔，故不處理
 						 */
 						if (b[0].slice(0, 1) === EnumFileStatus.RENAMED)
 						{
@@ -315,7 +364,7 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 
 		debug('commit', commit);
 
-		/** Remove the first empty char from the array */
+		/** 分隔符位於欄位之前，首元素必為空字串；移除後欄位才能與 fields 對齊 */
 		commit.shift();
 
 		let parsed: IParseCommit = {
@@ -324,7 +373,7 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 
 		if (nameStatus)
 		{
-			/** Create arrays for non optional fields if turned on */
+			/** 先為非選填欄位建立空陣列，供後續累積多筆檔案狀態值 */
 			notOptFields.forEach(function (d)
 			{
 				parsed[d] = [];
@@ -341,6 +390,7 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 			{
 				if (nameStatus)
 				{
+					/** 欄位索引超出 fields 後以除法循環取餘，依 notOptFields 順序累積 nameStatus 的多筆值 */
 					let pos = (index - fields.length) % notOptFields.length;
 
 					debug('nameStatus', (index - fields.length), notOptFields.length, pos, commitField);
@@ -351,9 +401,11 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 
 		if (nameStatus && options.nameStatusFiles)
 		{
+			/** 以去重後的檔案狀態清單寫入 fileStatus */
 			parsed.fileStatus = array_unique(nameStatusFiles) as typeof nameStatusFiles;
 		}
 
+		/** 依 KEY_ORDER 固定回傳欄位順序，便於序列化後比對 */
 		// @ts-ignore
 		parsed = sortObjectKeys(parsed, KEY_ORDER);
 
@@ -361,12 +413,19 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 	})
 }
 
+/**
+ * 將 spawn 的 stdout 解碼為字串後，切分並解析為 commit 列表
+ */
 export function parseCommitsStdout(options: IOptions, stdout: SpawnSyncReturns["output"] | Buffer): IReturnCommits
 {
 	let str: string;
 
 	debug('stdout', stdout);
 
+	/**
+	 * 允許以 fnHandleBuffer 自訂 buffer 解碼方式，
+	 * 未提供時直接取 spawn 輸出文字
+	 */
 	if (options.fnHandleBuffer)
 	{
 		str = options.fnHandleBuffer(stdout)
@@ -378,6 +437,7 @@ export function parseCommitsStdout(options: IOptions, stdout: SpawnSyncReturns["
 
 	//console.log(str);
 
+	/** 以 BEGIN 標記切出各筆 commit，開頭的空片段直接捨棄 */
 	let commits: unknown[] = str.split(EnumPrettyFormatMark.BEGIN);
 	if (commits[0] === '')
 	{
@@ -392,6 +452,9 @@ export function parseCommitsStdout(options: IOptions, stdout: SpawnSyncReturns["
 	return commits as IReturnCommits;
 }
 
+/**
+ * 非同步回呼 (Async Callback) 簽名：失敗分支回傳 error，成功分支 error 型別為 never
+ */
 export interface IAsyncCallback<E = ReturnType<typeof createError>>
 {
 	(error: E, commits: IReturnCommits): void,
@@ -399,6 +462,9 @@ export interface IAsyncCallback<E = ReturnType<typeof createError>>
 	(error: never, commits: IReturnCommits): void,
 }
 
+/**
+ * 建立錯誤物件並將附加資料掛上 error.data，供呼叫端取得執行脈絡
+ */
 export function createError<D extends any, E extends Error>(message?, data?: D, err?: {
 	new(): E,
 	new(...argv): E,
@@ -409,6 +475,7 @@ export function createError<D extends any, E extends Error>(message?, data?: D, 
 	// @ts-ignore
 	err = err || Error;
 
+	/** message 已是 Error 時直接沿用，否則以 err 建構子建立新錯誤 */
 	let e = message instanceof Error ? message : new err(message);
 
 	// @ts-ignore
