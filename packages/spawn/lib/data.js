@@ -1,7 +1,4 @@
 "use strict";
-/**
- * Created by user on 2019/6/13.
- */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.sortTree = void 0;
 exports.handleSpawnOutputArray = handleSpawnOutputArray;
