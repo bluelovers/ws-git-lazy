@@ -10,8 +10,10 @@ import {
 	IOptions, IOptionsGitFlogs, IOptionsGitWithValue, IOptionsGitFlogsExtra,
 	IParseCommit,
 	IReturnCommits,
+	IRuntime,
 	KEY_ORDER,
 	notOptFields,
+	IBuildCommands,
 } from './type';
 import extend from 'lodash.assign';
 import _decamelize from 'decamelize';
@@ -79,10 +81,7 @@ export function handleOptions(options: IOptions)
  * @returns git 執行檔與指令參數陣列
  * @throws TypeError 檔案清單為空，或非單一檔案時啟用 follow
  */
-export function buildCommands(options: IOptions): {
-	bin: string,
-	commands: ICommands,
-}
+export function buildCommands(options: IOptions): IBuildCommands
 {
 	/** 基礎指令為 git log，後續依選項逐段追加參數 */
 	let bin = 'git';
@@ -162,6 +161,23 @@ export function buildCommands(options: IOptions): {
 	debug('command', options.execOptions, commands);
 
 	return { bin, commands }
+}
+
+/**
+ * 建立除錯用執行期變數 (Runtime) 物件，統一收納本次執行 git 的指令脈絡
+ *
+ * @param bin - 執行 git 的可執行檔 (Executable)
+ * @param commands - 傳入 git 的參數陣列
+ * @returns 含 bin、commands 與最終完整指令的執行期變數
+ */
+export function createRuntime<CP = unknown>(cmdResult: IBuildCommands, child: CP): IRuntime<CP>
+{
+	/** 以空白串接 bin 與參數，還原可直接複製執行的完整指令 */
+	return {
+		...cmdResult,
+		command: [cmdResult.bin, ...cmdResult.commands].join(' '),
+		child,
+	};
 }
 
 export function addPrettyFormat(commands: ICommands, options: IOptions, flagName = EnumPrettyFormatFlags.PRETTY)
@@ -468,13 +484,14 @@ export function parseCommitsStdout(options: IOptions, stdout: SpawnSyncReturns["
 }
 
 /**
- * 非同步回呼 (Async Callback) 簽名：失敗分支回傳 error，成功分支 error 型別為 never
+ * 非同步回呼 (Async Callback) 簽名：失敗分支回傳 error，成功分支 error 型別為 never；
+ * 第三參數為除錯用執行期變數 (Runtime)，可取得最終用於執行 git 的指令
  */
 export interface IAsyncCallback<E = ReturnType<typeof createError>>
 {
-	(error: E, commits: IReturnCommits): void,
+	(error: E, commits: IReturnCommits, runtime: IRuntime): void,
 
-	(error: never, commits: IReturnCommits): void,
+	(error: never, commits: IReturnCommits, runtime: IRuntime): void,
 }
 
 /**

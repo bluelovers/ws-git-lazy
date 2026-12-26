@@ -159,7 +159,33 @@ export type IOptions = IOptionsGitFlogs & IOptionsGitWithValue & IOptionsGitFlog
 	returnAllFields?: boolean,
 
 	fnHandleBuffer?(buf: SpawnSyncReturns["output"] | Buffer): string,
+
+	/**
+	 * 取得除錯用執行期變數 (Runtime) 的 hook：
+	 * 指令組裝完成後、執行 git 前呼叫，同步 (Sync) 模式等無 callback 的情境亦可於此取得除錯脈絡
+	 */
+	fnHandleRuntime?(runtime: IRuntime): void,
 };
+
+export interface IBuildCommands
+{
+	/** 執行 git 的可執行檔 (Executable) */
+	bin: string;
+	/** 傳入 git 的參數陣列 */
+	commands: ICommands;
+}
+
+/**
+ * 除錯用執行期變數 (Runtime)：由 gitlog 於執行前建立，
+ * 統一收納本次執行的指令脈絡，供 callback 取用
+ */
+export interface IRuntime<CP = unknown> extends IBuildCommands
+{
+	/** 最終用於執行 git 的完整指令字串（bin 與參數以空白串接） */
+	command: string;
+	/** child process */
+	child: CP;
+}
 
 /**
  * https://ruby-china.org/topics/939
