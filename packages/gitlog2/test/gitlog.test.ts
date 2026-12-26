@@ -103,6 +103,7 @@ function runGitlogInTestRepo(t: TestContext, options: IOptions = {})
 
 	t.assert.snapshot({
 		options,
+		length: result.length,
 		result,
 	});
 
