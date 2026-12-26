@@ -2,7 +2,6 @@ import { existsSync } from 'fs';
 import {
 	defaultOptions,
 	EnumGitDateFormat,
-	EnumGitDateFormat as _EnumGitDateFormat,
 	fields,
 	IOptions, IOptionsGitFlogs, IOptionsGitWithValue, IOptionsGitFlogsExtra,
 	IParseCommit,
@@ -92,68 +91,62 @@ export function gitlog(options: IOptions, cb?: IAsyncCallback): IParseCommit[] |
 		;
 }
 
-export namespace gitlog
-{
-	/**
+/**
 	 * 強制以同步 (Sync) 模式執行，直接回傳解析結果
 	 */
-	export function sync(options: IOptions)
-	{
-		return gitlog(options);
-	}
-
-	/**
-	 * callback 模式亦可 `await`；注意 callback 模式下回傳值不可更動
-	 */
-	export function asyncCallback(options: IOptions, cb: IAsyncCallback)
-	{
-		if (typeof cb !== 'function')
-		{
-			throw new TypeError(`expected cb as function`);
-		}
-
-		// @ts-ignore
-		return gitlog(options, cb);
-	}
-
-	/**
-	 * 非同步 Promise 模式：以 Promise 回傳解析結果
-	 */
-	export function async(options: IOptions)
-	{
-		return gitlog(options, dummy);
-
-		/*
-		return new Bluebird<IReturnCommits>(function (resolve, reject)
-		{
-			gitlog(options, function (error, commits)
-			{
-				if (error)
-				{
-					reject(error)
-				}
-				else
-				{
-					resolve(commits)
-				}
-			})
-		});
-		*/
-	}
-
-	/**
-	 * 空 callback：僅用於讓 gitlog 走入 Promise 分支
-	 */
-	function dummy() {}
-
-	export const EnumGitDateFormat = _EnumGitDateFormat
+export function sync(options: IOptions)
+{
+	return gitlog(options);
 }
 
-export import sync = gitlog.sync;
-export import asyncCallback = gitlog.asyncCallback;
-export import async = gitlog.async;
+export { sync as gitlogSync }
 
-gitlog.gitlog = gitlog;
-gitlog.default = gitlog;
+/**
+ * callback 模式亦可 `await`；注意 callback 模式下回傳值不可更動
+ */
+export function asyncCallback(options: IOptions, cb: IAsyncCallback)
+{
+	if (typeof cb !== 'function')
+	{
+		throw new TypeError(`expected cb as function`);
+	}
+
+	// @ts-ignore
+	return gitlog(options, cb);
+}
+
+export { asyncCallback as gitlogAsyncCallback }
+
+/**
+ * 空 callback：僅用於讓 gitlog 走入 Promise 分支
+ */
+function dummy() { }
+
+/**
+ * 非同步 Promise 模式：以 Promise 回傳解析結果
+ */
+export function async(options: IOptions)
+{
+	return gitlog(options, dummy);
+
+	/*
+	return new Bluebird<IReturnCommits>(function (resolve, reject)
+	{
+		gitlog(options, function (error, commits)
+		{
+			if (error)
+			{
+				reject(error)
+			}
+			else
+			{
+				resolve(commits)
+			}
+		})
+	});
+	*/
+}
+
+export { async as gitlogAsync }
 
 export default gitlog
