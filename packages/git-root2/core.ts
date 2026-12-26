@@ -42,7 +42,7 @@ export function sync(cwd?: string)
 	return gitRoot(cwd);
 }
 
-// lazy fake async
+/** lazy fake async */
 export async function async(cwd?: string)
 {
 	return gitRoot(cwd);

@@ -37,7 +37,7 @@ export function gitlog(options: IOptions, cb?: IAsyncCallback): IParseCommit[] |
 
 	if (!cb)
 	{
-		// run Sync
+		/** run Sync */
 		return parseCommitsStdout(options, crossSpawnGitSync(bin, commands, options.execOptions as any).stdout as any)
 	}
 

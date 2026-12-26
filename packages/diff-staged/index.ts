@@ -1,7 +1,3 @@
-/**
- * Created by user on 2019/6/13.
- */
-
 import { hasGit } from '@git-lazy/root';
 import { crossSpawnGitSync as crossSpawnSync } from '@git-lazy/spawn';
 import { handleSpawnOutputArray } from '@git-lazy/spawn/lib/data';

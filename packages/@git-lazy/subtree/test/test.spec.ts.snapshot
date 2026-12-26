@@ -1,0 +1,69 @@
+exports[`prefix > ../node-novel-info 1`] = `
+{
+  "prefixType": 1,
+  "prefix": "../node-novel-info"
+}
+`;
+
+exports[`prefix > ..\\node-novel-info 1`] = `
+{
+  "prefixType": 1,
+  "prefix": "../node-novel-info"
+}
+`;
+
+exports[`prefix > ./node-novel-info 1`] = `
+{
+  "prefixType": 1,
+  "prefix": "./node-novel-info"
+}
+`;
+
+exports[`prefix > .\\node-novel-info 1`] = `
+{
+  "prefixType": 1,
+  "prefix": "./node-novel-info"
+}
+`;
+
+exports[`prefix > //node-novel-info 1`] = `
+{
+  "prefixType": 0,
+  "prefix": "node-novel-info"
+}
+`;
+
+exports[`prefix > /node-novel-info 1`] = `
+{
+  "prefixType": 0,
+  "prefix": "node-novel-info"
+}
+`;
+
+exports[`prefix > \\\\node-novel-info 1`] = `
+{
+  "prefixType": 0,
+  "prefix": "node-novel-info"
+}
+`;
+
+exports[`prefix > \\node-novel-info 1`] = `
+{
+  "prefixType": 0,
+  "prefix": "node-novel-info"
+}
+`;
+
+exports[`prefix > packages/node-novel-info 1`] = `
+{
+  "prefixType": 0,
+  "prefix": "packages/node-novel-info"
+}
+`;
+
+exports[`prefix > packages\\node-novel-info 1`] = `
+{
+  "prefixType": 0,
+  "prefix": "packages/node-novel-info"
+}
+`;

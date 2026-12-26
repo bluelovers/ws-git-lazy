@@ -1,7 +1,3 @@
-/**
- * Created by user on 2020/5/27.
- */
-
 import { SpawnSyncOptions, SpawnOptions } from 'cross-spawn-extra';
 import {
 	SpawnASyncReturns,
@@ -37,6 +33,9 @@ export function crossSpawnGitSync<T extends string | Buffer>(command: string,
 
 	if (options)
 	{
+		/**
+		 * inherit 模式下子行程輸出不會被擷取，改為預設擷取並於事後印出，以保留 cp.output 供檢視
+		 */
 		if (options.stdio == 'inherit')
 		{
 			print = true;
@@ -124,6 +123,9 @@ export function checkGitOutput<T extends SpawnSyncReturns<string | Buffer> | Spa
 		}
 	}
 
+	/**
+	 * git 非零結束碼未必伴隨 stderr fatal 訊息，補建 Error 以確保呼叫端能偵測失敗
+	 */
 	// @ts-ignore
 	if (!cp.error && cp.exitCode)
 	{

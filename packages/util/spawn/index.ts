@@ -1,7 +1,3 @@
-/**
- * Created by user on 2019/3/10.
- */
-
 import Bluebird from 'bluebird';
 import CrossSpawn from 'cross-spawn-extra';
 import { sync as crossSpawnSync, async as crossSpawnAsync } from 'cross-spawn-extra';

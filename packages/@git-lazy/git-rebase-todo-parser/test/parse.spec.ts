@@ -1,19 +1,16 @@
 //@noUnusedParameters:false
+/// <reference types="node" />
 
 import { resolve } from 'path';
+import { test, type TestContext } from 'node:test';
 import { parseRebaseTodo } from '../src';
 
-beforeAll(async () =>
-{
-
-});
-
-test(`parseRebaseTodo`, () =>
+test(`parseRebaseTodo`, (t: TestContext) =>
 {
 	const file = resolve(__dirname, './file/git-rebase-todo.txt');
 
 	let actual = parseRebaseTodo(file);
 
-	expect(actual).toMatchSnapshot();
+	t.assert.snapshot(actual);
 
 });

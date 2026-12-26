@@ -1,7 +1,3 @@
-/**
- * Created by user on 2018/5/14/014.
- */
-
 import path from "path";
 import gitlog from 'gitlog2';
 import gitDiffFrom from '../index';

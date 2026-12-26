@@ -1,7 +1,3 @@
-/**
- * Created by user on 2019/1/6/006.
- */
-
 import { SpawnSyncOptions } from "child_process";
 import { SpawnSyncReturns } from 'cross-spawn-extra';
 
@@ -256,15 +252,9 @@ export interface IParseCommitCore
 
 	tags?: string[],
 
-	/**
-	 * 每個檔案對應的變動狀態
-	 * 與 files 內容相對應
-	 */
+	/** 每個檔案對應的變動狀態，與 files 內容相對應 */
 	status?: EnumFileStatus[],
-	/**
-	 * 每個變動狀態的檔案名稱
-	 * 與 status 內容相對應
-	 */
+	/** 每個變動狀態的檔案名稱，與 status 內容相對應 */
 	files?: string[],
 
 	/**
@@ -290,16 +280,10 @@ export interface IParseCommitCore
 
 export type IParseCommit = IParseCommitCore & {
 
-	/**
-	 * 每個變動狀態的變動狀態與檔案名稱
-	 * = status + files
-	 */
+	/** 每個變動狀態的變動狀態與檔案名稱 = status + files */
 	fileStatus?: [EnumFileStatus, string][],
 
-	/**
-	 * 此 log 出現的原始順序
-	 * 作為後期處理時可以額外做判斷的依據
-	 */
+	/** 此 log 出現的原始順序，作為後期處理時可以額外做判斷的依據 */
 	_index: number,
 }
 
@@ -308,33 +292,12 @@ export type IParseCommit = IParseCommitCore & {
  */
 export enum EnumFileStatus
 {
-	/**
-	 * unmodified
-	 */
 	UNMODIFIED = ' ',
-	/**
-	 * modified
-	 */
 	MODIFIED = 'M',
-	/**
-	 * added
-	 */
 	ADDED = 'A',
-	/**
-	 * deleted
-	 */
 	DELETED = 'D',
-	/**
-	 * renamed
-	 */
 	RENAMED = 'R',
-	/**
-	 * copied
-	 */
 	COPIED = 'C',
-	/**
-	 * updated but unmerged
-	 */
 	UPDATED_BUT_UNMERGED = 'U',
 }
 
@@ -356,7 +319,7 @@ export enum EnumGitDateFormat
 	 */
 	RFC_2822 = 'ddd MMM DD HH:mm:ss YYYY ZZ',
 
-	// old version
+	/** old version */
 
 	AUTHOR_DATE = 'YYYY-MM-DD HH:mm:ss Z',
 	COMMITTER_DATE = 'ddd MMM DD HH:mm:ss YYYY ZZ',

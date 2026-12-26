@@ -1,7 +1,3 @@
-/**
- * Created by user on 2018/5/14/014.
- */
-
 import path from 'path';
 import { resolveRevision, revisionRange } from '../index';
 

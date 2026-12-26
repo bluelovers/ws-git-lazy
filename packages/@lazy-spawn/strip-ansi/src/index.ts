@@ -18,6 +18,10 @@ export function stripAnsiValue(input: string | Buffer, toStr?: boolean)
 	let output = input.toString();
 	output = _stripAnsi(output);
 
+	/**
+	 * Buffer 輸入且未指定 toStr 時回傳 Buffer；
+	 * 無 ANSI 可移除時直接回傳原輸入，有移除才重新包裝為 Buffer
+	 */
 	if (isBuffer && !toStr)
 	{
 		if (_hasAnsi(output))

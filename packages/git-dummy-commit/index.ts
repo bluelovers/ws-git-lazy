@@ -6,6 +6,7 @@ const defaultMsg = 'Test commit';
 
 export { defaultMsg }
 
+/** 輸入為空或僅含空白字元時回退為預設訊息，避免產生空的 `-m` 參數 */
 function makeDefault(str: string, options?: IOptionsGitDummyCommit)
 {
 	return !str
@@ -24,10 +25,17 @@ export interface IOptionsGitDummyCommit
 	msg?: string | string[],
 }
 
+/**
+ * 建立不含任何檔案變更的 dummy commit：`--allow-empty` 允許空白提交，
+ * `--no-gpg-sign` 略過簽章以避免交互式詢問阻塞
+ */
 export function gitDummyCommit(msg?: string | string[] | IOptionsGitDummyCommit, options?: IOptionsGitDummyCommit)
 {
 	let args: string[] = [];
 
+	/**
+	 * 第一個參數傳入選項物件時，視為 options 並改由其中讀取 msg
+	 */
 	if (typeof msg === 'object' && !Array.isArray(msg))
 	{
 		options = msg;

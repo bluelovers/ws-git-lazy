@@ -1,7 +1,3 @@
-/**
- * Created by user on 2019/6/13.
- */
-
 import { crossSpawnSync, crossSpawnAsync, SpawnOptions, checkGitOutput } from '@git-lazy/util/spawn/git';
 import { sortTree } from '@lazy-glob/sort-tree';
 import { array_unique, lazy_unique } from 'array-hyper-unique';

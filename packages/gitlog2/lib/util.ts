@@ -1,7 +1,3 @@
-/**
- * Created by user on 2019/1/6/006.
- */
-
 import { array_unique } from 'array-hyper-unique';
 import debug0 from 'debug';
 import { existsSync } from "fs";
@@ -29,7 +25,7 @@ export const debug = debug0('gitlog');
 
 export function handleOptions(options: IOptions)
 {
-	// lazy name
+	/** lazy name */
 	const REPO = (options.repo && options.repo != null) ? options.repo : options.cwd;
 
 	if (!REPO) throw new Error(`Repo required!, but got "${REPO}"`);
@@ -40,7 +36,7 @@ export function handleOptions(options: IOptions)
 		stripAnsi: true,
 	};
 
-	// Set defaults
+	/** Set defaults */
 	options = extend({}, defaultOptions, { execOptions: defaultExecOptions }, options);
 	options.execOptions = extend(options.execOptions, defaultExecOptions);
 
@@ -64,7 +60,7 @@ export function buildCommands(options: IOptions): {
 	commands: ICommands,
 }
 {
-	// Start constructing command
+	/** Start constructing command */
 
 	let bin = 'git';
 	let commands: ICommands = [
@@ -95,13 +91,13 @@ export function buildCommands(options: IOptions): {
 
 	commands = addPrettyFormat(commands, options, EnumPrettyFormatFlags.PRETTY);
 
-	// Append branch (revision range) if specified
+	/** Append branch (revision range) if specified */
 	if (options.branch)
 	{
 		commands.push(options.branch);
 	}
 
-	//File and file status
+	/** File and file status */
 	commands = addFlagsBool(commands, options, [
 		'nameStatus',
 		'merges',
@@ -137,8 +133,10 @@ export function buildCommands(options: IOptions): {
 
 export function addPrettyFormat(commands: ICommands, options: IOptions, flagName = EnumPrettyFormatFlags.PRETTY)
 {
-	// Start of custom format
-	// Iterating through the fields and adding them to the custom format
+	/**
+	 * Start of custom format
+	 * Iterating through the fields and adding them to the custom format
+	 */
 	let command = options.fields.reduce(function (command, field)
 		{
 			if (!fields[field] && notOptFields.indexOf(field) === -1) throw new RangeError('Unknown field: ' + field);
@@ -190,8 +188,8 @@ export function addFlagsBool(commands: ICommands, options: IOptions, flagNames: 
 	return commands
 }
 
-/***
- Add optional parameter to command
+/**
+ * Add optional parameter to command
  */
 export function addOptional(commands: ICommands, options: IOptions)
 {
@@ -268,20 +266,22 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 		{
 			let parseNameStatus = parts[1].trimLeft().split(LF);
 
-			// Removes last empty char if exists
+			/** Removes last empty char if exists */
 			if (parseNameStatus[parseNameStatus.length - 1] === '')
 			{
 				parseNameStatus.pop()
 			}
 
 			parseNameStatus = parseNameStatus
-				// Split each line into it's own delimitered array
+				/** Split each line into it's own delimitered array */
 				.map(function (d, i)
 				{
 					return d.split(delimiter);
 				})
-				// 0 will always be status, last will be the filename as it is in the commit,
-				// anything inbetween could be the old name if renamed or copied
+				/**
+				 * 0 will always be status, last will be the filename as it is in the commit,
+				 * anything inbetween could be the old name if renamed or copied
+				 */
 				.reduce(function (a, b)
 				{
 					let tempArr: [EnumFileStatus, string] = [b[0] as EnumFileStatus, b[b.length - 1]];
@@ -291,11 +291,13 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 					// @ts-ignore
 					nameStatusFiles.push(tempArr);
 
-					// If any files in between loop through them
+					/** If any files in between loop through them */
 					for (let i = 1, len = b.length - 1; i < len; i++)
 					{
-						// If status R then add the old filename as a deleted file + status
-						// Other potentials are C for copied but this wouldn't require the original deleting
+						/**
+						 * If status R then add the old filename as a deleted file + status
+						 * Other potentials are C for copied but this wouldn't require the original deleting
+						 */
 						if (b[0].slice(0, 1) === EnumFileStatus.RENAMED)
 						{
 							tempArr.push(EnumFileStatus.DELETED, b[i]);
@@ -313,7 +315,7 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 
 		debug('commit', commit);
 
-		// Remove the first empty char from the array
+		/** Remove the first empty char from the array */
 		commit.shift();
 
 		let parsed: IParseCommit = {
@@ -322,7 +324,7 @@ export function parseCommits(commits: string[], options: IOptions): IReturnCommi
 
 		if (nameStatus)
 		{
-			// Create arrays for non optional fields if turned on
+			/** Create arrays for non optional fields if turned on */
 			notOptFields.forEach(function (d)
 			{
 				parsed[d] = [];

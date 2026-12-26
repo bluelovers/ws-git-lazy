@@ -1,7 +1,3 @@
-/**
- * Created by user on 2019/6/4.
- */
-
 import { resolveConfigPath, sync as parseGitConfig, expandKeys } from 'parse-git-config';
 import { gitRoot } from 'git-root2/core';
 import { globSearch, globSearchSync, async, sync } from 'glob-search';

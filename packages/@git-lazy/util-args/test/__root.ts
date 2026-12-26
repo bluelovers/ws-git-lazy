@@ -1,20 +1,15 @@
 import { join } from "path";
 
-/**
- * 專案根路徑定義 / Project Root Path Definitions
- *
- * 使用中央化路徑管理，避免相對路徑 ../ 地獄
- * Centralized path management to avoid relative path ../../.. hell
- */
+/** 使用中央化路徑管理，避免相對路徑 ../ 地獄 */
 
-/** 套件根目錄（相對於此檔案的上一層）/ Package root directory (one level up from this file) */
+/** 套件根目錄（相對於此檔案的上一層） */
 export const __ROOT = join(__dirname, '..');
 
-/** 作業系統判斷：是否為 Windows 平台 / OS detection: Whether running on Windows */
+/** 作業系統判斷：是否為 Windows 平台 */
 export const isWin = process.platform === "win32";
 
-/** 測試根目錄 / Test root directory */
+/** 測試根目錄 */
 export const __TEST_ROOT = join(__ROOT, 'test');
 
-/** 測試資料目錄（唯讀）/ Test fixtures directory (read-only) */
+/** 測試資料目錄 (Fixtures，唯讀) */
 export const __TEST_FIXTURES = join(__TEST_ROOT, 'fixtures');

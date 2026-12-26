@@ -1,7 +1,3 @@
-/**
- * Created by user on 2020/6/4.
- */
-
 export function isQuote(input: string)
 {
 	return /^(["'])(.+)\1$/g.test(input)

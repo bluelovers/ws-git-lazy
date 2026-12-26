@@ -1,7 +1,3 @@
-/**
- * Created by user on 2018/5/14/014.
- */
-
 import { resolveRevision, revisionRange, getCwd, revisionRangeData, IOptions as IGitRevRangeOptions } from 'git-rev-range';
 import { join, relative, resolve } from 'upath2';
 import { crlf, chkcrlf, LF, CRLF, CR } from 'crlf-normalize';

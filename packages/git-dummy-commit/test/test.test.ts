@@ -1,4 +1,6 @@
+/// <reference types="node" />
 import shell from 'shelljs';
+import { after, before, test, type TestContext } from 'node:test';
 import gitDummyCommit, { IOptionsGitDummyCommit } from '../index';
 import { join } from 'path';
 
@@ -6,59 +8,63 @@ let options: IOptionsGitDummyCommit = {
 
 }
 
-beforeAll(() => {
+before(() => {
 	//shell.config.silent = true;
 	shell.cd(__dirname);
 })
 
-afterAll(() => {
+after(() => {
 	shell.cd(__dirname);
 })
 
-test(`create empty temporary git repo`, () => {
+test(`create empty temporary git repo`, (t: TestContext) => {
 	shell.rm('-rf', 'tmp');
 	shell.mkdir('tmp');
 	shell.cd('tmp');
 	shell.exec('git init');
 })
 
-test('Create dummy commits', () =>
+test('Create dummy commits', (t: TestContext) =>
 {
 	shell.cd(join(__dirname, 'tmp'));
 
 	gitDummyCommit('awesome commit');
-	expect(shell.exec('git log').stdout.match(/\sawesome commit\s/)).toBeTruthy();
+	t.assert.ok(shell.exec('git log').stdout.match(/\sawesome commit\s/));
 
 	gitDummyCommit();
-	expect(shell.exec('git log').stdout.match(/\sTest commit\s/)).toBeTruthy();
+	t.assert.ok(shell.exec('git log').stdout.match(/\sTest commit\s/));
 
 	gitDummyCommit([]);
-	expect(shell.exec('git log').stdout.match(/\sTest commit[\w\W]*Test commit\s/)).toBeTruthy();
+	t.assert.ok(shell.exec('git log').stdout.match(/\sTest commit[\w\W]*Test commit\s/));
 
 	gitDummyCommit('     ');
-	expect(shell
+	t.assert.ok(shell
 		.exec('git log')
-		.stdout.match(/\sTest commit[\w\W]*Test commit[\w\W]*Test commit\s/)).toBeTruthy();
+		.stdout.match(/\sTest commit[\w\W]*Test commit[\w\W]*Test commit\s/));
 
 	gitDummyCommit('');
-	expect(shell
+	t.assert.ok(shell
 		.exec('git log')
 		.stdout.match(
 			/\sTest commit[\w\W]*Test commit[\w\W]*Test commit[\w\W]*Test commit\s/,
-		)).toBeTruthy();
+		));
 
 	gitDummyCommit(['unicorns', 'rainbows']);
-	expect(shell.exec('git log').stdout.match(/\sunicorns\s/)).toBeTruthy();
-	expect(shell.exec('git log').stdout.match(/\srainbows\s/)).toBeTruthy();
+	t.assert.ok(shell.exec('git log').stdout.match(/\sunicorns\s/));
+	t.assert.ok(shell.exec('git log').stdout.match(/\srainbows\s/));
 
 	gitDummyCommit([' ', 'balloons']);
-	expect(shell
+	t.assert.ok(shell
 		.exec('git log')
 		.stdout.match(
 			/Test commit[\w\W]*Test commit[\w\W]*Test commit[\w\W]*Test commit[\w\W]*Test commit\s/,
-		)).toBeTruthy();
-	expect(shell.exec('git log').stdout.match(/\sballoons\s/)).toBeTruthy();
+		));
+	t.assert.ok(shell.exec('git log').stdout.match(/\sballoons\s/));
 
+	/**
+	 * 含引號與分號等 shell 特殊字元的訊息須原樣寫入 commit message，
+	 * 不得被 shell 解釋或截斷
+	 */
 	gitDummyCommit('";touch a;"');
-	expect(shell.exec('git log').stdout.match(/";touch a;"/)).toBeTruthy();
+	t.assert.ok(shell.exec('git log').stdout.match(/";touch a;"/));
 });

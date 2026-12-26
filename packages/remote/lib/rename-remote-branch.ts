@@ -1,11 +1,3 @@
-/**
- * Created by user on 2019/3/10.
- */
-
-/**
- * Created by user on 2019/3/10.
- */
-
 import { crossSpawnSync, crossSpawnAsync, SpawnOptions, checkGitOutput } from '@git-lazy/util/spawn/git';
 import { notEmptyString, debug } from '@git-lazy/util';
 import { realpathSync } from 'fs';
@@ -43,7 +35,7 @@ export declare namespace renameRemoteBranch
 	export interface IOptions
 	{
 		/**
-		 * 要建立空白分支的 git repo 路徑，只允許根目錄
+		 * 執行 git 操作的工作目錄，未提供時取 process.cwd() 並以 realpathSync 正規化
 		 */
 		cwd?: string,
 	}

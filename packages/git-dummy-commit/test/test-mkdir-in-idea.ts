@@ -1,7 +1,3 @@
-/**
- * Created by user on 2020/6/19.
- */
-
 import { join } from 'path';
 import { remove, pathExists, mkdir, pathExistsSync } from 'fs-extra';
 import shell from 'shelljs';
@@ -52,6 +48,10 @@ removeDir(dir)
 
 function removeDir(target: string)
 {
+	/**
+	 * 移除失敗但目錄已不存在（先前已被刪除）時視為成功，
+	 * 僅在目錄實際仍存在時才回報錯誤
+	 */
 	return remove(target)
 		.catch(async (err) => {
 			if (await pathExists(target))

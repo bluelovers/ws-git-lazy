@@ -6,17 +6,17 @@ packages:
   - packages/@git-lazy/*
   - packages/@lazy-spawn/*
 
-publicHoistPattern:
-  - "ts-type"
-  - "@bluelovers/tsconfig"
-  - "@bluelovers/jest-config"
-  - "@types/node"
-  - "@types/jest"
-  - "jest"
-  - "ts-jest"
-  - "ts-node"
-  - "tsx"
-  - "tslib"
+# publicHoistPattern:
+#   - "ts-type"
+#   - "@bluelovers/tsconfig"
+#   - "@bluelovers/jest-config"
+#   - "@types/node"
+#   - "@types/jest"
+#   - "jest"
+#   - "ts-jest"
+#   - "ts-node"
+#   - "tsx"
+#   - "tslib"
 
 linkWorkspacePackages: true
 saveWorkspaceProtocol: false

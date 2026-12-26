@@ -1,31 +1,13 @@
 import { join } from "path";
 
-/**
- * 專案根目錄
- * Project root directory
- *
- * 相對於此檔案所在位置的上一層目錄
- * Parent directory relative to this file's location
- */
+/** 專案根目錄：本檔案所在目錄的上一層 */
 export const __ROOT = join(__dirname, '..');
 
-/**
- * 作業系統判斷：是否為 Windows 平台
- * Operating system check: Whether running on Windows platform
- *
- * 用於處理跨平台路徑或命令差異
- * Used for handling cross-platform path or command differences
- */
+/** 作業系統判斷：是否為 Windows 平台，用於處理跨平台路徑或命令差異 */
 export const isWin = process.platform === "win32";
 
-/**
- * 測試根目錄
- * Test root directory
- */
+/** 測試根目錄 */
 export const __TEST_ROOT = join(__ROOT, 'test');
 
-/**
- * 測試資料目錄（唯讀）
- * Test fixtures directory (read-only)
- */
+/** 測試資料目錄 (Fixtures，唯讀) */
 export const __TEST_FIXTURES = join(__TEST_ROOT, 'fixtures');

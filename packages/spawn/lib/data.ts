@@ -1,7 +1,3 @@
-/**
- * Created by user on 2019/6/13.
- */
-
 import { sortTree } from '@lazy-glob/sort-tree';
 import { array_unique } from 'array-hyper-unique';
 

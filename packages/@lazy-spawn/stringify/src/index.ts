@@ -1,6 +1,3 @@
-/**
- * Created by user on 2022/4/6.
- */
 import { SpawnSyncReturns } from 'cross-spawn-extra';
 import { crlf } from 'crlf-normalize';
 import { stripAnsiValue } from '@lazy-spawn/strip-ansi';
@@ -15,6 +12,10 @@ export function crossSpawnOutput(buf: SpawnSyncReturns["output"] | ITSValueOrArr
 {
 	let output = '';
 
+	/**
+	 * 輸入可能是分塊陣列或單一 Buffer/字串；
+	 * 分塊先過濾空白塊，再逐塊轉字串並以換行連接
+	 */
 	if (!Buffer.isBuffer(buf) && Array.isArray(buf))
 	{
 		output = buf
@@ -40,6 +41,10 @@ export function crossSpawnOutput(buf: SpawnSyncReturns["output"] | ITSValueOrArr
 
 	output = crlf(output);
 
+	/**
+	 * 移除輸出結尾的連續換行；
+	 * 僅在明確傳入 clearEol: false 時關閉，未傳或 undefined 皆視為啟用
+	 */
 	if (options.clearEol || options.clearEol == null)
 	{
 		output = output.replace(/\n+$/g, '');

@@ -1,6 +1,10 @@
+/// <reference types="node" />
+import { describe, it, test, type TestContext } from 'node:test';
+
 import { decode, encode, decode2 } from '../index';
 import { wrapQuote, removeQuote, isQuote } from '../lib/util';
 
+/** 測試資料 (Fixtures)：`[八進位跳脫字串, 原始字串]` 配對，同時供 encode / decode 雙向斷言 */
 const map = [
 	[
 		['\\351\\255\\224\\347\\245\\236\\350\\273\\242\\347\\224\\2372.CT'],
@@ -65,11 +69,11 @@ describe(`decode`, () =>
 
 	map.forEach(function (v)
 		{
-			test(`${v[1]} = ${v[0][0]}`, () =>
+			test(`${v[1]} = ${v[0][0]}`, (t: TestContext) =>
 				{
 					let actual = decode(...v[0]);
-					expect(actual).toStrictEqual(v[1]);
-					expect(actual).toMatchSnapshot();
+					t.assert.deepStrictEqual(actual, v[1]);
+					t.assert.snapshot(actual);
 				},
 			);
 		},
@@ -81,11 +85,11 @@ describe('encode', function ()
 	{
 		map.forEach(function (v)
 			{
-				it(`${v[1]} = ${v[0][0]}`, () =>
+				it(`${v[1]} = ${v[0][0]}`, (t: TestContext) =>
 					{
 						let actual = encode(v[1]);
-						expect(actual).toStrictEqual(v[0][0]);
-						expect(actual).toMatchSnapshot();
+						t.assert.deepStrictEqual(actual, v[0][0]);
+						t.assert.snapshot(actual);
 					},
 				);
 			},
@@ -97,17 +101,17 @@ describe('encode = decode', function ()
 	{
 		map.forEach(function (v)
 			{
-				it(`${v[1]} = ${v[0][0]}`, () =>
+				it(`${v[1]} = ${v[0][0]}`, (t: TestContext) =>
 					{
 						let actual = decode(v[0][0]);
 
-						expect(actual).toStrictEqual(decode(encode(actual)));
-						expect(actual).toStrictEqual(v[1]);
+						t.assert.deepStrictEqual(actual, decode(encode(actual)));
+						t.assert.deepStrictEqual(actual, v[1]);
 
 						actual = encode(v[1]);
 
-						expect(actual).toStrictEqual(encode(decode(actual)));
-						expect(actual).toStrictEqual(v[0][0]);
+						t.assert.deepStrictEqual(actual, encode(decode(actual)));
+						t.assert.deepStrictEqual(actual, v[0][0]);
 					},
 				);
 			},
@@ -123,23 +127,23 @@ describe(`decode2`, () =>
 			let s = wrapQuote(`${v[0][0]}`, '\'')
 			let expected = removeQuote(v[1]);
 
-			test(`${expected} = ${s}`, () =>
+			test(`${expected} = ${s}`, (t: TestContext) =>
 				{
 					let actual = decode2(s);
-					expect(actual).toStrictEqual(expected);
-					expect(isQuote(actual)).toStrictEqual(false);
-					expect(actual).toMatchSnapshot();
+					t.assert.deepStrictEqual(actual, expected);
+					t.assert.strictEqual(isQuote(actual), false);
+					t.assert.snapshot(actual);
 				},
 			);
 
 			let s2 = wrapQuote(`${v[0][0]}`)
 
-			test(`${expected} = ${s2}`, () =>
+			test(`${expected} = ${s2}`, (t: TestContext) =>
 				{
 					let actual = decode2(s2);
-					expect(actual).toStrictEqual(expected);
-					expect(isQuote(actual)).toStrictEqual(false);
-					expect(actual).toMatchSnapshot();
+					t.assert.deepStrictEqual(actual, expected);
+					t.assert.strictEqual(isQuote(actual), false);
+					t.assert.snapshot(actual);
 				},
 			);
 		},

@@ -2,13 +2,9 @@
 
 /**
  * Git Subtree CLI 工具
- * Git Subtree CLI tool
  *
  * 提供命令列介面來執行 git subtree 操作，
  * 支援 add/push/pull/split 四種命令
- *
- * Provides command-line interface to execute git subtree operations,
- * supporting add/push/pull/split four commands
  *
  * @example
  * ```bash
@@ -39,7 +35,6 @@ import { hideBin } from 'yargs/helpers';
 
 /**
  * 建立 yargs CLI 實例並設定全域選項
- * Create yargs CLI instance and set global options
  *
  * 全域選項包含所有 subtree 命令共用的參數：
  * - prefix（-P）：子樹路徑（必填）
@@ -51,43 +46,32 @@ import { hideBin } from 'yargs/helpers';
  * - version（-v）：顯示版本
  * - help（-h）：顯示說明
  * - disableExec：僅顯示命令不執行
- *
- * Global options include parameters shared by all subtree commands:
- * - prefix (-P): Subtree path (required)
- * - remote: Remote repository name
- * - name: Subtree name
- * - branch (-b): Branch name
- * - squash: Whether to squash commits
- * - cwd: Working directory
- * - version (-v): Show version
- * - help (-h): Show help
- * - disableExec: Show command only without execution
  */
 let cli = yargs(hideBin(process.argv))
-	/** 子樹路徑（必填），別名為 -P / Subtree path (required), alias -P */
+	/** 子樹路徑（必填），別名為 -P */
 	.option('prefix', {
 		alias: ['P'],
 		string: true,
 		demandOption: true,
 	})
-	/** 遠端倉庫名稱 / Remote repository name */
+	/** 遠端倉庫名稱 */
 	.option('remote', {
 		string: true,
 	})
-	/** 子樹名稱（可用於推導 remote）/ Subtree name (can be used to derive remote) */
+	/** 子樹名稱（可用於推導 remote） */
 	.option('name', {
 		string: true,
 	})
-	/** 分支名稱，別名為 -b / Branch name, alias -b */
+	/** 分支名稱，別名為 -b */
 	.option('branch', {
 		alias: ['b'],
 		string: true,
 	})
-	/** 是否合併提交記錄 / Whether to squash commit history */
+	/** 是否合併提交記錄 */
 	.option('squash', {
 		boolean: true,
 	})
-	/** 工作目錄（預設為當前目錄）/ Working directory (defaults to current directory) */
+	/** 工作目錄（預設為當前目錄） */
 	.option('cwd', {
 		string: true,
 		normalize: true,
@@ -98,12 +82,12 @@ let cli = yargs(hideBin(process.argv))
 	// 	alias: ['v'],
 	// 	boolean: true,
 	// })
-	/** 說明旗標，別名為 -h / Help flag, alias -h */
+	/** 說明旗標，別名為 -h */
 	.option('help', {
 		alias: ['h'],
 		boolean: true,
 	})
-	/** 僅顯示命令不實際執行 / Show command only without actual execution */
+	/** 僅顯示命令不實際執行 */
 	.option('disableExec', {
 		boolean: true,
 	})
@@ -111,7 +95,6 @@ let cli = yargs(hideBin(process.argv))
 
 /**
  * 為每個 subtree 命令（add/pull/push/split）註冊 CLI 子命令
- * Register CLI subcommands for each subtree command (add/pull/push/split)
  */
 cli = _setup_cmd(cli, EnumSubtreeCmd.add);
 cli = _setup_cmd(cli, EnumSubtreeCmd.pull);
@@ -121,9 +104,6 @@ cli = _setup_cmd(cli, EnumSubtreeCmd.split);
 /**
  * 設定預設命令（當未指定子命令時執行）
  * 處理 --help 和 --version 旗標，或顯示說明訊息
- *
- * Set default command (executed when no subcommand is specified)
- * Handles --help and --version flags, or shows help message
  */
 cli
 	.strict(false)
@@ -135,7 +115,6 @@ cli
 	{
 		/**
 		 * 若使用者請求說明，顯示完整幫助訊息
-		 * If user requests help, show full help message
 		 */
 		if (argv.help || argv['h'])
 		{
@@ -144,7 +123,6 @@ cli
 		}
 		/**
 		 * 若使用者請求版本，顯示版本號碼
-		 * If user requests version, show version number
 		 */
 		else if (argv['version'] || argv['v'])
 		{
@@ -161,7 +139,6 @@ cli
 
 /**
  * 為指定的 subtree 命令設定 yargs 子命令
- * Setup yargs subcommand for the specified subtree command
  *
  * 此函式負責：
  * 1. 設定命令別名（add 命令額外支援 clone 和 init）
@@ -169,26 +146,17 @@ cli
  * 3. 處理 help/version 旗標
  * 4. 呼叫 _builder 執行實際命令
  *
- * This function is responsible for:
- * 1. Setting command aliases (add command additionally supports clone and init)
- * 2. Adding split-specific options (rejoin, ignoreJoins)
- * 3. Handling help/version flags
- * 4. Calling _builder to execute actual command
- *
- * @param yargs - yargs 實例 / yargs instance
- * @param cmd - subtree 命令類型 / Subtree command type
- * @returns 更新後的 yargs 實例 / Updated yargs instance
+ * @param yargs - yargs 實例
+ * @param cmd - subtree 命令類型
+ * @returns 更新後的 yargs 實例
  */
 function _setup_cmd<Y extends Argv>(yargs: Y, cmd: EnumSubtreeCmd): Y
 {
 	let aliases: string[] = [cmd];
 
 	/**
-	 * add 命令額外支援 clone 和 init 作為別名
+	 * add 命令額外支援 clone 和 init 作為別名，
 	 * 因為 git subtree add 語意上等同於初始化或克隆子樹
-	 *
-	 * add command additionally supports clone and init as aliases
-	 * because git subtree add is semantically equivalent to initializing or cloning a subtree
 	 */
 	if (cmd === EnumSubtreeCmd.add)
 	{
@@ -202,10 +170,6 @@ function _setup_cmd<Y extends Argv>(yargs: Y, cmd: EnumSubtreeCmd): Y
 			 * split 命令需要額外的選項：
 			 * - rejoin: 繼續累積分割記錄
 			 * - ignoreJoins: 忽略之前的分割記錄
-			 *
-			 * split command needs additional options:
-			 * - rejoin: Continue accumulating split records
-			 * - ignoreJoins: Ignore previous split records
 			 */
 			if (cmd === EnumSubtreeCmd.split)
 			{
@@ -224,7 +188,6 @@ function _setup_cmd<Y extends Argv>(yargs: Y, cmd: EnumSubtreeCmd): Y
 		{
 			/**
 			 * 若請求說明，顯示該子命令的幫助訊息
-			 * If help requested, show help message for this subcommand
 			 */
 			if (argv.help || argv['h'])
 			{
@@ -233,7 +196,6 @@ function _setup_cmd<Y extends Argv>(yargs: Y, cmd: EnumSubtreeCmd): Y
 			}
 			/**
 			 * 若請求版本，顯示版本號碼
-			 * If version requested, show version number
 			 */
 			else if (argv['version'] || argv['v'])
 			{
@@ -250,7 +212,6 @@ function _setup_cmd<Y extends Argv>(yargs: Y, cmd: EnumSubtreeCmd): Y
 
 /**
  * 構建並執行 git subtree 命令
- * Build and execute git subtree command
  *
  * 此函式是 CLI 命令執行的核心邏輯：
  * 1. 解析 CLI 參數並組裝選項物件
@@ -259,33 +220,23 @@ function _setup_cmd<Y extends Argv>(yargs: Y, cmd: EnumSubtreeCmd): Y
  * 4. 若啟用 disableExec 則僅顯示命令
  * 5. 否則執行命令（split 命令會額外進行安全確認）
  *
- * This function is the core logic for CLI command execution:
- * 1. Parse CLI arguments and assemble options object
- * 2. Select corresponding handler function based on command type
- * 3. Generate complete git command string
- * 4. If disableExec enabled, show command only
- * 5. Otherwise execute command (split command additionally performs safety confirmation)
- *
- * @param cmd - subtree 命令類型 / Subtree command type
- * @param yargs - yargs 實例 / yargs instance
+ * @param cmd - subtree 命令類型
+ * @param yargs - yargs 實例
  */
 async function _builder(cmd: EnumSubtreeCmd, argv: any, yargs: Argv)
 {
 	/**
 	 * 解構 CLI 參數，分離已知參數和額外參數
-	 * Destructure CLI arguments, separating known arguments and extra arguments
 	 */
 	let { remote, branch, prefix, cwd, name, _, $0, disableExec, ...args_plus } = argv;
 
 	/**
 	 * 移除第一個位置參數（命令名稱本身）
-	 * Remove the first positional argument (the command name itself)
 	 */
 	_ = _.slice(1);
 
 	/**
 	 * 非 split 命令：remote 可從 name 或位置參數推導
-	 * Non-split commands: remote can be derived from name or positional argument
 	 */
 	if (cmd !== EnumSubtreeCmd.split)
 	{
@@ -295,14 +246,12 @@ async function _builder(cmd: EnumSubtreeCmd, argv: any, yargs: Argv)
 
 	/**
 	 * branch 可從位置參數推導（若未明確指定）
-	 * branch can be derived from positional argument (if not explicitly specified)
 	 */
 	// @ts-ignore
 	branch = branch ?? _.shift();
 
 	/**
 	 * 移除 CLI 內部使用的別名參數，避免傳遞到選項物件
-	 * Remove CLI internal alias parameters to avoid passing to options object
 	 */
 	delete args_plus['P'];
 	delete args_plus['h'];
@@ -313,7 +262,6 @@ async function _builder(cmd: EnumSubtreeCmd, argv: any, yargs: Argv)
 
 	/**
 	 * 組裝完整的選項物件
-	 * Assemble complete options object
 	 */
 	let options: IOptions = {
 		...args_plus,
@@ -335,7 +283,6 @@ async function _builder(cmd: EnumSubtreeCmd, argv: any, yargs: Argv)
 
 	/**
 	 * 根據命令類型選擇對應的處理函式和命令生成器
-	 * Select corresponding handler and command builder based on command type
 	 */
 	if (cmd === EnumSubtreeCmd.split)
 	{
@@ -353,7 +300,6 @@ async function _builder(cmd: EnumSubtreeCmd, argv: any, yargs: Argv)
 
 	/**
 	 * 若啟用 disableExec，僅顯示命令字串而不執行
-	 * If disableExec enabled, show command string only without execution
 	 */
 	if (argv.disableExec)
 	{
@@ -369,10 +315,6 @@ async function _builder(cmd: EnumSubtreeCmd, argv: any, yargs: Argv)
 		 * split 命令需要額外的安全確認：
 		 * - 若未指定 branch，詢問使用者是否繼續
 		 * - 若 branch 為 'master'，再次確認以避免誤操作
-		 *
-		 * split command needs additional safety confirmation:
-		 * - If branch not specified, ask user if they want to continue
-		 * - If branch is 'master', confirm again to avoid accidental operation
 		 */
 		if (cmd === EnumSubtreeCmd.split)
 		{

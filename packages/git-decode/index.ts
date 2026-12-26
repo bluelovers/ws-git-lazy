@@ -1,10 +1,10 @@
-/**
- * Created by user on 2018/5/15/015.
- */
-
 import { UString } from 'uni-string';
 import { removeQuote } from './lib/util';
 
+/**
+ * 以八進位跳脫 (Octal Escape) 轉義非 ASCII 字元的 UTF-8 位元組（如 `\350`），
+ * ASCII 可印字元維持原樣
+ */
 export function encode(s: string)
 {
 	return UString.split(s, '')
@@ -31,6 +31,10 @@ export function encode(s: string)
 		;
 }
 
+/**
+ * 還原 encode 產生的八進位跳脫 (Octal Escape) 序列，
+ * 將 `\nnn` 解析回原始位元組並組回字串
+ */
 export function decode(s: string)
 {
 	let matches = [];
@@ -43,6 +47,10 @@ export function decode(s: string)
 	let arr;
 	let r = /(?:\\(\d{3}))/g;
 
+	/**
+	 * 連續跳脫序列先累積於位元組緩衝 (Byte Buffer)，
+	 * 遇到非跳脫的原文區段才將緩衝轉為字串刷出，避免逐段切碎多位元組字元
+	 */
 	while (arr = r.exec(s))
 	{
 		//let extras = arr.splice(-2);

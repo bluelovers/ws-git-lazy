@@ -1,12 +1,6 @@
 /**
- * @file @git-lazy/clone 主要入口點
- * @file @git-lazy/clone main entry point
- *
  * 提供 git clone 的非同步與同步操作 API
  * 封裝底層 git 子進程產生，簡化克隆遠端倉庫的流程
- *
- * Provides async and sync APIs for git clone operations
- * Wraps underlying git child process spawning, simplifying the process of cloning remote repositories
  *
  * @module @git-lazy/clone
  * @example
@@ -33,19 +27,14 @@ import { IOptionsGitClone, IOptionsGitCloneSync } from './lib/types';
 
 /**
  * 非同步執行 Git Clone 操作
- * Asynchronously execute Git clone operation
  *
  * 透過子進程執行 git clone 命令，將遠端倉庫克隆到本地。
  * 預設採用淺層克隆（depth: 50）且僅克隆單一分支，
  * 可透過選項自訂克隆行為。
  *
- * Executes git clone command via child process to clone remote repository to local.
- * Defaults to shallow clone (depth: 50) and single branch only,
- * clone behavior can be customized through options.
- *
- * @param remote - Git 遠端倉庫 URL / Git remote repository URL
- * @param options - Clone 選項（可選）/ Clone options (optional)
- * @returns 子進程執行結果 Promise / Child process execution result Promise
+ * @param remote - Git 遠端倉庫 URL
+ * @param options - Clone 選項（可選）
+ * @returns 子進程執行結果 Promise
  *
  * @example
  * ```typescript
@@ -87,29 +76,23 @@ export function gitClone(remote: string, options?: IOptionsGitClone)
 {
 	/**
 	 * 確保 options 為物件，避免 undefined 導致後續存取錯誤
-	 * Ensure options is an object to avoid undefined causing subsequent access errors
 	 */
 	options = options ?? {};
 
 	/**
 	 * 取得工作目錄，若未指定則使用當前程序工作目錄
-	 * Get working directory, use current process working directory if not specified
 	 */
 	const cwd = options.cwd ?? process.cwd();
 
 	/**
 	 * 組裝 git clone 命令參數
 	 * 內部會套用預設值（depth: 50, singleBranch: true）
-	 * Assemble git clone command arguments
-	 * Internally applies defaults (depth: 50, singleBranch: true)
 	 */
 	const args = gitCloneCmd(remote, options);
 
 	/**
 	 * 執行非同步 git 子進程
 	 * stdio: 'inherit' 使子進程輸出直接顯示於終端
-	 * Execute async git child process
-	 * stdio: 'inherit' makes child process output display directly in terminal
 	 */
 	return crossSpawnGitAsync('git', args, {
 		stdio: 'inherit',
@@ -120,17 +103,13 @@ export function gitClone(remote: string, options?: IOptionsGitClone)
 
 /**
  * 同步執行 Git Clone 操作
- * Synchronously execute Git clone operation
  *
  * 透過子進程同步執行 git clone 命令，阻塞直到克隆完成。
  * 適用於腳本或需要等待克隆完成後繼續執行的場景。
  *
- * Synchronously executes git clone command via child process, blocking until clone completes.
- * Suitable for scripts or scenarios that need to wait for clone to complete before continuing.
- *
- * @param remote - Git 遠端倉庫 URL / Git remote repository URL
- * @param options - Clone 選項（可選）/ Clone options (optional)
- * @returns 子進程同步執行結果 / Child process sync execution result
+ * @param remote - Git 遠端倉庫 URL
+ * @param options - Clone 選項（可選）
+ * @returns 子進程同步執行結果
  *
  * @example
  * ```typescript
@@ -161,29 +140,23 @@ export function gitCloneSync(remote: string, options?: IOptionsGitCloneSync)
 {
 	/**
 	 * 確保 options 為物件，避免 undefined 導致後續存取錯誤
-	 * Ensure options is an object to avoid undefined causing subsequent access errors
 	 */
 	options = options ?? {};
 
 	/**
 	 * 取得工作目錄，若未指定則使用當前程序工作目錄
-	 * Get working directory, use current process working directory if not specified
 	 */
 	const cwd = options.cwd ?? process.cwd();
 
 	/**
 	 * 組裝 git clone 命令參數
 	 * 內部會套用預設值（depth: 50, singleBranch: true）
-	 * Assemble git clone command arguments
-	 * Internally applies defaults (depth: 50, singleBranch: true)
 	 */
 	const args = gitCloneCmd(remote, options);
 
 	/**
 	 * 執行同步 git 子進程
 	 * stdio: 'inherit' 使子進程輸出直接顯示於終端
-	 * Execute sync git child process
-	 * stdio: 'inherit' makes child process output display directly in terminal
 	 */
 	return crossSpawnGitSync('git', args, {
 		stdio: 'inherit',
@@ -192,11 +165,4 @@ export function gitCloneSync(remote: string, options?: IOptionsGitCloneSync)
 	})
 }
 
-/**
- * 預設匯出 - 非同步 gitClone 函數
- * Default export - async gitClone function
- *
- * 提供簡短的預設匯出，方便使用 import gitClone from '@git-lazy/clone' 語法
- * Provides concise default export for convenient usage with import gitClone from '@git-lazy/clone' syntax
- */
 export default gitClone
