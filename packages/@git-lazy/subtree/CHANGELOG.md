@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/subtree@2.0.3...@git-lazy/subtree@3.0.0) (2026-12-26)
+
+
+
+### ♻️　Chores
+
+* **build:** 更新腳本以使用 ynpx 並優化 package.json 配置 ([1b138c8](https://github.com/bluelovers/ws-git-lazy/commit/1b138c8fc4dce7d0e1e643a4cc5c7c63597be34e))
+* **packages:** 更新測試指令以使用 node --run test:node ([74cee06](https://github.com/bluelovers/ws-git-lazy/commit/74cee0665ed0444dc98511f92cc8deb71af44f5d))
+
+
+### 🔖　Miscellaneous
+
+* . ([31f6c7d](https://github.com/bluelovers/ws-git-lazy/commit/31f6c7d34985ce6a8b74a3bd62a73a6f8d2bb069))
+* . ([5240191](https://github.com/bluelovers/ws-git-lazy/commit/52401911371c60ec3433bd6136a8e7619c90bee1))
+
+
 ## [2.0.3](https://github.com/bluelovers/ws-git-lazy/compare/@git-lazy/subtree@2.0.2...@git-lazy/subtree@2.0.3) (2026-08-29)
 
 

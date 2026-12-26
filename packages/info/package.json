@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/info",
-  "version": "2.0.3",
+  "version": "3.0.0",
   "description": "",
   "keywords": [],
   "homepage": "https://github.com/bluelovers/ws-git-lazy/tree/master/packages/info#readme",
@@ -43,7 +43,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "git-root2": "^2.0.3",
+    "git-root2": "^3.0.0",
     "glob-search": "^2.0.16",
     "parse-git-config": "^3.0.0",
     "tslib": "^2.0.0"

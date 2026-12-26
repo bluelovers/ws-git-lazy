@@ -3,6 +3,80 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [7.0.0](https://github.com/bluelovers/ws-git-lazy/compare/gitlog2@6.0.3...gitlog2@7.0.0) (2026-12-26)
+
+
+### BREAKING CHANGES
+
+* **gitlog2:** 重構導出結構並移除 namespace 封裝
+
+
+
+### 🐛　Bug Fixes
+
+* **gitlog2:** 修正測試斷言中的提交索引偏移問題 ([de5d055](https://github.com/bluelovers/ws-git-lazy/commit/de5d055cc6a4faf7ff7564dc55b17db401e629e8))
+
+
+### ✨　Features
+
+* **gitlog2:** 新增執行期變數 (Runtime) 機制以提供除錯脈絡 ([1884c6e](https://github.com/bluelovers/ws-git-lazy/commit/1884c6e5753b7dfa2c2988b8c137163c9cb6d270))
+
+
+### 📦　Code Refactoring
+
+* **gitlog2:** 優化 async 函式以支援自定義回呼函數 ([97f3031](https://github.com/bluelovers/ws-git-lazy/commit/97f30310d6b0070435abe07981fb737ed10b4edd))
+* **gitlog2:** 重構導出結構並移除 namespace 封裝 ([f289bd0](https://github.com/bluelovers/ws-git-lazy/commit/f289bd08b76fc6c86cac65a3c36ae9031e4cf27d))
+* **gitlog2:** 重構測試邏輯與驗證機制 ([e69217f](https://github.com/bluelovers/ws-git-lazy/commit/e69217f235c66827dbd853e983db1343b74435bb))
+* **gitlog2:** 優化測試檔案的路徑處理與函式命名 ([21ddf8d](https://github.com/bluelovers/ws-git-lazy/commit/21ddf8d85a2304ed76249137208d4c4109b147d1))
+* **gitlog2:** 重構測試輔助函式以改用同步指令執行 ([d0269d2](https://github.com/bluelovers/ws-git-lazy/commit/d0269d24d3d837557e391e55fd41c945aeaf7af6))
+* **gitlog2:** 簡化測試程式碼並封裝 gitlog 調用 ([62cc111](https://github.com/bluelovers/ws-git-lazy/commit/62cc111d163980a14a996fc6df70d81ef248350b))
+* **gitlog2:** 將測試檔案從 JavaScript 遷移至 TypeScript ([131b2d6](https://github.com/bluelovers/ws-git-lazy/commit/131b2d68c3ccda306edb788ed65cfd2d868e46cb))
+* **test:** 優化測試路徑管理與跨平台指令執行 ([1aa5b8a](https://github.com/bluelovers/ws-git-lazy/commit/1aa5b8aef2e89cfa66567f149cdb4e13181d3d3f))
+
+
+### 📚　Documentation
+
+* **gitlog2:** 優化程式碼註解並將開發文件改為繁體中文 ([7512fd7](https://github.com/bluelovers/ws-git-lazy/commit/7512fd7c531283d2143e4ebd53921dcbd56fadf3))
+* **util:** 優化內部邏輯註解與程式碼說明 ([4109582](https://github.com/bluelovers/ws-git-lazy/commit/4109582b7f82f07bc480576906051c2e2bc3227d))
+
+
+### 💎　Styles
+
+* **gitlog2:** 修正測試檔案的程式碼格式與類型定義 ([fd2c053](https://github.com/bluelovers/ws-git-lazy/commit/fd2c0532c5913a97080eea78680cc18e7fd7b67b))
+
+
+### 🚨　Tests
+
+* **gitlog2:** 更新測試腳本以確保跨平台檔案修改行為 ([7e4e93a](https://github.com/bluelovers/ws-git-lazy/commit/7e4e93a78aa18f0d10ac1427f94e86d133f4c560))
+* **gitlog2:** 使用 satisfies 關鍵字優化測試代碼類型檢查 ([8177082](https://github.com/bluelovers/ws-git-lazy/commit/8177082d8490dbc8cb3b1ca868434b4a6326d913))
+* **gitlog2:** 在快照測試中增加結果長度驗證 ([8de4964](https://github.com/bluelovers/ws-git-lazy/commit/8de4964ba1e528587e1942c89ac8f259f7d35197))
+* **gitlog2:** 引入快照測試機制以強化輸出驗證 ([cf21398](https://github.com/bluelovers/ws-git-lazy/commit/cf21398c4cf8e967b8c2fa21691e4af171d099cf))
+* **gitlog2:** 改進測試環境管理與腳本執行機制 ([a6c78cb](https://github.com/bluelovers/ws-git-lazy/commit/a6c78cb4f0751c0cfd440fd868209f9f86798b69))
+* **gitlog2:** 強化測試類型安全性 ([e922be1](https://github.com/bluelovers/ws-git-lazy/commit/e922be1124b3a62b3fd4b2f033278d05897c7e7b))
+* **gitlog2:** 新增 cross-spawn-extra 並重構測試程式碼 ([3ea9233](https://github.com/bluelovers/ws-git-lazy/commit/3ea9233522b5c0d6a1b6e3219d0be3247fad0c55))
+
+
+### 🛠　Build System
+
+* update build ([e005c23](https://github.com/bluelovers/ws-git-lazy/commit/e005c231f74b6539a03eb1861e4c90cec0b0ab37))
+* update build ([231a36b](https://github.com/bluelovers/ws-git-lazy/commit/231a36bd3efde868701a5a9324f86d18d82db574))
+* update build ([d78b2ef](https://github.com/bluelovers/ws-git-lazy/commit/d78b2efac037341f690adad32eb6fa6c16948137))
+* **gitlog2:** 升級開發依賴並強化類型定義與測試工具 ([5c1ece3](https://github.com/bluelovers/ws-git-lazy/commit/5c1ece3f0d6b8e5aa2f41f6dfb9b43016c469680))
+
+
+### ♻️　Chores
+
+* **build:** 更新腳本以使用 ynpx 並優化 package.json 配置 ([1b138c8](https://github.com/bluelovers/ws-git-lazy/commit/1b138c8fc4dce7d0e1e643a4cc5c7c63597be34e))
+* **packages:** 更新測試指令以使用 node --run test:node ([74cee06](https://github.com/bluelovers/ws-git-lazy/commit/74cee0665ed0444dc98511f92cc8deb71af44f5d))
+
+
+### 🔖　Miscellaneous
+
+* . ([452ec92](https://github.com/bluelovers/ws-git-lazy/commit/452ec92ec5047a222fbffe7703ebfe5bcc4a5702))
+* . ([31f6c7d](https://github.com/bluelovers/ws-git-lazy/commit/31f6c7d34985ce6a8b74a3bd62a73a6f8d2bb069))
+* . ([5240191](https://github.com/bluelovers/ws-git-lazy/commit/52401911371c60ec3433bd6136a8e7619c90bee1))
+
+
 ## [6.0.3](https://github.com/bluelovers/ws-git-lazy/compare/gitlog2@6.0.2...gitlog2@6.0.3) (2026-08-29)
 
 

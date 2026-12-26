@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/git-env-var",
-  "version": "2.0.3",
+  "version": "3.0.0",
   "description": "Type-safe definitions and helper functions for all Git-supported environment variables, extending NodeJS.ProcessEnv with full TypeScript autocompletion",
   "keywords": [
     "git",

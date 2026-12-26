@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/clone",
-  "version": "2.0.3",
+  "version": "3.0.0",
   "description": "Provides async and sync APIs for git clone operations with shallow clone support and customizable options",
   "keywords": [
     "git",
@@ -54,8 +54,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/spawn": "^2.0.3",
-    "@git-lazy/util-args": "^2.0.3",
+    "@git-lazy/spawn": "^3.0.0",
+    "@git-lazy/util-args": "^3.0.0",
     "tslib": "^2.8.1"
   },
   "publishConfig": {

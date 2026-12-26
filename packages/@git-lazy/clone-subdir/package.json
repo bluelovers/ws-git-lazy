@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/clone-subdir",
-  "version": "2.0.3",
+  "version": "3.0.0",
   "description": "Clone a remote repository and extract a specified subdirectory as an independent repository using subtree split",
   "keywords": [
     "git",
@@ -55,11 +55,11 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/clone": "^2.0.3",
-    "@git-lazy/root": "^2.0.3",
-    "@git-lazy/spawn": "^2.0.3",
-    "@git-lazy/subtree": "^2.0.3",
-    "@git-lazy/util-args": "^2.0.3",
+    "@git-lazy/clone": "^3.0.0",
+    "@git-lazy/root": "^3.0.0",
+    "@git-lazy/spawn": "^3.0.0",
+    "@git-lazy/subtree": "^3.0.0",
+    "@git-lazy/util-args": "^3.0.0",
     "tslib": "^2.8.1"
   },
   "publishConfig": {

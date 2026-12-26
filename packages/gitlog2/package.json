@@ -1,6 +1,6 @@
 {
   "name": "gitlog2",
-  "version": "6.0.3",
+  "version": "7.0.0",
   "description": "Git log parser for Node.JS",
   "keywords": [
     "git",
@@ -50,16 +50,16 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/const": "^2.0.3",
-    "@git-lazy/spawn": "^2.0.3",
-    "@lazy-spawn/stringify": "^2.0.3",
+    "@git-lazy/const": "^3.0.0",
+    "@git-lazy/spawn": "^3.0.0",
+    "@lazy-spawn/stringify": "^3.0.0",
     "array-hyper-unique": "^2.1.8",
     "bluebird": "^3.7.2",
     "crlf-normalize": "^1.0.20",
     "cross-spawn-extra": "^3.0.3",
     "debug": "^4.4.3",
     "decamelize": "<6.0.0 >=5.0.1",
-    "git-decode": "^2.0.3",
+    "git-decode": "^3.0.0",
     "lodash.assign": "^4.2.0",
     "sort-object-keys2": "^3.0.8",
     "ts-type": "^3.0.13",
@@ -68,7 +68,7 @@
   },
   "devDependencies": {
     "fs-extra": "^11.4.0",
-    "git-root2": "^2.0.3",
+    "git-root2": "^3.0.0",
     "path-is-same": "^1.0.29"
   },
   "gitHead": "731b8efd029f8199da035b9b21d57262b470656b"
