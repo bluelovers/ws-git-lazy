@@ -35,7 +35,7 @@
     "coverage": "ynpx nyc pnpm run test",
     "lint": "ynpx eslint **/*.ts",
     "pretest": "node --run test:tsc:all --",
-    "test": "node --run test:jest --",
+    "test": "node --run test:node --",
     "test:jest": "jest",
     "test:jest:snapshot": "dotenv --override -- jest -u",
     "test:node": "node --run test:node:bin -- **/*.node-spec.ts **/*.node-test.ts **/*.spec.ts **/*.test.ts",
