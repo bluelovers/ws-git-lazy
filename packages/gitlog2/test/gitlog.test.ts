@@ -5,11 +5,28 @@ import { gitlog } from '../index';
 import { __TEST_ROOT } from './__root';
 
 const testRepoLocation = __TEST_ROOT + '/test-repo-clone';
+const deleteRepoScript = __TEST_ROOT + '/delete-repo.sh';
+const createRepoScript = __TEST_ROOT + '/create-repo.sh';
+const otherDir = '/tmp';
+
+const requestedFields = [ 'hash', 'abbrevHash', 'treeHash', 'authorName', 'authorEmail', 'tags' ];
+const defaultFields = [ 'abbrevHash', 'hash', 'subject', 'authorName' ];
+const nameStatusFields = [ ...defaultFields, 'status', 'files' ];
+
 let gitVer = '1.0.0';
 
 function execInTestDir(command: string)
 {
 	return spawnAsync(command, { cwd: __TEST_ROOT });
+}
+
+function buildNewCommitCommand(flag: '--author' | '--committer', identity: string)
+{
+	return 'cd ' + testRepoLocation + ' ' +
+		'&& touch new-file ' +
+		'&& git add new-file ' +
+		'&& git commit -m "New commit" ' +
+		`${flag}="${identity}"`;
 }
 
 function assertHasFields(t: TestContext, target: object, fields: string[])
@@ -37,8 +54,8 @@ describe('gitlog', function()
 
 	beforeEach(async function()
 	{
-		await execInTestDir(__TEST_ROOT + '/delete-repo.sh');
-		await execInTestDir(__TEST_ROOT + '/create-repo.sh');
+		await execInTestDir(deleteRepoScript);
+		await execInTestDir(createRepoScript);
 	})
 
 	it('throws an error when repo is not provided', (t: TestContext) =>
@@ -100,7 +117,7 @@ describe('gitlog', function()
 	it('returns 10 commits from other dir, execOptions specified', (t: TestContext) =>
 	{
 		const cwd = process.cwd()
-		process.chdir('/tmp')
+		process.chdir(otherDir)
 		const commits = gitlog({ repo: testRepoLocation, execOptions: { encoding: 'utf8' } });
 		t.assert.strictEqual(commits.length, 10);
 		process.chdir(cwd)
@@ -109,7 +126,7 @@ describe('gitlog', function()
 	it('returns 10 commits from other dir', (t: TestContext) =>
 	{
 		const cwd = process.cwd()
-		process.chdir('/tmp')
+		process.chdir(otherDir)
 		const commits = gitlog({ repo: testRepoLocation });
 		t.assert.strictEqual(commits.length, 10);
 		process.chdir(cwd)
@@ -117,33 +134,15 @@ describe('gitlog', function()
 
 	it('returns the fields requested', (t: TestContext) =>
 	{
-		const fields =
-			[ 'hash'
-				, 'abbrevHash'
-				, 'treeHash'
-				, 'authorName'
-				, 'authorEmail'
-				, 'tags'
-			]
-
-		const commits = gitlog({ repo: testRepoLocation, fields: fields, nameStatus: false });
+		const commits = gitlog({ repo: testRepoLocation, fields: requestedFields, nameStatus: false });
 
 		t.assert.strictEqual(typeof commits[0], 'object');
-		assertHasFields(t, commits[0], fields);
+		assertHasFields(t, commits[0], requestedFields);
 	})
 
 	it('returns tags correctly', (t: TestContext) =>
 	{
-		const fields =
-			[ 'hash'
-				, 'abbrevHash'
-				, 'treeHash'
-				, 'authorName'
-				, 'authorEmail'
-				, 'tags'
-			]
-
-		const commits = gitlog({ repo: testRepoLocation, fields: fields, nameStatus: false });
+		const commits = gitlog({ repo: testRepoLocation, fields: requestedFields, nameStatus: false });
 
 		t.assert.strictEqual(commits[1].tags.length, 0);
 		t.assert.strictEqual(commits[1].tags.length, 1);
@@ -152,20 +151,16 @@ describe('gitlog', function()
 
 	it('returns a default set of fields', (t: TestContext) =>
 	{
-		const defaults = [ 'abbrevHash', 'hash', 'subject', 'authorName' ]
-
 		const commits = gitlog({ repo: testRepoLocation, nameStatus: false });
 
-		assertHasFields(t, commits[0], defaults);
+		assertHasFields(t, commits[0], defaultFields);
 	})
 
 	it('returns nameStatus fields', (t: TestContext) =>
 	{
-		const defaults = [ 'abbrevHash', 'hash', 'subject', 'authorName', 'status', 'files' ]
-
 		const commits = gitlog({ repo: testRepoLocation });
 
-		assertHasFields(t, commits[0], defaults);
+		assertHasFields(t, commits[0], nameStatusFields);
 	})
 
 	it('returns fields with "since" limit', (t: TestContext) =>
@@ -195,11 +190,7 @@ describe('gitlog', function()
 	it('returns commits only by author', (t: TestContext) =>
 	{
 		const defaults = [ 'authorName' ]
-			,  command = 'cd ' + testRepoLocation + ' ' +
-			'&& touch new-file ' +
-			'&& git add new-file ' +
-			'&& git commit -m "New commit" ' +
-			'--author="A U Thor <author@example.com>"'
+			,  command = buildNewCommitCommand('--author', 'A U Thor <author@example.com>')
 
 			, author = 'Dom Harrington'
 
@@ -221,11 +212,7 @@ describe('gitlog', function()
 	it('returns commits only by committer', (t: TestContext) =>
 	{
 		const defaults = [ 'committerName' ]
-			, command = 'cd ' + testRepoLocation + ' ' +
-			'&& touch new-file ' +
-			'&& git add new-file ' +
-			'&& git commit -m "New commit" ' +
-			'--committer="A U Thor <author@example.com>"'
+			, command = buildNewCommitCommand('--committer', 'A U Thor <author@example.com>')
 
 			, committer = 'Dom Harrington'
 
@@ -309,7 +296,7 @@ describe('gitlog', function()
 
 	after(async function()
 	{
-		await execInTestDir(__TEST_ROOT + '/delete-repo.sh').catch(() => void 0);
+		await execInTestDir(deleteRepoScript).catch(() => void 0);
 	})
 
 })
