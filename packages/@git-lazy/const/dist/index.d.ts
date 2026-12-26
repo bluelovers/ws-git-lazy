@@ -1,15 +1,9 @@
 /**
  * Git 執行緩衝區上限常數
- * Git execution buffer size limit constant
  *
  * 防止 git 子程序執行時因輸出過大而觸發 ENOBUFS（緩衝區溢出）錯誤。
  * 當 git 命令產生大量輸出（如大型倉庫的 git log 或 git diff）時，
  * 預設緩衝區大小不足會導致程序異常終止。
- *
- * Prevents ENOBUFS (buffer overflow) errors when executing git subprocesses
- * due to excessive output. When git commands produce large amounts of output
- * (such as git log or git diff for large repositories), the default buffer
- * size may be insufficient, causing the process to terminate abnormally.
  *
  * @see https://www.cxyzjd.com/article/F_Origin/108589968
  *

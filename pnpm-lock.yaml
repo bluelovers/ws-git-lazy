@@ -11,6 +11,12 @@ importers:
       '@bluelovers/conventional-changelog-bluelovers':
         specifier: ^5.0.27
         version: 5.0.27(@types/bluebird@3.5.42)(@types/node@26.4.0)(ts-toolbelt@9.6.0)
+      '@lazy-assert/node-snapshot-serializers':
+        specifier: ^1.0.13
+        version: 1.0.13(ts-toolbelt@9.6.0)
+      '@vscode/diff':
+        specifier: 0.0.2-0
+        version: 0.0.2-0
       bluebird:
         specifier: ^3.7.2
         version: 3.7.2
@@ -209,6 +215,12 @@ importers:
       '@lazy-spawn/strip-ansi':
         specifier: ^2.0.3
         version: link:../strip-ansi
+      crlf-normalize:
+        specifier: ^1.0.20
+        version: 1.0.20(ts-toolbelt@9.6.0)
+      cross-spawn-extra:
+        specifier: ^3.0.3
+        version: 3.0.3
       ts-type:
         specifier: ^3.0.13
         version: 3.0.13(ts-toolbelt@9.6.0)
@@ -378,6 +390,9 @@ importers:
       crlf-normalize:
         specifier: ^1.0.20
         version: 1.0.20(ts-toolbelt@9.6.0)
+      cross-spawn-extra:
+        specifier: ^3.0.3
+        version: 3.0.3
       debug:
         specifier: ^4.4.3
         version: 4.4.3(supports-color@8.1.1)
@@ -393,9 +408,25 @@ importers:
       sort-object-keys2:
         specifier: ^3.0.8
         version: 3.0.8
+      ts-type:
+        specifier: ^3.0.13
+        version: 3.0.13(ts-toolbelt@9.6.0)
       tslib:
         specifier: ^2.0.0
         version: 2.8.1
+      upath2:
+        specifier: ^3.1.25
+        version: 3.1.25(ts-toolbelt@9.6.0)
+    devDependencies:
+      fs-extra:
+        specifier: ^11.4.0
+        version: 11.4.0
+      git-root2:
+        specifier: ^2.0.3
+        version: link:../git-root2
+      path-is-same:
+        specifier: ^1.0.29
+        version: 1.0.29(ts-toolbelt@9.6.0)
 
   packages/info:
     dependencies:
@@ -822,6 +853,9 @@ packages:
   '@lazy-array/util-unique@1.0.7':
     resolution: {integrity: sha512-Qd3yR/Zpd+r7XvyTTjS11U2cNr5xLKttBlC2O2bMpugbxPK9vNE/Wo1zIQc59cIK9ksygCJB2PJZ2TrOjvS9Mw==}
 
+  '@lazy-assert/node-snapshot-serializers@1.0.13':
+    resolution: {integrity: sha512-cbUNucg/pRrscROKfKrPnwtXq65fdE793RNG9PncMeK+8IpgIWK5FNM4eQysT/BaffRDlkiOeLQHX3kHDcrmxg==}
+
   '@lazy-cjk/fullhalf-char-code@1.0.1':
     resolution: {integrity: sha512-PvQqO22KAZ0RdmctE/CVDwYUCJRpPh7El05tAAw0Rpbv6jwT7ry3LdA1ZP4n9D+Rn90vmyHWuyI9RHxASJAi3Q==}
 
@@ -1241,6 +1275,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@vscode/diff@0.0.2-0':
+    resolution: {integrity: sha512-gmwM9W6mLnqNxcCd0u9WTuL3JJjaAuicoNcPWNEbHFe8OS8SvdQ6q+txVQTwLT6ezUnXQ6e8sQwmjPSE384yxQ==}
+
   '@yarn-tool/find-root@2.0.24':
     resolution: {integrity: sha512-QOqs1jTgYF/FxnbgBmvkBHbJIwlwNzMDhp976aiARASSfU/OTQK6nrQxzr7wJA6i3ecjilztxLfhM4eYsQvh2Q==}
 
@@ -1308,6 +1345,9 @@ packages:
 
   argparse@1.0.10:
     resolution: {integrity: sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==}
+
+  array-chunk-split@2.0.19:
+    resolution: {integrity: sha512-7I/xE4kHkg64Ddg1yoQayt2C1beqP/Z0th8fRwHieCAsLyfpdExQYpMrSLSHt9LIw0/fMOyLVkqGGMsql+CSfg==}
 
   array-hyper-unique@2.1.8:
     resolution: {integrity: sha512-HbOTmCsWMvj5CLsepiPC0sjsSYu8/YPcmKsrvStkLaHrIUUAo0L6xZxM5NabzxKgB9QN4O/2ScDUzrC1js0S5g==}
@@ -2506,6 +2546,11 @@ packages:
     peerDependencies:
       ts-toolbelt: ^9.6.0
 
+  ts-type@3.0.29:
+    resolution: {integrity: sha512-ric06KyftIhc2RjXpeFndr6/trfck4oLEwUVv+fsIoXNMYTTIomqQD6Qc6Hlpcr8pBFuE1c1IvP6L9tW6Og9uQ==}
+    peerDependencies:
+      ts-toolbelt: ^9.6.0
+
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
@@ -3134,6 +3179,14 @@ snapshots:
 
   '@lazy-array/util-unique@1.0.7': {}
 
+  '@lazy-assert/node-snapshot-serializers@1.0.13(ts-toolbelt@9.6.0)':
+    dependencies:
+      '@types/node': 26.4.0
+      array-chunk-split: 2.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
+    transitivePeerDependencies:
+      - ts-toolbelt
+
   '@lazy-cjk/fullhalf-char-code@1.0.1': {}
 
   '@lazy-cjk/fullhalf-data@1.0.1': {}
@@ -3578,6 +3631,8 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
 
+  '@vscode/diff@0.0.2-0': {}
+
   '@yarn-tool/find-root@2.0.24(ts-toolbelt@9.6.0)':
     dependencies:
       '@ts-type/package-dts': 3.0.9(ts-toolbelt@9.6.0)
@@ -3689,6 +3744,12 @@ snapshots:
   argparse@1.0.10:
     dependencies:
       sprintf-js: 1.0.3
+
+  array-chunk-split@2.0.19(ts-toolbelt@9.6.0):
+    dependencies:
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
+    transitivePeerDependencies:
+      - ts-toolbelt
 
   array-hyper-unique@2.1.8:
     dependencies:
@@ -5102,6 +5163,13 @@ snapshots:
       typedarray-dts: 1.0.0
 
   ts-type@3.0.13(ts-toolbelt@9.6.0):
+    dependencies:
+      '@types/node': 26.4.0
+      ts-toolbelt: 9.6.0
+      tslib: 2.8.1
+      typedarray-dts: 1.0.0
+
+  ts-type@3.0.29(ts-toolbelt@9.6.0):
     dependencies:
       '@types/node': 26.4.0
       ts-toolbelt: 9.6.0

@@ -63,10 +63,13 @@
     "lodash.assign": "^4.2.0",
     "sort-object-keys2": "^3.0.8",
     "ts-type": "^3.0.13",
-    "tslib": "^2.0.0"
+    "tslib": "^2.0.0",
+    "upath2": "^3.1.25"
   },
   "devDependencies": {
-    "fs-extra": "^11.4.0"
+    "fs-extra": "^11.4.0",
+    "git-root2": "^2.0.3",
+    "path-is-same": "^1.0.29"
   },
   "gitHead": "731b8efd029f8199da035b9b21d57262b470656b"
 }
