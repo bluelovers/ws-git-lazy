@@ -15,6 +15,13 @@ const nameStatusFields = [ ...defaultFields, 'status', 'files' ];
 
 let gitVer = '1.0.0';
 
+type ITestRepoOptions = Omit<Parameters<typeof gitlog>[0], 'repo'>;
+
+function runGitlog(options: ITestRepoOptions = {})
+{
+	return gitlog({ repo: testRepoLocation, ...options });
+}
+
 function execInTestDir(command: string)
 {
 	return spawnAsync(command, { cwd: __TEST_ROOT });
@@ -85,32 +92,32 @@ describe('gitlog', function()
 
 	it('returns 21 commits from specified branch', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, branch: 'new-branch', number: 100 });
+		const commits = runGitlog({ branch: 'new-branch', number: 100 });
 		t.assert.strictEqual(commits.length, 21);
 	})
 
 	it('returns 1 commit from specified revision range', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, branch: 'master..new-branch', number: 100 });
+		const commits = runGitlog({ branch: 'master..new-branch', number: 100 });
 		t.assert.strictEqual(commits.length, 1);
 		t.assert.strictEqual(commits[0].subject, 'Added new file on new branch');
 	})
 
 	it('returns 22 commits from repository with all=false', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, all: false, number: 100 });
+		const commits = runGitlog({ all: false, number: 100 });
 		t.assert.strictEqual(commits.length, 22);
 	})
 
 	it('returns 23 commits from repository with all=true', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, all: true, number: 100 });
+		const commits = runGitlog({ all: true, number: 100 });
 		t.assert.strictEqual(commits.length, 23);
 	})
 
 	it('defaults to 10 commits', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation });
+		const commits = runGitlog();
 		t.assert.strictEqual(commits.length, 10);
 	})
 
@@ -118,7 +125,7 @@ describe('gitlog', function()
 	{
 		const cwd = process.cwd()
 		process.chdir(otherDir)
-		const commits = gitlog({ repo: testRepoLocation, execOptions: { encoding: 'utf8' } });
+		const commits = runGitlog({ execOptions: { encoding: 'utf8' } });
 		t.assert.strictEqual(commits.length, 10);
 		process.chdir(cwd)
 	})
@@ -127,14 +134,14 @@ describe('gitlog', function()
 	{
 		const cwd = process.cwd()
 		process.chdir(otherDir)
-		const commits = gitlog({ repo: testRepoLocation });
+		const commits = runGitlog();
 		t.assert.strictEqual(commits.length, 10);
 		process.chdir(cwd)
 	})
 
 	it('returns the fields requested', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, fields: requestedFields, nameStatus: false });
+		const commits = runGitlog({ fields: requestedFields, nameStatus: false });
 
 		t.assert.strictEqual(typeof commits[0], 'object');
 		assertHasFields(t, commits[0], requestedFields);
@@ -142,7 +149,7 @@ describe('gitlog', function()
 
 	it('returns tags correctly', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, fields: requestedFields, nameStatus: false });
+		const commits = runGitlog({ fields: requestedFields, nameStatus: false });
 
 		t.assert.strictEqual(commits[1].tags.length, 0);
 		t.assert.strictEqual(commits[1].tags.length, 1);
@@ -151,39 +158,39 @@ describe('gitlog', function()
 
 	it('returns a default set of fields', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, nameStatus: false });
+		const commits = runGitlog({ nameStatus: false });
 
 		assertHasFields(t, commits[0], defaultFields);
 	})
 
 	it('returns nameStatus fields', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation });
+		const commits = runGitlog();
 
 		assertHasFields(t, commits[0], nameStatusFields);
 	})
 
 	it('returns fields with "since" limit', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, since: '1 minutes ago' });
+		const commits = runGitlog({ since: '1 minutes ago' });
 		t.assert.strictEqual(commits.length, 10);
 	})
 
 	it('returns fields with "after" limit', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, after: '1 minutes ago' });
+		const commits = runGitlog({ after: '1 minutes ago' });
 		t.assert.strictEqual(commits.length, 10);
 	})
 
 	it('returns fields with "before" limit', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, before: '2001-12-01' });
+		const commits = runGitlog({ before: '2001-12-01' });
 		t.assert.strictEqual(commits.length, 0);
 	})
 
 	it('returns fields with "until" limit', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, until: '2001-12-01' });
+		const commits = runGitlog({ until: '2001-12-01' });
 		t.assert.strictEqual(commits.length, 0);
 	})
 
@@ -201,7 +208,7 @@ describe('gitlog', function()
 		}
 		catch {}
 
-		const commits = gitlog({ repo: testRepoLocation, author: author, fields: defaults });
+		const commits = runGitlog({ author: author, fields: defaults });
 
 		for (const commit of commits)
 		{
@@ -223,7 +230,7 @@ describe('gitlog', function()
 		}
 		catch {}
 
-		const commits = gitlog({ repo: testRepoLocation, committer: committer, fields: defaults });
+		const commits = runGitlog({ committer: committer, fields: defaults });
 
 		for (const commit of commits)
 		{
@@ -233,32 +240,32 @@ describe('gitlog', function()
 
 	it('returns A status for files that are added', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation });
+		const commits = runGitlog();
 		t.assert.strictEqual(commits[1].status[0], 'A');
 	})
 
 	it('returns C100 status for files that are copied', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation, findCopiesHarder: true });
+		const commits = runGitlog({ findCopiesHarder: true });
 		t.assert.strictEqual(commits[1].status[0], 'C100');
 	})
 
 	it('returns M status for files that are modified', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation });
+		const commits = runGitlog();
 		t.assert.strictEqual(commits[3].status[0], 'M');
 	})
 
 	it('returns D status for files that are deleted', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation });
+		const commits = runGitlog();
 		t.assert.strictEqual(commits[4].status[0], 'D');
 	})
 
 	it('returns author name correctly', (t: TestContext) =>
 	{
 		// check the author name of all commits
-		const commits = gitlog({ repo: testRepoLocation });
+		const commits = runGitlog();
 
 		for (const commit of commits)
 		{
@@ -283,14 +290,14 @@ describe('gitlog', function()
 
 	it('returns synchronously if no callback is provided', (t: TestContext) =>
 	{
-		const commits = gitlog({ repo: testRepoLocation });
+		const commits = runGitlog();
 		t.assert.strictEqual(commits.length, 10);
 	})
 
 	it('should allow both body and rawBody', (t: TestContext) =>
 	{
 		const fields = ['body', 'rawBody'] as const;
-		const commits = gitlog({ repo: testRepoLocation, number: 1, fields: fields });
+		const commits = runGitlog({ number: 1, fields });
 		assertHasFields(t, commits[0], fields);
 	})
 
