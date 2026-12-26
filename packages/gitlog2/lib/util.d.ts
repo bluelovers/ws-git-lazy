@@ -1,5 +1,5 @@
 import debug0 from 'debug';
-import { EnumPrettyFormatFlags, ICommands, IFieldsArray, IOptions, IOptionsGitFlogs, IParseCommit, IReturnCommits } from './type';
+import { EnumPrettyFormatFlags, ICommands, IFieldsArray, IOptions, IOptionsGitFlogs, IParseCommit, IReturnCommits, IRuntime, IBuildCommands } from './type';
 import { SpawnSyncReturns } from 'cross-spawn-extra';
 export declare const debug: debug0.Debugger;
 /**
@@ -17,10 +17,15 @@ export declare function handleOptions(options: IOptions): IOptions;
  * @returns git 執行檔與指令參數陣列
  * @throws TypeError 檔案清單為空，或非單一檔案時啟用 follow
  */
-export declare function buildCommands(options: IOptions): {
-    bin: string;
-    commands: ICommands;
-};
+export declare function buildCommands(options: IOptions): IBuildCommands;
+/**
+ * 建立除錯用執行期變數 (Runtime) 物件，統一收納本次執行 git 的指令脈絡
+ *
+ * @param bin - 執行 git 的可執行檔 (Executable)
+ * @param commands - 傳入 git 的參數陣列
+ * @returns 含 bin、commands 與最終完整指令的執行期變數
+ */
+export declare function createRuntime<CP = unknown>(cmdResult: IBuildCommands, child: CP): IRuntime<CP>;
 export declare function addPrettyFormat(commands: ICommands, options: IOptions, flagName?: EnumPrettyFormatFlags): ICommands;
 /**
  * 還原 git 輸出路徑中的引號與轉義字元，非轉義路徑原樣回傳
@@ -55,11 +60,12 @@ export declare function parseCommits(commits: string[], options: IOptions): IRet
  */
 export declare function parseCommitsStdout(options: IOptions, stdout: SpawnSyncReturns["output"] | Buffer): IReturnCommits;
 /**
- * 非同步回呼 (Async Callback) 簽名：失敗分支回傳 error，成功分支 error 型別為 never
+ * 非同步回呼 (Async Callback) 簽名：失敗分支回傳 error，成功分支 error 型別為 never；
+ * 第三參數為除錯用執行期變數 (Runtime)，可取得最終用於執行 git 的指令
  */
 export interface IAsyncCallback<E = ReturnType<typeof createError>> {
-    (error: E, commits: IReturnCommits): void;
-    (error: never, commits: IReturnCommits): void;
+    (error: E, commits: IReturnCommits, runtime: IRuntime): void;
+    (error: never, commits: IReturnCommits, runtime: IRuntime): void;
 }
 /**
  * 建立錯誤物件並將附加資料掛上 error.data，供呼叫端取得執行脈絡

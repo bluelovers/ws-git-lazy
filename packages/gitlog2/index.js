@@ -17,38 +17,46 @@ const util_1 = require("./lib/util");
 const bluebird_1 = tslib_1.__importDefault(require("bluebird"));
 const spawn_1 = require("@git-lazy/spawn");
 function gitlog(options, cb) {
+    var _a;
     options = (0, util_1.handleOptions)(options);
-    let { bin, commands } = (0, util_1.buildCommands)(options);
+    let cmdResult = (0, util_1.buildCommands)(options);
     if (!cb) {
+        const child = (0, spawn_1.crossSpawnGitSync)(cmdResult.bin, cmdResult.commands, options.execOptions);
+        /** 於執行 git 前呼叫 options 的 runtime hook，同步 (Sync) 模式亦可藉此取得除錯脈絡 */
+        (_a = options.fnHandleRuntime) === null || _a === void 0 ? void 0 : _a.call(options, (0, util_1.createRuntime)(cmdResult, child));
         /** 未提供 callback：同步執行並直接回傳解析結果 */
-        return (0, util_1.parseCommitsStdout)(options, (0, spawn_1.crossSpawnGitSync)(bin, commands, options.execOptions).stdout);
+        return (0, util_1.parseCommitsStdout)(options, child.stdout);
     }
-    return (0, spawn_1.crossSpawnGitAsync)(bin, commands, options.execOptions)
+    return (0, spawn_1.crossSpawnGitAsync)(cmdResult.bin, cmdResult.commands, options.execOptions)
         .then(function (child) {
+        var _a;
         let { stdout, stderr, error } = child;
+        const runtime = (0, util_1.createRuntime)(cmdResult, child);
+        /** 於執行 git 前呼叫 options 的 runtime hook，同步 (Sync) 模式亦可藉此取得除錯脈絡 */
+        (_a = options.fnHandleRuntime) === null || _a === void 0 ? void 0 : _a.call(options, runtime);
         let commits = (0, util_1.parseCommitsStdout)(options, stdout);
         let err = stderr && stderr.toString() || error || null;
         /**
          * 存在 stderr 或執行錯誤時 reject 原始錯誤；
-         * callback 會收到掛有執行脈絡（bin / commands / child / commits）的錯誤物件與已解析結果
+         * callback 會收到掛有執行脈絡（bin / commands / child / commits）的錯誤物件、
+         * 已解析結果與執行期變數 (Runtime)
          */
         if (err) {
             let e = (0, util_1.createError)(err, {
-                bin,
-                commands,
+                ...cmdResult,
                 child,
                 commits,
             });
             return bluebird_1.default.reject(err)
                 .tapCatch(function () {
-                return cb(e, commits);
+                return cb(e, commits, runtime);
             });
         }
         else {
-            /** 無錯誤時以解析結果 resolve，callback 於此先行收到通知 */
+            /** 無錯誤時以解析結果 resolve，callback 於此先行收到通知並取得執行期變數 (Runtime) */
             return bluebird_1.default.resolve(commits)
                 .tap(function () {
-                return cb(null, commits);
+                return cb(null, commits, runtime);
             });
         }
     });

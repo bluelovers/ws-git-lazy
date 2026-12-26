@@ -1,8 +1,8 @@
-import { defaultOptions, EnumGitDateFormat, IOptions, IOptionsGitFlogs, IOptionsGitWithValue, IOptionsGitFlogsExtra, IParseCommit, IReturnCommits, IFieldsArray, defaultFields } from './lib/type';
+import { defaultOptions, EnumGitDateFormat, IOptions, IOptionsGitFlogs, IOptionsGitWithValue, IOptionsGitFlogsExtra, IParseCommit, IReturnCommits, IRuntime, IFieldsArray, defaultFields } from './lib/type';
 import { IAsyncCallback } from './lib/util';
 import Bluebird from 'bluebird';
 export { EnumGitDateFormat, IReturnCommits, IParseCommit, IFieldsArray, defaultFields, defaultOptions };
-export { IOptions, IOptionsGitFlogs, IOptionsGitWithValue, IOptionsGitFlogsExtra, };
+export { IOptions, IOptionsGitFlogs, IOptionsGitWithValue, IOptionsGitFlogsExtra, IRuntime, };
 /**
  * 執行 git log 並回傳解析後的 commit 列表
  *
@@ -10,7 +10,7 @@ export { IOptions, IOptionsGitFlogs, IOptionsGitWithValue, IOptionsGitFlogsExtra
  * 結果會先行通知 callback 再續傳
  *
  * @param options - git log 選項
- * @param cb - 可選的非同步回呼 (Async Callback)
+ * @param cb - 可選的非同步回呼 (Async Callback)，第三參數接收除錯用執行期變數 (Runtime)
  */
 export declare function gitlog(options: IOptions): IParseCommit[];
 export declare function gitlog(options: IOptions, cb?: null): IParseCommit[];

@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.debug = void 0;
 exports.handleOptions = handleOptions;
 exports.buildCommands = buildCommands;
+exports.createRuntime = createRuntime;
 exports.addPrettyFormat = addPrettyFormat;
 exports.decode = decode;
 exports.decamelize = decamelize;
@@ -134,6 +135,21 @@ function buildCommands(options) {
     }
     (0, exports.debug)('command', options.execOptions, commands);
     return { bin, commands };
+}
+/**
+ * 建立除錯用執行期變數 (Runtime) 物件，統一收納本次執行 git 的指令脈絡
+ *
+ * @param bin - 執行 git 的可執行檔 (Executable)
+ * @param commands - 傳入 git 的參數陣列
+ * @returns 含 bin、commands 與最終完整指令的執行期變數
+ */
+function createRuntime(cmdResult, child) {
+    /** 以空白串接 bin 與參數，還原可直接複製執行的完整指令 */
+    return {
+        ...cmdResult,
+        command: [cmdResult.bin, ...cmdResult.commands].join(' '),
+        child,
+    };
 }
 function addPrettyFormat(commands, options, flagName = "pretty" /* EnumPrettyFormatFlags.PRETTY */) {
     /**
