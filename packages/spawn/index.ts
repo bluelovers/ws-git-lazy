@@ -72,14 +72,14 @@ export function crossSpawnGitAsync<T extends string | Buffer>(command: string,
 	debug.log(command, args, options);
 
 	return promiseTapLazy(CrossSpawnASync<T>(command, args, options)
-		.then(cp => checkGitOutput(cp, options?.throwError, options?.printStderr)), cp =>
+		.then(cp => checkGitOutput(cp as any, options?.throwError, options?.printStderr)), cp =>
 	{
 		cp[SymbolRawArgv] = {
 			command,
 			args,
 			options,
 		}
-	});
+	}) as any;
 }
 
 /**
