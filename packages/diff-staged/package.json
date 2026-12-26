@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/diff-staged",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "",
   "keywords": [],
   "homepage": "https://github.com/bluelovers/ws-git-lazy/tree/master/packages/diff-staged#readme",
@@ -44,8 +44,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/root": "^3.0.0",
-    "@git-lazy/spawn": "^3.0.0",
+    "@git-lazy/root": "^3.0.1",
+    "@git-lazy/spawn": "^3.0.1",
     "tslib": "^2.9.1"
   },
   "publishConfig": {

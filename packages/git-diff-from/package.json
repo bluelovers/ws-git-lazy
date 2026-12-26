@@ -1,6 +1,6 @@
 {
   "name": "git-diff-from",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "git diff-tree",
   "keywords": [
     "commit",
@@ -55,11 +55,11 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/spawn": "^3.0.0",
+    "@git-lazy/spawn": "^3.0.1",
     "crlf-normalize": "^1.0.26",
-    "git-decode": "^3.0.0",
-    "git-rev-range": "^3.0.0",
-    "git-root2": "^3.0.0",
+    "git-decode": "^3.0.1",
+    "git-rev-range": "^3.0.1",
+    "git-root2": "^3.0.1",
     "tslib": "^2.9.1",
     "upath2": "^3.1.29"
   },

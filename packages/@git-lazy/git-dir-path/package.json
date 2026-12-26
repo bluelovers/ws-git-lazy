@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/git-dir-path",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Search upward from a directory to find the Git repository root, supporting sync and async modes with GIT_DIR environment variable awareness",
   "keywords": [
     "git",
@@ -66,7 +66,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/git-env-var": "^3.0.0",
+    "@git-lazy/git-env-var": "^3.0.1",
     "find-up-paths": "^1.0.25",
     "tslib": "^2.9.1"
   },

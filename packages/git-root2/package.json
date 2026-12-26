@@ -1,6 +1,6 @@
 {
   "name": "git-root2",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "get git root path",
   "keywords": [
     "git",
@@ -49,8 +49,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/spawn": "^3.0.0",
-    "@lazy-spawn/stringify": "^3.0.0",
+    "@git-lazy/spawn": "^3.0.1",
+    "@lazy-spawn/stringify": "^3.0.1",
     "path-is-same": "^1.0.34",
     "tslib": "^2.9.1",
     "upath2": "^3.1.29"

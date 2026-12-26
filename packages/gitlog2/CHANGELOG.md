@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.0.1](https://github.com/bluelovers/ws-git-lazy/compare/gitlog2@7.0.0...gitlog2@7.0.1) (2026-12-26)
+
+
+
+### 📌　Dependencies
+
+* update deps ([4658546](https://github.com/bluelovers/ws-git-lazy/commit/4658546ef487d5e6bf57c012f39c3383745dfe7b))
+
+
 # [7.0.0](https://github.com/bluelovers/ws-git-lazy/compare/gitlog2@6.0.3...gitlog2@7.0.0) (2026-12-26)
 
 

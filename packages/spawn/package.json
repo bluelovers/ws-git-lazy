@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/spawn",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "",
   "keywords": [],
   "homepage": "https://github.com/bluelovers/ws-git-lazy/tree/master/packages/spawn#readme",
@@ -48,9 +48,9 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/debug": "^3.0.0",
+    "@git-lazy/debug": "^3.0.1",
     "@lazy-glob/sort-tree": "^1.0.16",
-    "@lazy-spawn/stringify": "^3.0.0",
+    "@lazy-spawn/stringify": "^3.0.1",
     "@lazy-spawn/strip-ansi": "^3.0.0",
     "array-hyper-unique": "^2.1.10",
     "bluebird": "^3.7.2",

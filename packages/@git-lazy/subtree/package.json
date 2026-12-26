@@ -1,6 +1,6 @@
 {
   "name": "@git-lazy/subtree",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Programmatic wrapper for git subtree operations including add, push, pull, and split",
   "keywords": [
     "git",
@@ -55,10 +55,10 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@git-lazy/debug": "^3.0.0",
-    "@git-lazy/spawn": "^3.0.0",
+    "@git-lazy/debug": "^3.0.1",
+    "@git-lazy/spawn": "^3.0.1",
     "debug-color2": "^3.0.2",
-    "git-root2": "^3.0.0",
+    "git-root2": "^3.0.1",
     "ts-type": "^3.0.29",
     "tslib": "^2.9.1",
     "upath2": "^3.1.29",

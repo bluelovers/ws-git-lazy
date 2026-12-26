@@ -85,10 +85,10 @@ importers:
   packages/@git-lazy/clone:
     dependencies:
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../../spawn
       '@git-lazy/util-args':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../util-args
       tslib:
         specifier: ^2.9.1
@@ -97,19 +97,19 @@ importers:
   packages/@git-lazy/clone-subdir:
     dependencies:
       '@git-lazy/clone':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../clone
       '@git-lazy/root':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../../root
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../../spawn
       '@git-lazy/subtree':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../subtree
       '@git-lazy/util-args':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../util-args
       tslib:
         specifier: ^2.9.1
@@ -120,7 +120,7 @@ importers:
   packages/@git-lazy/git-dir-path:
     dependencies:
       '@git-lazy/git-env-var':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../git-env-var
       find-up-paths:
         specifier: ^1.0.25
@@ -147,16 +147,16 @@ importers:
   packages/@git-lazy/subtree:
     dependencies:
       '@git-lazy/debug':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../../debug
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../../spawn
       debug-color2:
         specifier: ^3.0.2
         version: 3.0.2(ts-toolbelt@9.6.0)
       git-root2:
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../../git-root2
       ts-type:
         specifier: ^3.0.29
@@ -180,7 +180,7 @@ importers:
   packages/@git-lazy/tag:
     dependencies:
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../../spawn
       tslib:
         specifier: ^2.9.1
@@ -189,7 +189,7 @@ importers:
   packages/@git-lazy/tag-list:
     dependencies:
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../../spawn
       ts-type:
         specifier: ^3.0.29
@@ -237,16 +237,16 @@ importers:
   packages/branch:
     dependencies:
       '@git-lazy/util':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../util
       '@lazy-spawn/stringify':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../@lazy-spawn/stringify
       git-root2:
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../git-root2
       gitlog2:
-        specifier: ^7.0.0
+        specifier: ^7.0.1
         version: link:../gitlog2
       tslib:
         specifier: ^2.9.1
@@ -258,13 +258,13 @@ importers:
         specifier: ^3.0.4
         version: 3.0.4
       '@git-lazy/root':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../root
       '@git-lazy/util':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../util
       '@lazy-spawn/stringify':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../@lazy-spawn/stringify
       ts-type:
         specifier: ^3.0.29
@@ -288,10 +288,10 @@ importers:
   packages/diff-staged:
     dependencies:
       '@git-lazy/root':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../root
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../spawn
       tslib:
         specifier: ^2.9.1
@@ -309,19 +309,19 @@ importers:
   packages/git-diff-from:
     dependencies:
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../spawn
       crlf-normalize:
         specifier: ^1.0.26
         version: 1.0.26(ts-toolbelt@9.6.0)
       git-decode:
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../git-decode
       git-rev-range:
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../git-rev-range
       git-root2:
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../git-root2
       tslib:
         specifier: ^2.9.1
@@ -333,7 +333,7 @@ importers:
   packages/git-dummy-commit:
     dependencies:
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../spawn
       tslib:
         specifier: ^2.9.1
@@ -346,7 +346,7 @@ importers:
   packages/git-rev-range:
     dependencies:
       gitlog2:
-        specifier: ^7.0.0
+        specifier: ^7.0.1
         version: link:../gitlog2
       tslib:
         specifier: ^2.9.1
@@ -355,10 +355,10 @@ importers:
   packages/git-root2:
     dependencies:
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../spawn
       '@lazy-spawn/stringify':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../@lazy-spawn/stringify
       path-is-same:
         specifier: ^1.0.34
@@ -376,10 +376,10 @@ importers:
         specifier: ^3.0.0
         version: link:../@git-lazy/const
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../spawn
       '@lazy-spawn/stringify':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../@lazy-spawn/stringify
       array-hyper-unique:
         specifier: ^2.1.10
@@ -400,7 +400,7 @@ importers:
         specifier: <6.0.0 >=5.0.1
         version: 5.0.1
       git-decode:
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../git-decode
       lodash.assign:
         specifier: ^4.2.0
@@ -422,7 +422,7 @@ importers:
         specifier: ^11.4.1
         version: 11.4.1
       git-root2:
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../git-root2
       path-is-same:
         specifier: ^1.0.34
@@ -431,7 +431,7 @@ importers:
   packages/info:
     dependencies:
       git-root2:
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../git-root2
       glob-search:
         specifier: ^3.0.4
@@ -446,10 +446,10 @@ importers:
   packages/remote:
     dependencies:
       '@git-lazy/util':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../util
       '@lazy-spawn/stringify':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../@lazy-spawn/stringify
       tslib:
         specifier: ^2.9.1
@@ -458,7 +458,7 @@ importers:
   packages/root:
     dependencies:
       git-root2:
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../git-root2
       path-is-same:
         specifier: ^1.0.34
@@ -470,13 +470,13 @@ importers:
   packages/spawn:
     dependencies:
       '@git-lazy/debug':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../debug
       '@lazy-glob/sort-tree':
         specifier: ^1.0.16
         version: 1.0.16(ts-toolbelt@9.6.0)
       '@lazy-spawn/stringify':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../@lazy-spawn/stringify
       '@lazy-spawn/strip-ansi':
         specifier: ^3.0.0
@@ -506,10 +506,10 @@ importers:
   packages/untracked:
     dependencies:
       '@git-lazy/root':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../root
       '@git-lazy/util':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../util
       '@lazy-glob/sort-tree':
         specifier: ^1.0.16
@@ -524,10 +524,10 @@ importers:
   packages/util:
     dependencies:
       '@git-lazy/debug':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../debug
       '@git-lazy/spawn':
-        specifier: ^3.0.0
+        specifier: ^3.0.1
         version: link:../spawn
       micromatch:
         specifier: ^4.0.8
