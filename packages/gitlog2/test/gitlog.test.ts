@@ -1,6 +1,6 @@
 /// <reference types="node" />
 import { crossSpawnGitAsync, crossSpawnGitSync, SpawnSyncOptions } from '@git-lazy/spawn';
-import { after, before, beforeEach, describe, it, type TestContext } from 'node:test';
+import { after, before, beforeEach, describe, it, SuiteContext, type TestContext } from 'node:test';
 import { gitlog, IOptions } from '../index';
 import { __TEST_ROOT } from './__root';
 import { tmpdir } from 'node:os';
@@ -12,7 +12,7 @@ import { pathIsSame } from 'path-is-same';
 
 const testRepoLocation = join(__TEST_ROOT, 'test-repo-clone');
 
-const deleteRepoScript = join(__TEST_ROOT, 'delete-repo.sh');
+const resetRepoScript = join(__TEST_ROOT, 'delete-repo.sh');
 const deleteRepoScriptAll = join(__TEST_ROOT, 'delete-repo-all.sh');
 
 const createRepoScript = join(__TEST_ROOT, 'create-repo.sh');
@@ -40,14 +40,9 @@ function execScriptInTestDir(command: string)
 	});
 }
 
-function commitInTestRepo(flag: '--author' | '--committer', identity: string)
+function commitInTestRepo(t: TestContext, flag: '--author' | '--committer', identity: string)
 {
-	const repoRoot = gitRoot(testRepoLocation);
-
-	if (!pathIsSame(repoRoot, testRepoLocation))
-	{
-		throw new Error('Repository root does not match test repo location');
-	}
+	const repoRoot = getTestRepoRoot(t);
 
 	const options: SpawnSyncOptions = {
 		cwd: repoRoot,
@@ -55,6 +50,19 @@ function commitInTestRepo(flag: '--author' | '--committer', identity: string)
 	fs.ensureFileSync(repoRoot + '/new-file');
 	crossSpawnGitSync('git', ['add', 'new-file'], options);
 	crossSpawnGitSync('git', ['commit', '-m', 'New commit', `${flag}=${identity}`], options);
+}
+
+function getTestRepoRoot(t: TestContext)
+{
+	const repoRoot = gitRoot(testRepoLocation);
+
+	if (!pathIsSame(repoRoot, testRepoLocation))
+	{
+		t.assert.equal(repoRoot, testRepoLocation, 'Repository root does not match test repo location');
+		t.assert.fail('Repository root does not match test repo location');
+	}
+
+	return repoRoot;
 }
 
 function assertHasFields(t: TestContext, target: object, fields: readonly string[])
@@ -65,17 +73,10 @@ function assertHasFields(t: TestContext, target: object, fields: readonly string
 	}
 }
 
-describe('gitlog', function ()
-{
-	before(async () => {
-		await execScriptInTestDir(deleteRepoScriptAll);
-		await execScriptInTestDir(createRepoScript);
-	})
+let resetCount = 0;
 
-	beforeEach(async function ()
-	{
-		await execScriptInTestDir(deleteRepoScript);
-	})
+describe('gitlog throws errors', function ()
+{
 
 	it('throws an error when repo is not provided', (t: TestContext) =>
 	{
@@ -100,6 +101,98 @@ describe('gitlog', function ()
 		{
 			gitlog({ repo: testRepoLocation, fields: [field] as any }, () => { });
 		}, { message: new RegExp('Unknown field: ' + field) });
+	})
+
+});
+
+before(async () =>
+{
+	await execScriptInTestDir(deleteRepoScriptAll);
+	await execScriptInTestDir(createRepoScript);
+})
+
+describe('gitlog', function ()
+{
+	beforeEach(async function ()
+	{
+		console.log(++resetCount)
+		await execScriptInTestDir(resetRepoScript);
+	})
+
+	it('returns 10 commits from other dir, execOptions specified', (t: TestContext) =>
+	{
+		process.chdir(otherDir)
+		const commits = runGitlogInTestRepo({ execOptions: { encoding: 'utf8' } });
+		t.assert.strictEqual(commits.length, 10);
+		process.chdir(__TEST_ROOT)
+	})
+
+	it('returns 10 commits from other dir', (t: TestContext) =>
+	{
+		process.chdir(otherDir)
+		const commits = runGitlogInTestRepo();
+		t.assert.strictEqual(commits.length, 10);
+		process.chdir(__TEST_ROOT)
+	})
+
+	it('returns commits only by author', (t: TestContext) =>
+	{
+		const defaults = ['authorName'] as const
+			, author = 'Dom Harrington'
+
+		commitInTestRepo(t, '--author', 'A U Thor <author@example.com>');
+
+		const commits = runGitlogInTestRepo({ author: author, fields: defaults });
+
+		for (const commit of commits)
+		{
+			t.assert.strictEqual(commit.authorName, author);
+		}
+	})
+
+	it('returns commits only by committer', (t: TestContext) =>
+	{
+		const defaults = ['committerName'] as const
+			, committer = 'Dom Harrington'
+
+		commitInTestRepo(t, '--committer', 'A U Thor <author@example.com>');
+
+		const commits = runGitlogInTestRepo({ committer: committer, fields: defaults });
+
+		for (const commit of commits)
+		{
+			t.assert.strictEqual(commit.committerName, committer);
+		}
+	})
+
+	// This fails inconsistently on different versions of git
+	// https://github.com/domharrington/node-gitlog/issues/24
+	//
+	// it('returns R100 & D status for files that are renamed (100 is % of similarity) or A', function (t: TestContext) {
+	//   gitlog({ repo: testRepoLocation, number: 100 }, function(err, commits) {
+	//     if (semver.gte(gitVer, '2.0.0')){
+	//       commits[5].status[0].should.equal('R100')
+	//       commits[5].status[1].should.equal('D')
+	//     } else {
+	//       commits[5].status[0].should.equal('A')
+	//     }
+	//     done()
+	//   })
+	// })
+
+	after(async function ()
+	{
+		// await execInTestDir(deleteRepoScript).catch(() => void 0);
+	})
+
+})
+
+describe('check commits', (s: SuiteContext) =>
+{
+	before(async function ()
+	{
+		console.log(++resetCount)
+		await execScriptInTestDir(resetRepoScript);
 	})
 
 	it('returns 21 commits from specified branch', (t: TestContext) =>
@@ -131,22 +224,6 @@ describe('gitlog', function ()
 	{
 		const commits = runGitlogInTestRepo();
 		t.assert.strictEqual(commits.length, 10);
-	})
-
-	it('returns 10 commits from other dir, execOptions specified', (t: TestContext) =>
-	{
-		process.chdir(otherDir)
-		const commits = runGitlogInTestRepo({ execOptions: { encoding: 'utf8' } });
-		t.assert.strictEqual(commits.length, 10);
-		process.chdir(__TEST_ROOT)
-	})
-
-	it('returns 10 commits from other dir', (t: TestContext) =>
-	{
-		process.chdir(otherDir)
-		const commits = runGitlogInTestRepo();
-		t.assert.strictEqual(commits.length, 10);
-		process.chdir(__TEST_ROOT)
 	})
 
 	it('returns the fields requested', (t: TestContext) =>
@@ -204,36 +281,6 @@ describe('gitlog', function ()
 		t.assert.strictEqual(commits.length, 0);
 	})
 
-	it('returns commits only by author', (t: TestContext) =>
-	{
-		const defaults = ['authorName'] as const
-			, author = 'Dom Harrington'
-
-		commitInTestRepo('--author', 'A U Thor <author@example.com>');
-
-		const commits = runGitlogInTestRepo({ author: author, fields: defaults });
-
-		for (const commit of commits)
-		{
-			t.assert.strictEqual(commit.authorName, author);
-		}
-	})
-
-	it('returns commits only by committer', (t: TestContext) =>
-	{
-		const defaults = ['committerName'] as const
-			, committer = 'Dom Harrington'
-
-		commitInTestRepo('--committer', 'A U Thor <author@example.com>');
-
-		const commits = runGitlogInTestRepo({ committer: committer, fields: defaults });
-
-		for (const commit of commits)
-		{
-			t.assert.strictEqual(commit.committerName, committer);
-		}
-	})
-
 	it('returns A status for files that are added', (t: TestContext) =>
 	{
 		const commits = runGitlogInTestRepo();
@@ -269,21 +316,6 @@ describe('gitlog', function ()
 		}
 	})
 
-	// This fails inconsistently on different versions of git
-	// https://github.com/domharrington/node-gitlog/issues/24
-	//
-	// it('returns R100 & D status for files that are renamed (100 is % of similarity) or A', function (t: TestContext) {
-	//   gitlog({ repo: testRepoLocation, number: 100 }, function(err, commits) {
-	//     if (semver.gte(gitVer, '2.0.0')){
-	//       commits[5].status[0].should.equal('R100')
-	//       commits[5].status[1].should.equal('D')
-	//     } else {
-	//       commits[5].status[0].should.equal('A')
-	//     }
-	//     done()
-	//   })
-	// })
-
 	it('returns synchronously if no callback is provided', (t: TestContext) =>
 	{
 		const commits = runGitlogInTestRepo();
@@ -295,11 +327,6 @@ describe('gitlog', function ()
 		const fields = ['body', 'rawBody'] as const;
 		const commits = runGitlogInTestRepo({ number: 1, fields });
 		assertHasFields(t, commits[0], fields);
-	})
-
-	after(async function ()
-	{
-		// await execInTestDir(deleteRepoScript).catch(() => void 0);
 	})
 
 })
