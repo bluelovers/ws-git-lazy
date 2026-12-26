@@ -319,8 +319,8 @@ describe('check commits', (s: SuiteContext) =>
 		const commits = runGitlogInTestRepo(t, { fields: requestedFields, nameStatus: false });
 
 		t.assert.strictEqual(commits[1].tags.length, 0);
-		t.assert.strictEqual(commits[1].tags.length, 1);
-		t.assert.strictEqual(commits[1].tags[0], 'v1.2.3');
+		t.assert.strictEqual(commits[2].tags.length, 1);
+		t.assert.strictEqual(commits[2].tags[0], 'v1.2.3');
 	})
 
 	it('returns a default set of fields', (t: TestContext) =>
@@ -364,13 +364,13 @@ describe('check commits', (s: SuiteContext) =>
 	it('returns A status for files that are added', (t: TestContext) =>
 	{
 		const commits = runGitlogInTestRepo(t);
-		t.assert.strictEqual(commits[1].status[0], 'A');
+		t.assert.strictEqual(commits[2].status[0], 'A');
 	})
 
 	it('returns C100 status for files that are copied', (t: TestContext) =>
 	{
 		const commits = runGitlogInTestRepo(t, { findCopiesHarder: true });
-		t.assert.strictEqual(commits[1].status[0], 'C100');
+		t.assert.strictEqual(commits[2].status[0], 'C100');
 	})
 
 	it('returns M status for files that are modified', (t: TestContext) =>
