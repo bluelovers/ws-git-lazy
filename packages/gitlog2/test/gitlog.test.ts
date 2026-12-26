@@ -29,7 +29,7 @@ function buildNewCommitCommand(flag: '--author' | '--committer', identity: strin
 		`${flag}="${identity}"`;
 }
 
-function assertHasFields(t: TestContext, target: object, fields: string[])
+function assertHasFields(t: TestContext, target: object, fields: readonly string[])
 {
 	for (const field of fields)
 	{
@@ -289,7 +289,7 @@ describe('gitlog', function()
 
 	it('should allow both body and rawBody', (t: TestContext) =>
 	{
-		const fields = ['body', 'rawBody'];
+		const fields = ['body', 'rawBody'] as const;
 		const commits = gitlog({ repo: testRepoLocation, number: 1, fields: fields });
 		assertHasFields(t, commits[0], fields);
 	})
