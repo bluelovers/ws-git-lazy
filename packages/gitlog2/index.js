@@ -76,8 +76,8 @@ function dummy() { }
 /**
  * 非同步 Promise 模式：以 Promise 回傳解析結果
  */
-function async(options) {
-    return gitlog(options, dummy);
+function async(options, cb) {
+    return gitlog(options, cb !== null && cb !== void 0 ? cb : dummy);
     /*
     return new Bluebird<IReturnCommits>(function (resolve, reject)
     {

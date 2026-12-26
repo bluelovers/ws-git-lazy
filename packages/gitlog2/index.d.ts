@@ -13,6 +13,7 @@ export { IOptions, IOptionsGitFlogs, IOptionsGitWithValue, IOptionsGitFlogsExtra
  * @param cb - 可選的非同步回呼 (Async Callback)
  */
 export declare function gitlog(options: IOptions): IParseCommit[];
+export declare function gitlog(options: IOptions, cb?: null): IParseCommit[];
 export declare function gitlog(options: IOptions, cb: IAsyncCallback): Bluebird<IParseCommit[]>;
 export declare function gitlog(options: IOptions, cb?: IAsyncCallback): IParseCommit[] | Bluebird<IParseCommit[]>;
 /**
@@ -28,6 +29,6 @@ export { asyncCallback as gitlogAsyncCallback };
 /**
  * 非同步 Promise 模式：以 Promise 回傳解析結果
  */
-export declare function async(options: IOptions): Bluebird<IParseCommit[]>;
+export declare function async(options: IOptions, cb?: IAsyncCallback): Bluebird<IParseCommit[]>;
 export { async as gitlogAsync };
 export default gitlog;
