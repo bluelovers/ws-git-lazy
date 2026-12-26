@@ -39,6 +39,21 @@ exports[`check commits > defaults to 10 commits 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -48,7 +63,7 @@ exports[`check commits > defaults to 10 commits 1`] = `
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -67,7 +82,7 @@ exports[`check commits > defaults to 10 commits 1`] = `
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -80,7 +95,7 @@ exports[`check commits > defaults to 10 commits 1`] = `
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -93,7 +108,7 @@ exports[`check commits > defaults to 10 commits 1`] = `
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -106,7 +121,7 @@ exports[`check commits > defaults to 10 commits 1`] = `
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -116,19 +131,6 @@ exports[`check commits > defaults to 10 commits 1`] = `
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -166,7 +168,7 @@ exports[`check commits > returns 21 commits from specified branch 1`] = `
     "branch": "new-branch",
     "number": 100
   },
-  "length": 20,
+  "length": 21,
   "result": [
     {
       "_index": 0,
@@ -199,282 +201,14 @@ exports[`check commits > returns 21 commits from specified branch 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
-      "subject": "1 file removed",
+      "subject": "1 file modified",
       "status": [
-        "D"
+        "M",
+        "M"
       ],
       "files": [
-        "1-fileRename"
-      ]
-    },
-    {
-      "_index": 3,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": " files renamed",
-      "status": [
-        "R100",
-        "D",
-        "R100",
-        "D"
-      ],
-      "files": [
-        "1-fileRename",
-        "1-file",
         "2-fileRename",
-        "2-file"
-      ]
-    },
-    {
-      "_index": 4,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "16 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "16-file"
-      ]
-    },
-    {
-      "_index": 5,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "15 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "15-file"
-      ]
-    },
-    {
-      "_index": 6,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "14 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "14-file"
-      ]
-    },
-    {
-      "_index": 7,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "13 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "13-file"
-      ]
-    },
-    {
-      "_index": 8,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "11 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "11-file"
-      ]
-    },
-    {
-      "_index": 10,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "10 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "10-file"
-      ]
-    },
-    {
-      "_index": 11,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "9 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "9-file"
-      ]
-    },
-    {
-      "_index": 12,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "8 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "8-file"
-      ]
-    },
-    {
-      "_index": 13,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "7 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "7-file"
-      ]
-    },
-    {
-      "_index": 14,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "6 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "6-file"
-      ]
-    },
-    {
-      "_index": 15,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "5 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "5-file"
-      ]
-    },
-    {
-      "_index": 16,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "4 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "4-file"
-      ]
-    },
-    {
-      "_index": 17,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "3 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
         "3-file"
-      ]
-    },
-    {
-      "_index": 18,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "2 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "2-file"
-      ]
-    },
-    {
-      "_index": 19,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "1 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "1-file"
-      ]
-    }
-  ]
-}
-`;
-
-exports[`check commits > returns 22 commits from repository with all=false 1`] = `
-{
-  "options": {
-    "all": false,
-    "number": 100
-  },
-  "length": 21,
-  "result": [
-    {
-      "_index": 0,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "Merge branch 'new-merge-branch'",
-      "status": [],
-      "files": []
-    },
-    {
-      "_index": 1,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "Commit to be merged",
-      "status": [],
-      "files": []
-    },
-    {
-      "_index": 2,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "1 file copied",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "copy-file"
       ]
     },
     {
@@ -721,10 +455,10 @@ exports[`check commits > returns 22 commits from repository with all=false 1`] =
 }
 `;
 
-exports[`check commits > returns 23 commits from repository with all=true 1`] = `
+exports[`check commits > returns 22 commits from repository with all=false 1`] = `
 {
   "options": {
-    "all": true,
+    "all": false,
     "number": 100
   },
   "length": 22,
@@ -743,25 +477,12 @@ exports[`check commits > returns 23 commits from repository with all=true 1`] = 
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
-      "subject": "Added new file on new branch",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "new-file"
-      ]
-    },
-    {
-      "_index": 2,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
       "subject": "Commit to be merged",
       "status": [],
       "files": []
     },
     {
-      "_index": 3,
+      "_index": 2,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -771,6 +492,21 @@ exports[`check commits > returns 23 commits from repository with all=true 1`] = 
       ],
       "files": [
         "copy-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
       ]
     },
     {
@@ -1017,6 +753,317 @@ exports[`check commits > returns 23 commits from repository with all=true 1`] = 
 }
 `;
 
+exports[`check commits > returns 23 commits from repository with all=true 1`] = `
+{
+  "options": {
+    "all": true,
+    "number": 100
+  },
+  "length": 23,
+  "result": [
+    {
+      "_index": 0,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Merge branch 'new-merge-branch'",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 1,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Commit to be merged",
+      "status": [],
+      "files": []
+    },
+    {
+      "_index": 2,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "Added new file on new branch",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "new-file"
+      ]
+    },
+    {
+      "_index": 3,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file copied",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "copy-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 5,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 file removed",
+      "status": [
+        "D"
+      ],
+      "files": [
+        "1-fileRename"
+      ]
+    },
+    {
+      "_index": 6,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": " files renamed",
+      "status": [
+        "R100",
+        "D",
+        "R100",
+        "D"
+      ],
+      "files": [
+        "1-fileRename",
+        "1-file",
+        "2-fileRename",
+        "2-file"
+      ]
+    },
+    {
+      "_index": 7,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "16 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "16-file"
+      ]
+    },
+    {
+      "_index": 8,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "15 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "15-file"
+      ]
+    },
+    {
+      "_index": 9,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "14 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "14-file"
+      ]
+    },
+    {
+      "_index": 10,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "13 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "13-file"
+      ]
+    },
+    {
+      "_index": 11,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "12 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "12-file"
+      ]
+    },
+    {
+      "_index": 12,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "11 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "11-file"
+      ]
+    },
+    {
+      "_index": 13,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "10 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "10-file"
+      ]
+    },
+    {
+      "_index": 14,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "9 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "9-file"
+      ]
+    },
+    {
+      "_index": 15,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "8 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "8-file"
+      ]
+    },
+    {
+      "_index": 16,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "7 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "7-file"
+      ]
+    },
+    {
+      "_index": 17,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "6 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "6-file"
+      ]
+    },
+    {
+      "_index": 18,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "5 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "5-file"
+      ]
+    },
+    {
+      "_index": 19,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "4 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "4-file"
+      ]
+    },
+    {
+      "_index": 20,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "3 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "3-file"
+      ]
+    },
+    {
+      "_index": 21,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "2 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "2-file"
+      ]
+    },
+    {
+      "_index": 22,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
+      "subject": "1 commit",
+      "status": [
+        "A"
+      ],
+      "files": [
+        "1-file"
+      ]
+    }
+  ]
+}
+`;
+
 exports[`check commits > returns A status for files that are added 1`] = `
 {
   "options": {},
@@ -1058,6 +1105,21 @@ exports[`check commits > returns A status for files that are added 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -1067,7 +1129,7 @@ exports[`check commits > returns A status for files that are added 1`] = `
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1086,7 +1148,7 @@ exports[`check commits > returns A status for files that are added 1`] = `
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1099,7 +1161,7 @@ exports[`check commits > returns A status for files that are added 1`] = `
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1112,7 +1174,7 @@ exports[`check commits > returns A status for files that are added 1`] = `
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1125,7 +1187,7 @@ exports[`check commits > returns A status for files that are added 1`] = `
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1135,19 +1197,6 @@ exports[`check commits > returns A status for files that are added 1`] = `
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -1197,6 +1246,21 @@ exports[`check commits > returns C100 status for files that are copied 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -1206,7 +1270,7 @@ exports[`check commits > returns C100 status for files that are copied 1`] = `
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1225,7 +1289,7 @@ exports[`check commits > returns C100 status for files that are copied 1`] = `
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1238,7 +1302,7 @@ exports[`check commits > returns C100 status for files that are copied 1`] = `
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1251,7 +1315,7 @@ exports[`check commits > returns C100 status for files that are copied 1`] = `
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1264,7 +1328,7 @@ exports[`check commits > returns C100 status for files that are copied 1`] = `
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1274,19 +1338,6 @@ exports[`check commits > returns C100 status for files that are copied 1`] = `
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -1334,6 +1385,21 @@ exports[`check commits > returns D status for files that are deleted 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -1343,7 +1409,7 @@ exports[`check commits > returns D status for files that are deleted 1`] = `
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1362,7 +1428,7 @@ exports[`check commits > returns D status for files that are deleted 1`] = `
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1375,7 +1441,7 @@ exports[`check commits > returns D status for files that are deleted 1`] = `
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1388,7 +1454,7 @@ exports[`check commits > returns D status for files that are deleted 1`] = `
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1401,7 +1467,7 @@ exports[`check commits > returns D status for files that are deleted 1`] = `
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1411,19 +1477,6 @@ exports[`check commits > returns D status for files that are deleted 1`] = `
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -1471,6 +1524,21 @@ exports[`check commits > returns M status for files that are modified 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -1480,7 +1548,7 @@ exports[`check commits > returns M status for files that are modified 1`] = `
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1499,7 +1567,7 @@ exports[`check commits > returns M status for files that are modified 1`] = `
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1512,7 +1580,7 @@ exports[`check commits > returns M status for files that are modified 1`] = `
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1525,7 +1593,7 @@ exports[`check commits > returns M status for files that are modified 1`] = `
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1538,7 +1606,7 @@ exports[`check commits > returns M status for files that are modified 1`] = `
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1548,19 +1616,6 @@ exports[`check commits > returns M status for files that are modified 1`] = `
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -1600,49 +1655,49 @@ exports[`check commits > returns a default set of fields 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
-      "subject": "1 file removed"
+      "subject": "1 file modified"
     },
     {
       "_index": 4,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
-      "subject": " files renamed"
+      "subject": "1 file removed"
     },
     {
       "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
-      "subject": "16 commit"
+      "subject": " files renamed"
     },
     {
       "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
-      "subject": "15 commit"
+      "subject": "16 commit"
     },
     {
       "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
-      "subject": "14 commit"
+      "subject": "15 commit"
     },
     {
       "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
-      "subject": "13 commit"
+      "subject": "14 commit"
     },
     {
       "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
-      "subject": "12 commit"
+      "subject": "13 commit"
     }
   ]
 }
@@ -1689,6 +1744,21 @@ exports[`check commits > returns author name correctly 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -1698,7 +1768,7 @@ exports[`check commits > returns author name correctly 1`] = `
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1717,7 +1787,7 @@ exports[`check commits > returns author name correctly 1`] = `
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1730,7 +1800,7 @@ exports[`check commits > returns author name correctly 1`] = `
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1743,7 +1813,7 @@ exports[`check commits > returns author name correctly 1`] = `
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1756,7 +1826,7 @@ exports[`check commits > returns author name correctly 1`] = `
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1766,19 +1836,6 @@ exports[`check commits > returns author name correctly 1`] = `
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -1828,6 +1885,21 @@ exports[`check commits > returns fields with \"after\" limit 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -1837,7 +1909,7 @@ exports[`check commits > returns fields with \"after\" limit 1`] = `
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1856,7 +1928,7 @@ exports[`check commits > returns fields with \"after\" limit 1`] = `
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1869,7 +1941,7 @@ exports[`check commits > returns fields with \"after\" limit 1`] = `
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1882,7 +1954,7 @@ exports[`check commits > returns fields with \"after\" limit 1`] = `
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1895,7 +1967,7 @@ exports[`check commits > returns fields with \"after\" limit 1`] = `
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -1905,19 +1977,6 @@ exports[`check commits > returns fields with \"after\" limit 1`] = `
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -1977,6 +2036,21 @@ exports[`check commits > returns fields with \"since\" limit 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -1986,7 +2060,7 @@ exports[`check commits > returns fields with \"since\" limit 1`] = `
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2005,7 +2079,7 @@ exports[`check commits > returns fields with \"since\" limit 1`] = `
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2018,7 +2092,7 @@ exports[`check commits > returns fields with \"since\" limit 1`] = `
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2031,7 +2105,7 @@ exports[`check commits > returns fields with \"since\" limit 1`] = `
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2044,7 +2118,7 @@ exports[`check commits > returns fields with \"since\" limit 1`] = `
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2054,19 +2128,6 @@ exports[`check commits > returns fields with \"since\" limit 1`] = `
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -2124,6 +2185,21 @@ exports[`check commits > returns nameStatus fields 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -2133,7 +2209,7 @@ exports[`check commits > returns nameStatus fields 1`] = `
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2152,7 +2228,7 @@ exports[`check commits > returns nameStatus fields 1`] = `
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2165,7 +2241,7 @@ exports[`check commits > returns nameStatus fields 1`] = `
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2178,7 +2254,7 @@ exports[`check commits > returns nameStatus fields 1`] = `
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2191,7 +2267,7 @@ exports[`check commits > returns nameStatus fields 1`] = `
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2201,19 +2277,6 @@ exports[`check commits > returns nameStatus fields 1`] = `
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -2261,6 +2324,21 @@ exports[`check commits > returns synchronously if no callback is provided 1`] = 
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -2270,7 +2348,7 @@ exports[`check commits > returns synchronously if no callback is provided 1`] = 
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2289,7 +2367,7 @@ exports[`check commits > returns synchronously if no callback is provided 1`] = 
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2302,7 +2380,7 @@ exports[`check commits > returns synchronously if no callback is provided 1`] = 
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2315,7 +2393,7 @@ exports[`check commits > returns synchronously if no callback is provided 1`] = 
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2328,7 +2406,7 @@ exports[`check commits > returns synchronously if no callback is provided 1`] = 
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2338,19 +2416,6 @@ exports[`check commits > returns synchronously if no callback is provided 1`] = 
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -2642,6 +2707,21 @@ exports[`gitlog > returns 10 commits from other dir 1`] = `
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -2651,7 +2731,7 @@ exports[`gitlog > returns 10 commits from other dir 1`] = `
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2670,7 +2750,7 @@ exports[`gitlog > returns 10 commits from other dir 1`] = `
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2683,7 +2763,7 @@ exports[`gitlog > returns 10 commits from other dir 1`] = `
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2696,7 +2776,7 @@ exports[`gitlog > returns 10 commits from other dir 1`] = `
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2709,7 +2789,7 @@ exports[`gitlog > returns 10 commits from other dir 1`] = `
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2719,19 +2799,6 @@ exports[`gitlog > returns 10 commits from other dir 1`] = `
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]
@@ -2786,6 +2853,21 @@ exports[`gitlog > returns 10 commits from other dir, execOptions specified 1`] =
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
+      "subject": "1 file modified",
+      "status": [
+        "M",
+        "M"
+      ],
+      "files": [
+        "2-fileRename",
+        "3-file"
+      ]
+    },
+    {
+      "_index": 4,
+      "hash": "<hash>",
+      "abbrevHash": "<abbrevHash>",
+      "authorName": "<authorName>",
       "subject": "1 file removed",
       "status": [
         "D"
@@ -2795,7 +2877,7 @@ exports[`gitlog > returns 10 commits from other dir, execOptions specified 1`] =
       ]
     },
     {
-      "_index": 4,
+      "_index": 5,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2814,7 +2896,7 @@ exports[`gitlog > returns 10 commits from other dir, execOptions specified 1`] =
       ]
     },
     {
-      "_index": 5,
+      "_index": 6,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2827,7 +2909,7 @@ exports[`gitlog > returns 10 commits from other dir, execOptions specified 1`] =
       ]
     },
     {
-      "_index": 6,
+      "_index": 7,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2840,7 +2922,7 @@ exports[`gitlog > returns 10 commits from other dir, execOptions specified 1`] =
       ]
     },
     {
-      "_index": 7,
+      "_index": 8,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2853,7 +2935,7 @@ exports[`gitlog > returns 10 commits from other dir, execOptions specified 1`] =
       ]
     },
     {
-      "_index": 8,
+      "_index": 9,
       "hash": "<hash>",
       "abbrevHash": "<abbrevHash>",
       "authorName": "<authorName>",
@@ -2863,19 +2945,6 @@ exports[`gitlog > returns 10 commits from other dir, execOptions specified 1`] =
       ],
       "files": [
         "13-file"
-      ]
-    },
-    {
-      "_index": 9,
-      "hash": "<hash>",
-      "abbrevHash": "<abbrevHash>",
-      "authorName": "<authorName>",
-      "subject": "12 commit",
-      "status": [
-        "A"
-      ],
-      "files": [
-        "12-file"
       ]
     }
   ]

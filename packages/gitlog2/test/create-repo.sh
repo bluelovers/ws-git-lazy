@@ -32,6 +32,10 @@ git add -A 1-fileRename
 git commit -m "1 file removed"
 
 # Modify
+# chmod alone yields no git-visible change when core.filemode=false (Windows),
+# so also append content to guarantee the commit is created cross-platform
+printf "modified" >> 2-fileRename
+printf "modified" >> 3-file
 chmod 744 2-fileRename
 chmod 744 3-file
 git add .
