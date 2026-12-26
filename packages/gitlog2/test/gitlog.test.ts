@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { async as spawnAsync, sync as spawnSync } from 'cross-spawn-extra';
+import { async as spawnAsync, sync as spawnSync, SpawnSyncOptions } from 'cross-spawn-extra';
 import { after, beforeEach, describe, it, type TestContext } from 'node:test';
 import { gitlog, IOptions } from '../index';
 import { __TEST_ROOT } from './__root';
@@ -28,13 +28,14 @@ function execInTestDir(command: string)
 	return spawnAsync(command, { cwd: __TEST_ROOT });
 }
 
-function buildNewCommitCommand(flag: '--author' | '--committer', identity: string)
+function commitInTestRepo(flag: '--author' | '--committer', identity: string)
 {
-	return 'cd ' + testRepoLocation + ' ' +
-		'&& touch new-file ' +
-		'&& git add new-file ' +
-		'&& git commit -m "New commit" ' +
-		`${flag}="${identity}"`;
+	const options: SpawnSyncOptions = {
+		cwd: testRepoLocation,
+	};
+	fs.ensureFileSync(testRepoLocation + '/new-file');
+	spawnSync('git', ['add', 'new-file'], options);
+	spawnSync('git', ['commit', '-m', 'New commit', `${flag}=${identity}`], options);
 }
 
 function assertHasFields(t: TestContext, target: object, fields: readonly string[])
@@ -72,10 +73,10 @@ describe('gitlog', function ()
 
 	it('throws an error when an unknown field is used', (t: TestContext) =>
 	{
-		const field = 'fake-field'
+		const field = 'fake-field';
 		t.assert.throws(() =>
 		{
-			gitlog({ repo: testRepoLocation, fields: [field] }, () => { });
+			gitlog({ repo: testRepoLocation, fields: [field] as any }, () => { });
 		}, { message: new RegExp('Unknown field: ' + field) });
 	})
 
@@ -186,16 +187,9 @@ describe('gitlog', function ()
 	it('returns commits only by author', (t: TestContext) =>
 	{
 		const defaults = ['authorName'] as const
-			, command = buildNewCommitCommand('--author', 'A U Thor <author@example.com>')
-
 			, author = 'Dom Harrington'
 
-		// Adding a new commit by different author；建 commit 失敗不中斷，交由後續斷言反映結果
-		try
-		{
-			execSync(command);
-		}
-		catch { }
+		commitInTestRepo('--author', 'A U Thor <author@example.com>');
 
 		const commits = runGitlog({ author: author, fields: defaults });
 
@@ -208,16 +202,9 @@ describe('gitlog', function ()
 	it('returns commits only by committer', (t: TestContext) =>
 	{
 		const defaults = ['committerName'] as const
-			, command = buildNewCommitCommand('--committer', 'A U Thor <author@example.com>')
-
 			, committer = 'Dom Harrington'
 
-		// Adding a new commit by different committer；建 commit 失敗不中斷，交由後續斷言反映結果
-		try
-		{
-			execSync(command);
-		}
-		catch { }
+		commitInTestRepo('--committer', 'A U Thor <author@example.com>');
 
 		const commits = runGitlog({ committer: committer, fields: defaults });
 
